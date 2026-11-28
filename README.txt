@@ -5,7 +5,7 @@ ISA407 CW Final Project
 00_teacher          老师给的文件
 01_paper            DiNCo 论文
 02_official_code    官方代码（只读，不是 V2 的实现）
-03_v2               队员发的 V2，唯一活动方案
+03_proposal_v2      队员发的 V2，唯一活动方案
 04_our_code         我们改过的代码，只覆盖复现和消融
 
 04_our_code/contracts   数据文件格式，C/D 填数据时用
