@@ -30,6 +30,3 @@ Plan document: `03_proposal_v2/proposal_dinco_v2.docx`
 2. Do not upload model weights, `.pth`, `.pkl`, raw datasets, or archive files.
 3. Do not edit another person's files.
 
-## If you are new to GitHub
-
-Ask for a 10-minute screen share before your first Pull Request. The workflow is easier to learn by watching once than by reading.
