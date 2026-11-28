@@ -26,6 +26,8 @@ A Pull Request (PR) is a request to merge your branch into `main`. It does not m
 7. Click `Create Pull Request`. If the button is not visible, use `Branch` → `Create Pull Request`.
 8. The repository owner merges the PR on GitHub. Then switch to `main` and click `Pull origin`.
 
+GitHub Desktop is the recommended client. If you use VS Code, the command line, or the GitHub website, keep the same rules: work on a branch, open a Pull Request, and do not commit directly to `main`.
+
 ## Simple rules
 
 1. Do not commit directly to `main`.
