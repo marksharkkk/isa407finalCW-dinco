@@ -10,7 +10,24 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 .ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.out
+*.err
+
+# IDE
+.idea/
+.vscode/
 
 # Large model / array files
 *.pth
@@ -19,6 +36,9 @@ venv/
 *.bin
 *.safetensors
 *.gguf
+*.ckpt
+*.onnx
+*.h5
 
 # Raw data and model caches
 data/raw/
