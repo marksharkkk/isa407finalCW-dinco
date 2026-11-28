@@ -17,3 +17,10 @@ ISA407 CW Final Project
 2. 官方代码只是参考，V2 的探针、cascade、docQA、扰动都要另外写。
 3. C 和 D 不需要代码，也不需要装环境。
 4. qid 是所有数据文件的唯一关联键。
+
+合作方式：
+1. 任务放在 GitHub Issues，每人只认领一个。
+2. 改文件用分支 + Pull Request，不直接改 main。
+3. 每天在群里发三行：完成、下一步、卡住。
+4. 更新以 commit、PR、issue 评论为准，聊天不算。
+
