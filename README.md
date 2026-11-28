@@ -2,43 +2,23 @@
 
 Private repository for the ISA407 group project.
 
-- Active plan: `03_proposal_v2/proposal_dinco_v2.docx`
+- Current plan: `03_proposal_v2/proposal_dinco_v2.docx`
 - Status: no experiments have been run yet. The first milestone is the 10-question TriviaQA smoke test.
-- Single source of truth: the V2 proposal. Do not commit another proposal version or a renamed copy.
 
 ## Repository layout
 
-| Path | Contents | Access |
-|---|---|---|
-| `00_teacher/` | Teacher's assignment files | read-only |
-| `01_paper/` | DiNCo paper | read-only |
-| `02_official_code/` | Untouched official code | read-only |
-| `03_proposal_v2/` | The V2 proposal | read-only; do not edit copies |
-
-Data and result folders are created in your own branch. Use the table below.
+| Path | Contents |
+|---|---|
+| `00_teacher/` | Teacher's assignment files |
+| `01_paper/` | DiNCo paper |
+| `02_official_code/` | Untouched official code |
+| `03_proposal_v2/` | V2 proposal, the current plan |
 
 ## Your first task
 
-Read the GitHub Issue assigned to you. If no Issue is assigned, ask the repository owner.
+Read the task assigned to you in the group or in GitHub Issues. If nothing is assigned, ask the repository owner.
 
-Do not start the 300-question run. The first milestone is 10 questions, so the whole team has a working file to build on.
-
-## Where to put files
-
-| Owner | Folder | Contents |
-|---|---|---|
-| A | `results/A/` | Reproduction outputs and probe results |
-| B | `results/B/` | Ablation, cascade and cost results |
-| C | `data/docqa/` and `results/C/` | Document-QA data and transfer results |
-| D | `data/perturbations/` and `results/D/` | Perturbation data and stress-test results |
-
-Create the folder in your branch if it does not exist yet.
-
-## Data formats
-
-See `DATA_FORMATS.md`.
-
-`qid` is the only join key. Never join files by row order.
+Do not start the 300-question run. The first milestone is 10 questions, so the team has a working file to build on.
 
 ## Collaboration workflow
 
@@ -47,7 +27,7 @@ See `DATA_FORMATS.md`.
 1. Accept the GitHub invitation.
 2. Install GitHub Desktop and sign in.
 3. `File` → `Clone repository` → select this repository.
-4. Open the local folder and read the Issue assigned to you.
+4. Open the local folder and read your task.
 
 ### Daily loop
 
@@ -58,46 +38,25 @@ See `DATA_FORMATS.md`.
 5. Click `Commit to <your-branch>`.
 6. Click `Push origin`.
 7. Click `Create Pull Request`. If the button is not visible, use `Branch` → `Create Pull Request`.
-8. On GitHub, set base to `main`, compare to your branch, assign the repository owner as reviewer, and create the PR.
-9. The reviewer checks `Files changed` and clicks `Merge pull request` → `Confirm merge`.
+8. On GitHub, set base to `main`, compare to your branch, and create the PR.
+9. The reviewer merges the PR on the GitHub website.
 10. Switch back to `main` and click `Pull origin` to receive the merged version.
 
-### Pull Request rules
+The steps above describe the default flow. Review and merge rules are still to be agreed.
 
-- A Pull Request is a request to merge your branch into `main`.
-- Nothing enters `main` until the reviewer merges the PR.
-- Merge is done on the GitHub website, not in GitHub Desktop.
-- One PR should contain one task. Do not mix files from several owners.
-- In the PR description, write `Closes #<issue-number>` so the Issue closes automatically after merge.
+## To be agreed
 
-### Issue rules
-
-- The repository owner creates one Issue per task and assigns one owner.
-- Comment `Started`, `Done` or `Blocked` in your Issue.
-- Put links or questions in the Issue, not in private chat.
-- Do not create duplicate Issues for the same task.
-
-### Dependencies
-
-If your Issue says `Blocked by #12`, do the unblocked part first. For example, write the code with a sample file while waiting for the real data.
-
-Do not merge a downstream PR before its upstream PR. The reviewer controls merge order.
-
-### How to see updates
-
-- GitHub Desktop: `Fetch origin`, then `Pull origin`.
-- Repository page: `Commits` shows every change.
-- `Pull requests` shows work waiting for review.
-- `Issues` shows task status.
-- Watch the repository: `Watch` → `All Activity`.
+- Who reviews and merges Pull Requests, and whether every change needs a PR.
+- How Issues are created and assigned: repository owner only, or each person.
+- How tasks with dependencies are ordered.
+- Folder ownership: where each person puts data and results.
+- Whether the V2 proposal will be updated, and how versions are named.
 
 ## Rules
 
-1. Do not commit directly to `main`. Every change goes through a branch and a Pull Request.
-2. One owner per folder. Do not edit another owner's files.
-3. Do not upload model weights, `.pth`, `.pkl`, raw datasets, or archive files.
-4. Do not rename or move shared folders without agreement.
-5. Keep the V2 proposal unchanged; changes to the plan go through its author.
+1. Do not commit directly to `main` unless the team agrees otherwise.
+2. Do not upload model weights, `.pth`, `.pkl`, raw datasets, or archive files.
+3. Do not edit another person's files without agreement.
 
 ## Daily update
 
