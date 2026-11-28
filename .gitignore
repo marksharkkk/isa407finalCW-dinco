@@ -1,0 +1,36 @@
+# Local implementation: not shared until someone needs it
+04_our_code/
+
+# Local archive: do not push
+99_archive.zip
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large model / array files
+*.pth
+*.pt
+*.pkl
+*.bin
+*.safetensors
+*.gguf
+
+# Raw data and model caches
+data/raw/
+data/processed/
+.cache/
+huggingface/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# OS
+Thumbs.db
+.DS_Store
