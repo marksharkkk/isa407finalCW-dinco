@@ -15,6 +15,8 @@ Plan document: `03_proposal_v2/proposal_dinco_v2.docx`
 
 ## Basic GitHub Desktop workflow
 
+A Pull Request (PR) is a request to merge your branch into `main`. It does not merge automatically.
+
 1. Accept the invitation and clone the repository with GitHub Desktop.
 2. Before you start, click `Fetch origin`. If it changes to `Pull origin`, click it.
 3. Create a branch: `Current Branch` → `New Branch`. Use a short name, for example `yourname-task`.
