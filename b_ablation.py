@@ -128,7 +128,10 @@ def normalize_nvc(ptrues, nlis, k, use_nli):
 
     numerator = p[:, 0]
     denominator = numerator + (p * weights).sum(axis=1)
-    return np.where(denominator > 1.0, numerator / denominator, numerator)
+    out = numerator.copy()
+    use_ratio = denominator > 1.0
+    out[use_ratio] = numerator[use_ratio] / denominator[use_ratio]
+    return out
 
 
 def make_demo(n=300, m=5, seed=17):
