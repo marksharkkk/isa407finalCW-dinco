@@ -32,17 +32,18 @@ import os
 import pickle
 
 import numpy as np
-import torch
 
 
 def load_tensor(path):
+    import torch
+
     if not os.path.exists(path):
         raise FileNotFoundError(path)
     return torch.load(path, map_location="cpu")
 
 
 def as_numpy(x):
-    if isinstance(x, torch.Tensor):
+    if hasattr(x, "detach"):
         return x.detach().cpu().numpy().astype(float)
     return np.asarray(x, dtype=float)
 
@@ -130,9 +131,29 @@ def load_answers_and_lengths(results_dir):
     return np.asarray(lengths, dtype=float)
 
 
+def make_demo(n=300, m=5, seed=17):
+    rng = np.random.default_rng(seed)
+    correct = rng.binomial(1, 0.55, size=n)
+
+    ptrues = rng.beta(2.0, 5.0, size=(n, m))
+    ptrues[:, 0] = np.where(correct, rng.beta(6.0, 2.0, n), rng.beta(2.0, 6.0, n))
+    nvcs = np.clip(ptrues[:, 0] * 0.85 + rng.normal(0.0, 0.05, n), 0.0, 1.0)
+    sc_nlis = rng.random((n, 5))
+    sc = np.mean(np.concatenate([sc_nlis, np.ones((n, 1))], axis=1) > 0.9, axis=1)
+    dinco = np.clip((nvcs + sc) / 2.0, 0.0, 1.0)
+
+    yes = np.where(correct == 1, rng.beta(8.0, 2.0, n), rng.beta(2.0, 8.0, n))
+    judge = np.stack([yes, 1.0 - yes], axis=1)
+
+    lengths = rng.integers(1, 4, size=n).astype(float)
+    beam_lls = -rng.gamma(2.0, 1.0, size=(n, m)) * lengths[:, None]
+    beams = [["word " * int(lengths[i]) for _ in range(m)] for i in range(n)]
+    return beam_lls, beams, ptrues, nvcs, sc_nlis, dinco, judge, lengths
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--results", required=True, help="directory with official DiNCo outputs")
+    parser.add_argument("--results", default=None, help="directory with official DiNCo outputs")
     parser.add_argument("--out_dir", default=None)
     parser.add_argument("--n_bins", type=int, default=15)
     parser.add_argument("--cheap_calls", type=float, default=1.0,
@@ -140,21 +161,32 @@ def main():
     parser.add_argument("--dinco_calls", type=float, default=2.0,
                         help="generation calls for one full DiNCo question")
     parser.add_argument("--n_thresholds", type=int, default=21)
+    parser.add_argument("--demo", action="store_true", help="run on synthetic arrays")
     args = parser.parse_args()
 
-    out_dir = args.out_dir or os.path.join("results", "B", "analysis")
-    os.makedirs(out_dir, exist_ok=True)
+    if args.demo:
+        out_dir = args.out_dir or os.path.join(os.environ.get("TEMP", "."), "b_analysis_demo")
+        print("DEMO ONLY: synthetic arrays, not experimental results")
+        beam_lls, _beams, ptrues, nvcs, sc_nlis, dinco, judge, lengths = make_demo()
+    else:
+        if not args.results:
+            raise SystemExit("--results is required unless --demo is used")
+        out_dir = args.out_dir or os.path.join("results", "B", "analysis")
+        beam_lls = as_numpy(load_tensor(os.path.join(args.results, "beam_lls_cleaned.pth")))
+        ptrues = as_numpy(load_tensor(os.path.join(args.results, "ptrues.pth")))
+        nvcs = as_numpy(load_tensor(os.path.join(args.results, "nvcs.pth")))
+        sc_nlis = as_numpy(load_tensor(os.path.join(args.results, "sc_nlis.pth")))
+        dinco = as_numpy(load_tensor(os.path.join(args.results, "dinco_confs.pth")))
+        judge = as_numpy(load_tensor(os.path.join(args.results, "judge-probs.pt")))
+        lengths = load_answers_and_lengths(args.results)
+        if lengths is None:
+            raise FileNotFoundError("beam_strs_cleaned.pkl is needed for answer lengths")
 
-    beam_lls = as_numpy(load_tensor(os.path.join(args.results, "beam_lls_cleaned.pth")))
-    ptrues = as_numpy(load_tensor(os.path.join(args.results, "ptrues.pth")))
-    nvcs = as_numpy(load_tensor(os.path.join(args.results, "nvcs.pth")))
-    sc_nlis = as_numpy(load_tensor(os.path.join(args.results, "sc_nlis.pth")))
-    dinco = as_numpy(load_tensor(os.path.join(args.results, "dinco_confs.pth")))
-    judge = as_numpy(load_tensor(os.path.join(args.results, "judge-probs.pt")))
+    os.makedirs(out_dir, exist_ok=True)
 
     n = len(dinco)
     for name, arr in [("ptrues", ptrues), ("nvcs", nvcs), ("sc_nlis", sc_nlis),
-                      ("beam_lls", beam_lls), ("judge", judge)]:
+                      ("beam_lls", beam_lls), ("judge", judge), ("lengths", lengths)]:
         if len(arr) != n:
             raise ValueError(f"{name} has {len(arr)} rows, dinco has {n}")
 
@@ -170,9 +202,6 @@ def main():
     dinco = np.clip(dinco, 0.0, 1.0)
 
     # Length-normalised sequence probability of the main answer.
-    lengths = load_answers_and_lengths(args.results)
-    if lengths is None:
-        raise FileNotFoundError("beam_strs_cleaned.pkl is needed for answer lengths")
     token_prob = np.exp(np.clip(beam_lls[:, 0] / lengths, -50.0, 0.0))
     token_prob = np.clip(token_prob, 0.0, 1.0)
 
@@ -233,7 +262,8 @@ def main():
         writer.writerows(cascade_rows)
 
     summary = {
-        "results_dir": os.path.abspath(args.results),
+        "results_dir": os.path.abspath(args.results) if args.results else "DEMO (synthetic)",
+        "demo": bool(args.demo),
         "n": n,
         "accuracy": float(correct.mean()),
         "n_bins": args.n_bins,
