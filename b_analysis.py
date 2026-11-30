@@ -206,15 +206,15 @@ def main():
     token_prob = np.clip(token_prob, 0.0, 1.0)
 
     methods = [
-        ("Verbalized", verbalized),
-        ("Self-consistency", sc),
-        ("DiNCo (NVC only)", nvc),
-        ("DiNCo + SC", dinco),
-        ("Token-prob", token_prob),
+        ("Verbalized", verbalized, 2.0),
+        ("Self-consistency", sc, 2.0),
+        ("DiNCo (NVC only)", nvc, 2.0),
+        ("DiNCo + SC", dinco, 2.0),
+        ("Token-prob", token_prob, 1.0),
     ]
 
     metric_rows = []
-    for name, conf in methods:
+    for name, conf, calls in methods:
         metric_rows.append({
             "Method": name,
             "Acc": float(correct.mean()),
@@ -225,17 +225,18 @@ def main():
             "SelAcc@60": selective_accuracy(correct, conf, 0.60),
             "SelAcc@80": selective_accuracy(correct, conf, 0.80),
             "RiskCovAUC": risk_coverage_auc(correct, conf),
-            "CallsPerQuestion": float("nan"),
+            "CallsPerQuestion": calls,
         })
 
-    # Cost model: cheap stage only for confident questions, full DiNCo for the rest.
+    # Cost model: the cheap beam-search stage is shared with full DiNCo, so a
+    # question that escalates only pays the extra sampling/NLI part.
     cascade_rows = []
     thresholds = np.linspace(0.0, 1.0, args.n_thresholds)
     for tau in thresholds:
         use_dinco = token_prob < tau
         conf = np.where(use_dinco, dinco, token_prob)
         share = float(use_dinco.mean())
-        calls = args.cheap_calls + args.dinco_calls * share
+        calls = args.cheap_calls + max(0.0, args.dinco_calls - args.cheap_calls) * share
         cascade_rows.append({
             "threshold": float(tau),
             "share_to_dinco": share,
