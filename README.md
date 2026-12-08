@@ -14,7 +14,7 @@ Plan document: `03_proposal_v2/proposal_dinco_v2.docx`
 | `03_proposal_v2/` | V2 proposal |
 | `04_team/` | Team work areas `A/`, `B/`, `C/`, `D/` |
 | `submission/` | Integrated submission folder shared with the team; large files are links |
-| `b_*.py` | Part B analysis and validation scripts |
+| `04_team/B/code/b_*.py` | Part B analysis and validation scripts |
 
 ## Team work areas
 
@@ -28,6 +28,8 @@ Each member has a folder under `04_team/`:
 Put code, small data files, report sections, figures, and slides there. Do **not** commit model weights, `.pth`/`.pt`/`.pkl` artefacts, full raw datasets, `prompts.md`, personal work logs, or archives. Use a branch and a Pull Request for changes.
 
 ## Part B analysis scripts
+
+The scripts live in `04_team/B/code/`.
 
 | Script | Purpose |
 |---|---|

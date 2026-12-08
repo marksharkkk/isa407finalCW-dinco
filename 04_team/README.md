@@ -23,4 +23,4 @@ Do **not** put here:
 
 Use a branch and a Pull Request. Do not commit directly to `main`.
 
-C's document-QA files go in `04_team/C/`. B's code remains in the repository root as `b_*.py`; B's report materials are in `04_team/B/`.
+C's document-QA files go in `04_team/C/`. B's code is in `04_team/B/code/`; B's report materials are in `04_team/B/`.
