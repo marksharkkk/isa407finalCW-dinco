@@ -1,0 +1,10 @@
+comparison,metric,diff,ci_low,ci_high,p
+gate_cheap_vs_DiNCo,ECE,0.0218,0.0002,0.0419,0.048
+gate_cheap_vs_DiNCo,Brier,-0.0008,-0.0104,0.0090,0.873
+gate_cheap_vs_DiNCo,AUROC,0.0037,-0.0138,0.0210,0.670
+gate_plus_nvc_vs_DiNCo,ECE,0.0244,0.0028,0.0456,0.024
+gate_plus_nvc_vs_DiNCo,Brier,-0.0072,-0.0145,-0.0003,0.047
+gate_plus_nvc_vs_DiNCo,AUROC,0.0160,0.0039,0.0292,0.014
+gate_plus_both_vs_DiNCo,ECE,0.0267,0.0048,0.0488,0.016
+gate_plus_both_vs_DiNCo,Brier,-0.0088,-0.0154,-0.0023,0.010
+gate_plus_both_vs_DiNCo,AUROC,0.0179,0.0067,0.0300,0.002

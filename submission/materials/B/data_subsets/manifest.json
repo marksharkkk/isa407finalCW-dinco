@@ -1,0 +1,18 @@
+{
+  "seed": 17,
+  "n": 1000,
+  "files": {
+    "dev": {
+      "source": "triviaqa_validation.parquet",
+      "parquet": "triviaqa_dev_1000.parquet",
+      "jsonl": "triviaqa_dev_1000.jsonl",
+      "rows": 1000
+    },
+    "test": {
+      "source": "triviaqa_train.parquet",
+      "parquet": "triviaqa_test_1000.parquet",
+      "jsonl": "triviaqa_test_1000.jsonl",
+      "rows": 1000
+    }
+  }
+}
