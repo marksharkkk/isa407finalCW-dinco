@@ -23,7 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Alignment, Font
+from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -192,11 +192,17 @@ def main():
         dv.add(f"F2:F{len(both) + 1}")
         for cell in ws[1]:
             cell.font = Font(bold=True)
-        for col, w in zip("ABCDEFG", [12, 60, 35, 35, 11, 10, 30]):
+        for col, w in zip("ABCDEFG", [11, 40, 32, 32, 11, 10, 25]):
             ws.column_dimensions[col].width = w
+        todo = PatternFill("solid", fgColor="FFF2CC")
         for row in ws.iter_rows(min_row=2):
             for cell in row:
                 cell.alignment = Alignment(wrap_text=True, vertical="top")
+            if not row[4].value:  # auto_match FALSE: D decides D_agrees by hand
+                row[5].fill = todo
+                row[6].fill = todo
+        ws.freeze_panes = "B2"
+        ws.auto_filter.ref = f"A1:G{len(both) + 1}"
         wb.save(REVIEW)
         print(f"wrote {REVIEW}: fill D_agrees for rows where auto_match is FALSE, then run again")
     else:
