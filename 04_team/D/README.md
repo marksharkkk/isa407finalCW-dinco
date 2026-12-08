@@ -90,7 +90,26 @@ The outcome of each answer is one of:
 5. `python 04_team/D/code/d_analysis.py` (pandas, scipy, scikit-learn, matplotlib) writes the final tables and figures.
    The notebook's own summary tables use the LLM judge alone and are only a preview.
 
-## Results (full run, 60 questions, Tesla T4)
+## Results: second annotation (80 questions)
+
+| label | n | observed agreement | chance agreement | Cohen's kappa (95% CI) |
+|---|---|---|---|---|
+| answerable | 80 | 1.000 | 0.625 | **1.00** [1.00, 1.00] |
+| question type | 80 | 0.975 | 0.375 | **0.96** [0.90, 1.00] |
+| answer (both answerable) | 60 | 0.833 (50/60) | | Wilson 95% CI 0.72–0.91 |
+| page (both answerable) | 60 | 0.517 (31/60) | | Wilson 95% CI 0.39–0.64 |
+
+* **Labels.** Both kappas are above 0.8, so agreement is near-perfect. The two annotators chose the same 20 unanswerable questions. There are two type disagreements (`d_disagreements.csv`):
+  * DOC03_Q2: D labelled it `conditional` because the answer combines facts from two pages;
+  * DOC08_Q5: D labelled it `single_answer`, C labelled it `conditional`.
+* **Answers.** For the 60 answerable questions:
+  * 38 matched automatically;
+  * D judged 12 more by hand as the same answer, mostly different formats such as `0.75` vs `75.0%`;
+  * 3 were judged partly the same;
+  * 7 were judged different (`d_answer_review.xlsx`).
+* **Pages.** The page is the least reliable label. D often cited page 1 when the abstract restates the fact. For DOC02, DOC09 and DOC10, C's page is often one page off from where the text is in the PDF (`d_page_check.csv`).
+
+## Results: stress test (full run, 60 questions, Tesla T4)
 
 **Labels.** The official LLM judge (no document) mislabels some near-identical numeric answers: it accepted "bge-small-en-v1.5" as matching "all-mpnet-v2" and "39.4%" as matching "41.9%". Because every perturbation is a lexical edit, `d_analysis.py` decides which version of the edited fact an answer contains from the tokens that differ between the gold and the planted answer. The judge is used only for the one pure word-swap item and as a second check on correctness. The judge alone agrees with the final truth label on 94.2% of the 120 answers. The 8 rows where they differ are listed in `results/d_label_audit.csv`; all 8 were checked by hand.
 
