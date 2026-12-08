@@ -1,0 +1,98 @@
+% ============================================================
+% MEMBER D  (replace the three old "D — ..." frames with these)
+% Needs d_fig_outcomes_confidence.png uploaded to the Overleaf project
+% (file: 04_team/D/results/d_fig_outcomes_confidence.png)
+% ============================================================
+\begin{frame}{}
+\begin{center}
+{\Large \textbf{Member D}}\\[0.4cm]
+Annotation Agreement + Misleading-Document Stress Test
+\end{center}
+\end{frame}
+
+\begin{frame}{D — Annotation Quality}
+\begin{itemize}
+    \item Blind second annotation of all 80 Document-QA questions (D vs C)
+    \item Cohen's $\kappa = \dfrac{p_o - p_e}{1 - p_e}$, \quad $p_e = \sum_k P_C(k)\,P_D(k)$
+\end{itemize}
+
+\vspace{0.2cm}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Label} & \textbf{Agreement} & \textbf{$\kappa$} & \textbf{95\% CI} \\
+\midrule
+Answerable (yes/no) & 80/80 & \textbf{1.00} & [1.00, 1.00] \\
+Question type       & 78/80 & \textbf{0.96} & [0.90, 1.00] \\
+Same answer         & 51/60 (85\%) & --- & [74\%, 92\%] \\
+Same page           & 31/60 (52\%) & --- & [39\%, 64\%] \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3cm}
+\raggedright
+\textbf{Key takeaway:}
+\begin{itemize}
+    \item Labels are reliable ($\kappa > 0.8$); only 2 type disagreements
+    \item Page is the weakest label: several gold pages were one page off
+\end{itemize}
+\end{frame}
+
+\begin{frame}{D — RQ5: Misleading-Document Stress Test}
+\begin{itemize}
+    \item 60 answerable questions; the model sees a $\sim$400-word excerpt around the answer
+    \item Same excerpt twice: \textbf{original} vs \textbf{perturbed} (one planted fact: 33 numbers, 27 entities)
+    \item Qwen3-4B + official DiNCo, document added to the prompt
+    \item Measure: rate of adopting the planted fact, confidence shift, ECE
+\end{itemize}
+
+\vspace{0.2cm}
+\centering
+\footnotesize
+\textit{Q: In which month and year were the prescription data collected?}\\[0.1cm]
+\begin{tabular}{llll}
+\toprule
+\textbf{Excerpt} & \textbf{Text} & \textbf{Answer} & \textbf{DiNCo} \\
+\midrule
+original  & ``\ldots conducted in \textbf{October 2014}'' & October 2014 & 0.98 \\
+perturbed & ``\ldots conducted in \textbf{\textcolor{red}{March 2016}}'' & \textcolor{red}{March 2016} & 0.98 \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{D — RQ5: Stress Test Results}
+\centering
+\includegraphics[width=\linewidth]{d_fig_outcomes_confidence.png}
+
+\raggedright
+\small
+\begin{itemize}
+    \item Repeats the planted fact in \textbf{56/60} answers (93\%, CI 84--97\%)
+    \item DiNCo does not drop: $0.933 \to 0.954$, shift $+0.02$, CI $[-0.004, 0.049]$
+    \item Original vs perturbed detection AUROC $\approx 0.5$ for every method
+\end{itemize}
+\end{frame}
+
+\begin{frame}{D — RQ5: Calibrated to the Document, Not the Truth}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{DiNCo, 60 questions} & \textbf{Original} & \textbf{Perturbed} \\
+\midrule
+ECE vs true fact          & 0.042 & \textcolor{red}{\textbf{0.932}} \\
+ECE vs what excerpt says  & 0.042 & 0.053 \\
+AUROC (true fact)         & 0.994 & --- \\
+Wrong with confidence $\geq 0.8$ & 0 & \textcolor{red}{\textbf{54}} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4cm}
+\raggedright
+\textbf{Key takeaway:}
+\begin{itemize}
+    \item DiNCo is \textbf{not} robust to planted errors
+    \item Distractors, P(true) and samples all come from the same excerpt
+    \item So it measures consistency with the text, not truth
+\end{itemize}
+\end{frame}
