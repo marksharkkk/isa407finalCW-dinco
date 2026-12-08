@@ -4,8 +4,9 @@ import csv
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CUR = os.path.join(HERE, "data")
-RAW = os.path.join(HERE, "data_raw")
+ROOT = os.path.dirname(os.path.dirname(HERE))
+CUR = os.path.join(ROOT, "results", "tables")
+RAW = os.path.join(ROOT, "results", "raw")
 
 
 def read(path):

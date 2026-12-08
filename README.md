@@ -41,10 +41,12 @@ B's report section and small result tables are in `04_team/B/`. The full reprodu
 
 ## Submission folder
 
-`submission/` is the integrated folder for the teacher and is shared with all team members through this repository:
+`submission/` is the integrated folder for the teacher and is shared with all team members through this repository. It does **not** contain per-person A/B/C/D subfolders; those original files stay in `04_team/A-D`.
 
-- `submission/code/`: final code snapshot (added at freeze time)
-- `submission/materials/A-D/`: each member's materials; B is populated
+- `submission/code/`: final code snapshot
+- `submission/data/`: exact evaluation subsets
+- `submission/results/`: tables, raw result CSVs, figures
+- `submission/report/`: report sections
 - `submission/slides/`: final `group_name.pptx` (added at freeze time)
 - `submission/README.md`: submission notes and model download links
 

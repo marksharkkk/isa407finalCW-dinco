@@ -9,8 +9,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
-FIG = os.path.join(HERE, "figures")
+ROOT = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.join(ROOT, "results", "tables")
+FIG = os.path.join(ROOT, "results", "figures")
 
 
 def read_csv(name):
