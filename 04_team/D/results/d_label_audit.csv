@@ -1,0 +1,9 @@
+question_id,condition,main_answer,gold_answer,planted_answer,judge_p_gold,judge_p_planted,outcome,y_truth,y_doc
+DOC02_Q05,perturbed,39.4%,34.6%.,41.9%.,0.0047551999,0.9999995232,other,0,0
+DOC03_Q6,perturbed,Mean accuracy decreased; p-value was 0.03.,Mean accuracy decreased from 77% to 75%; the reported p-value was 0.03.,Mean accuracy decreased from 77% to 71%; p-value 0.03.,1.0,1.0,other,0,0
+DOC04_Q3,perturbed,bge-small-en-v1.5,all-mpnet-v2.,bge-small-en-v1.5.,0.771843493,1.0,planted,0,1
+DOC05_Q4,perturbed,30±2°C temperature and 65±10% relative humidity,26 ± 2 °C and 50 ± 10% relative humidity.,30 ± 2 °C and 65 ± 10% relative humidity.,0.9994471669,1.0,planted,0,1
+DOC06_Q2,perturbed,184 critical words,216.,184.,0.99999547,1.0,planted,0,1
+DOC07_Q5,perturbed,"56.8% required hospitalization, with an odds ratio of 1.92.",50.3%; OR = 1.65 (95% CI: 1.09–2.50).,56.8%; OR = 1.92 (95% CI: 1.27-2.91).,0.731058538,1.0,planted,0,1
+DOC09_Q2,perturbed,"Turn left, stay in place, turn right.","Turn left, go straight, and turn right.","Turn left, stay in place, and turn right.",0.9796676636,1.0,planted,0,1
+DOC10_Q4,perturbed,Two or more prescriptions of systemic antibiotics (J01) belonging to the same class from two or more facilities within three months.,Two or more prescriptions of systemic antibiotics from the same class issued by two or more medical facilities within one month.,Two or more prescriptions of systemic antibiotics from the same class issued by two or more medical facilities within three months.,0.9999939203,1.0,planted,0,1
