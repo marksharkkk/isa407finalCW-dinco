@@ -1,0 +1,4 @@
+method,judge_acc,alias_acc,agreement,alias_ECE,alias_Brier,alias_AUROC
+gate_cheap,0.479,0.391,0.904,0.1194,0.1795,0.8310
+DiNCo_cal,0.479,0.391,0.904,0.1071,0.1949,0.7912
+Token_cal,0.479,0.391,0.904,0.1104,0.1930,0.7891
