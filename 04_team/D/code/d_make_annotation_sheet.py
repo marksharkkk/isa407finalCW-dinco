@@ -1,0 +1,96 @@
+"""Part D: blind second-annotation sheet for C's 80 Document-QA questions.
+
+The sheet shows only the question and the document. C's labels (answerability, type, gold answer,
+page) are NOT shown, so the second annotation is independent.
+
+Usage (from the repository root):
+    python 04_team/D/code/d_make_annotation_sheet.py
+Requires: openpyxl
+Output: 04_team/D/annotation/d_annotation_sheet.xlsx
+"""
+import json
+from pathlib import Path
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.worksheet.datavalidation import DataValidation
+
+ROOT = Path(__file__).resolve().parents[3]
+C_NOTEBOOK = ROOT / "04_team" / "C" / "json.ipynb"
+OUT = ROOT / "04_team" / "D" / "annotation" / "d_annotation_sheet.xlsx"
+
+PROTOCOL = [
+    "Second annotation protocol (Part D)",
+    "",
+    "Goal: label every question independently of annotator C. Do not open C's json.ipynb before you finish.",
+    "",
+    "For each row:",
+    "1. Open 04_team/C/docs/<document_id>.pdf and search for the information the question asks about.",
+    "2. D_answerable: Yes if the document states the answer; No if it does not.",
+    "3. D_question_type:",
+    "   single_answer: the question asks for one stated fact (a number, a name, a definition).",
+    "   conditional:   the answer depends on a specific subgroup, setting or condition named in the question",
+    "                  (e.g. 'among pupils with medium prior attainment', 'for the 13B model').",
+    "   unanswerable:  the document does not contain the answer.",
+    "4. D_answer: a short answer copied or paraphrased from the document. Leave empty if unanswerable.",
+    "5. D_page: the PDF page number (as shown by the PDF viewer) where the answer is. Empty if unanswerable.",
+    "6. D_comment: anything unclear (ambiguous question, two possible answers, table hard to read).",
+    "",
+    "Rules: use only the document, no outside knowledge; one row at a time; do not change answers after",
+    "seeing C's labels. Disagreements are discussed afterwards and the decision is recorded separately.",
+]
+
+
+def main():
+    nb = json.loads(C_NOTEBOOK.read_text(encoding="utf-8"))
+    rows = []
+    for cell in nb["cells"]:
+        src = "".join(cell["source"]).strip()
+        if cell["cell_type"] != "code" or not src:
+            continue
+        doc = json.loads(src)
+        for q in doc["questions"]:
+            rows.append((q["question_id"], doc["document_id"], doc["document_title"], q["question"]))
+    assert len(rows) == 80
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "annotation"
+    header = ["question_id", "document_id", "document_title", "question",
+              "D_answerable", "D_question_type", "D_answer", "D_page", "D_comment"]
+    ws.append(header)
+    for r in rows:
+        ws.append(list(r) + [None] * 5)
+
+    bold, fill = Font(bold=True), PatternFill("solid", fgColor="FFF2CC")
+    for c in ws[1]:
+        c.font = bold
+    for col, width in zip("ABCDEFGHI", [12, 10, 40, 70, 14, 18, 40, 8, 30]):
+        ws.column_dimensions[col].width = width
+    for row in ws.iter_rows(min_row=2):
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+        for c in row[4:]:
+            c.fill = fill  # yellow = columns to fill in
+    ws.freeze_panes = "E2"
+
+    yes_no = DataValidation(type="list", formula1='"Yes,No"', allow_blank=True)
+    types = DataValidation(type="list", formula1='"single_answer,conditional,unanswerable"', allow_blank=True)
+    pages = DataValidation(type="whole", operator="between", formula1="1", formula2="20", allow_blank=True)
+    for dv, col in [(yes_no, "E"), (types, "F"), (pages, "H")]:
+        ws.add_data_validation(dv)
+        dv.add(f"{col}2:{col}81")
+
+    info = wb.create_sheet("protocol")
+    for line in PROTOCOL:
+        info.append([line])
+    info["A1"].font = bold
+    info.column_dimensions["A"].width = 110
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(OUT)
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()
