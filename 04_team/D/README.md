@@ -96,7 +96,7 @@ The outcome of each answer is one of:
 |---|---|---|---|---|
 | answerable | 80 | 1.000 | 0.625 | **1.00** [1.00, 1.00] |
 | question type | 80 | 0.975 | 0.375 | **0.96** [0.90, 1.00] |
-| answer (both answerable) | 60 | 0.833 (50/60) | | Wilson 95% CI 0.72–0.91 |
+| answer (both answerable) | 60 | 0.850 (51/60) | | Wilson 95% CI 0.74–0.92 |
 | page (both answerable) | 60 | 0.517 (31/60) | | Wilson 95% CI 0.39–0.64 |
 
 * **Labels.** Both kappas are above 0.8, so agreement is near-perfect. The two annotators chose the same 20 unanswerable questions. There are two type disagreements (`d_disagreements.csv`):
@@ -104,9 +104,9 @@ The outcome of each answer is one of:
   * DOC08_Q5: D labelled it `single_answer`, C labelled it `conditional`.
 * **Answers.** For the 60 answerable questions:
   * 38 matched automatically;
-  * D judged 12 more by hand as the same answer, mostly different formats such as `0.75` vs `75.0%`;
+  * D judged 13 more by hand as the same answer, mostly different formats such as `0.75` vs `75.0%`;
   * 3 were judged partly the same;
-  * 7 were judged different (`d_answer_review.xlsx`).
+  * 6 were judged different (`d_answer_review.xlsx`).
 * **Pages.** The page is the least reliable label. D often cited page 1 when the abstract restates the fact. For DOC02, DOC09 and DOC10, C's page is often one page off from where the text is in the PDF (`d_page_check.csv`).
 
 ## Results: stress test (full run, 60 questions, Tesla T4)
