@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "repo": "b82751b2ef2463ed4e5a4a25f83babe215f2a780",
+  "seed": 17,
+  "beams": 5,
+  "samples": 5,
+  "max_new_tokens": 100,
+  "dtype": "fp16",
+  "transformers": "4.57.1",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "items_sha256": "5302a81b176181d5",
+  "mode": "full",
+  "n_items": 60
+}

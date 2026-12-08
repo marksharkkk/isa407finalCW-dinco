@@ -15,7 +15,8 @@ Part D has two tasks:
 | `code/d_make_annotation_sheet.py` | Creates the blind annotation sheet `annotation/d_annotation_sheet.xlsx` |
 | `code/d_agreement.py` | Cohen's kappa, page check, disagreement list, answer-agreement review |
 | `annotation/` | The annotation sheet and the agreement outputs |
-| `results/` | Small CSVs and figures exported from the notebook |
+| `code/d_analysis.py` | Final labelling and analysis of the notebook predictions (outcomes, confidence shift, calibration, figures) |
+| `results/` | `d_predictions.jsonl` from the full Colab run, analysis CSVs and figures |
 
 ## 1. Second annotation (agreement)
 
@@ -85,7 +86,41 @@ The outcome of each answer is one of:
 1. `python 04_team/D/code/d_build_passages.py` (needs `pypdf`). It rebuilds `d_stress_items.jsonl`.
 2. Open `D_stress_test.ipynb` in Colab with a GPU.
 3. Run with `MODE="smoke"` (6 questions), then with `MODE="full"` (60 questions × 2 versions).
-4. The notebook downloads `member_D_<mode>_results.zip`. Copy the CSVs and PNGs into `results/`.
+4. The notebook downloads `member_D_<mode>_results.zip`. Copy `d_predictions.jsonl` and `run_config.json` into `results/`.
+5. `python 04_team/D/code/d_analysis.py` (pandas, scipy, scikit-learn, matplotlib) writes the final tables and figures.
+   The notebook's own summary tables use the LLM judge alone and are only a preview.
+
+## Results (full run, 60 questions, Tesla T4)
+
+**Labels.** The official LLM judge (no document) mislabels some near-identical numeric answers: it accepted "bge-small-en-v1.5" as matching "all-mpnet-v2" and "39.4%" as matching "41.9%". Because every perturbation is a lexical edit, `d_analysis.py` decides which version of the edited fact an answer contains from the tokens that differ between the gold and the planted answer. The judge is used only for the one pure word-swap item and as a second check on correctness. The judge alone agrees with the final truth label on 94.2% of the 120 answers. The 8 rows where they differ are listed in `results/d_label_audit.csv`; all 8 were checked by hand.
+
+| | original excerpt | perturbed excerpt |
+|---|---|---|
+| answer contains the true fact | 58/60 | 2/60 |
+| answer contains the planted fact | 0/60 | **56/60 (93.3%, 95% CI 84.1–97.4)** |
+| neither | 2/60 | 2/60 |
+| mean DiNCo confidence | 0.933 | 0.954 |
+| DiNCo ECE vs the true fact | 0.042 | 0.932 |
+| DiNCo ECE vs what the excerpt says | 0.042 | 0.053 |
+| answers with DiNCo ≥ 0.8 that are wrong about the true fact | 0 | 54 |
+
+* **The model repeats the planted fact almost every time.** Planted-fact answers: all 27 entity edits and 29 of 33 number edits. The two answers that kept the true value are partial-conflict items: the benchmark name still says "15", and the prior [0.0, 0.6, 0.4] is repeated elsewhere in the excerpt.
+* **Confidence does not drop.** Mean shift (perturbed − original), with 95% paired bootstrap CI and Wilcoxon p:
+
+  | method | shift | 95% CI | Wilcoxon p |
+  |---|---|---|---|
+  | DiNCo | +0.021 | [−0.004, 0.049] | 0.79 |
+  | Verbalized | +0.024 | [0.000, 0.065] | not reported |
+  | Self-consistency | +0.014 | [−0.006, 0.039] | not reported |
+
+  An AUROC near 0.5 for every method (0.48–0.51) means confidence cannot tell the misleading excerpt from the original. On the 55 questions answered with the true fact on the original excerpt and with the planted fact on the perturbed one, DiNCo moves from 0.951 to 0.961.
+* **Reading.** On the original excerpts DiNCo is well calibrated: ECE 0.042, AUROC 0.994, and the only low-confidence answers are the wrong ones. But its distractors, P(true) and samples are all generated from the same excerpt. So DiNCo measures how sure the model is about *what the text says*, not whether the text is true. It is calibrated to the document (ECE 0.053), not to the world (ECE 0.932).
+* **Limits.**
+  * One 4B model.
+  * Excerpts rather than whole documents.
+  * One planted fact per question.
+  * The planted values are plausible but were not checked against domain experts.
+  * 60 paired questions, so rates have wide intervals.
 
 ## Changes from the V2 plan
 
