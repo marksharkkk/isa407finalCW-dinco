@@ -21,48 +21,73 @@ Tool: GPT-6.2 Sol
 15. What alternatives to distillation exist
 16. How should I normalize questions and answers
 17. Why take test from the TriviaQA validation split and the pool from train?
-18. Why do I need `model.eval()` and `requires_grad_(False)` for a frozen model?
-19. How do I verify all parameters are frozen?
-20. How do I get the last hidden state of the last real answer token from a single forward pass?
-21. Why take the hidden state
-22. How do I turn logits into token-level answer probability (log-softmax \+ gather)?
-23. Why are logits for each answer token taken from the position *before* the token, not after?
-24. How do I compute the mean probability over answer tokens
-25. How does `beam_search` from the official repo work and what does it return
-26. What does `lexical_cleaning` do and why is it needed?
-27. How is `get_ptrue` computed and what is P(True) in practice?
-28. How is `run_nli` run and what comes out (NLI probabilities for candidates)?
-29. How is `get_normalized_verbalized_confidence` (NVC) computed?
-30. How does `sample_generations` work and how is self-consistency derived from the samples?
-31. How is `run_sc_nli` computed, and why is the final SC the fraction of pairs with entailment \> 0.9?
-32. How does the judge prompt work, and why does it compare gold\_ans and cand\_ans?
-33. Why does the judge use softmax over yes no tokens with a 0.5 threshold?
-34. How is exact match computed over aliases/normalized\_aliases, and why track it alongside the judge?
-35. How do I measure judge em agreement
-36. Why is the judge only needed on test and not on the pool
-37. How do I compute a Wilson confidence interval for accuracy
-38. How do I compute ECE by hand and verify it matches `eval_metrics.get_ece`?
-39. How do I compute the Brier score, and why is it a "proper scoring rule"
-40. How do I compute selective accuracy at 60% and 80% coverage?
-41. How do I compute AURC and how do I interpret it
-42. How do I bootstrap confidence intervals for the metrics?
-43. How do I compare methods statistically
-44. How do I train a linear/MLP probe on hidden states with teacher labels as targets?
-45. Which loss should I use: MSE, BCE, Huber? Which is best for \[0,1\] labels?
-46. How do I split train/dev/test correctly so the probe never sees test?
-47. How do I prevent probe overfitting (weight decay, early stopping, dropout)?
-48. How do I evaluate the probe with the same metrics (ECE, Brier, AUROC, AURC)?
-49. How do I compare probe vs teacher vs token\_prob on selective accuracy?
-50. What's the cost of a single-forward-pass probe in time/FLOPs relative to the teacher?
-51. How do I count "logical sequence evaluations" instead of Python calls?
-52. How do I estimate tokens for beam, P true prompts, samples, and SC pairs?
-53. Why separate "probe training cost" from "probe inference cost"?
-54. Why does the DiNCo teacher give the best ECE/Brier but not always the best AUROC/AURC
-55. Why can token\_prob have high AUPRC but poor ECE
-56. How do I interpret cases where verbalized confidence is high but the answer is wrong
-57. What does a typical failure case look like
-58. What are the limitations of the experiment
-59. How do I check that the distillation probe didn't just learn answer length or frequency artifacts
+18. How do I save a split manifest (`split_manifest.json`) for reproducibility?
+19. Why do I need `model.eval()` and `requires_grad_(False)` for a frozen model?
+20. How do I verify all parameters are frozen?
+21. Evaluate my code
+22. How do I load the DeBERTa-v3 NLI model and confirm id2label matches entailment/contradiction?
+23. How do I get the token ids for `"Yes"`/`"No"` and check they aren't unk?
+24. How do I correctly apply the chat template with `enable_thinking=False` and `add_generation_prompt=True`?
+25. How do I build a cache key via sha256 over the config (models, revisions, seed, hyperparameters)?
+26. How do I organize a resume-safe on-disk cache via `.npz` and `os.replace`
+27. How do I get the last hidden state of the last real answer token from a single forward pass?
+28. Why take the hidden state
+29. How do I turn logits into token-level answer probability (log-softmax \+ gather)?
+30. Why are logits for each answer token taken from the position *before* the token, not after?
+31. How do I compute the mean probability over answer tokens
+32. How do I handle `attention_mask` correctly when concatenating prompt and answer?
+33. How does `beam_search` from the official repo work and what does it return
+34. What does `lexical_cleaning` do and why is it needed?
+35. How is `get_ptrue` computed and what is P(True) in practice?
+36. How is `run_nli` run and what comes out (NLI probabilities for candidates)?
+37. How is `get_normalized_verbalized_confidence` (NVC) computed?
+38. How does `sample_generations` work and how is self-consistency derived from the samples?
+39. How is `run_sc_nli` computed, and why is the final SC the fraction of pairs with entailment \> 0.9?
+40. How do I build `per_example_seed` for reproducible sampling after resume?
+41. How does the judge prompt work, and why does it compare gold\_ans and cand\_ans?
+42. Why does the judge use softmax over yes no tokens with a 0.5 threshold?
+43. How is exact match computed over aliases/normalized\_aliases, and why track it alongside the judge?
+44. How do I measure judge em agreement
+45. Why is the judge only needed on test and not on the pool
+46. How do I compute a Wilson confidence interval for accuracy
+47. How do I compute ECE by hand and verify it matches `eval_metrics.get_ece`?
+48. Evaluate my code
+49. How do I compute the Brier score, and why is it a "proper scoring rule"
+50. How do I compute selective accuracy at 60% and 80% coverage?
+51. How do I compute AURC and how do I interpret it
+52. How do I plot reliability diagrams for several methods on one figure?
+53. How do I bootstrap confidence intervals for the metrics?
+54. How do I compare methods statistically
+55. How do I train a linear/MLP probe on hidden states with teacher labels as targets?
+56. Which loss should I use: MSE, BCE, Huber? Which is best for \[0,1\] labels?
+57. How do I split train/dev/test correctly so the probe never sees test?
+58. How do I prevent probe overfitting (weight decay, early stopping, dropout)?
+59. How do I evaluate the probe with the same metrics (ECE, Brier, AUROC, AURC)?
+60. How do I compare probe vs teacher vs token\_prob on selective accuracy?
+61. What's the cost of a single-forward-pass probe in time/FLOPs relative to the teacher?
+62. How do I count "logical sequence evaluations" instead of Python calls?
+63. How do I estimate tokens for beam, P true prompts, samples, and SC pairs?
+64. How do I time each stage via `torch.cuda.synchronize()` and `perf_counter`?
+65. How do I compare teacher\_extra\_llm\_sequences against the feature-only cost?
+66. Why separate "probe training cost" from "probe inference cost"?
+67. How do I pin the upstream repo commit and check it out via `git checkout --detach`?
+68. Evaluate my code
+69. How do I patch model loading in the official code via `unittest.mock.patch` to avoid re-downloading?
+70. How do I organize `MODE=smoke/full` for fast debugging and full runs?
+71. How do I log `run_config.json` and `split_manifest.json` alongside the results?
+72. How do I save `test_teacher.jsonl` for downstream analysis
+73. How do I checkpoint per example and resume after a crash
+74. How do I assert all values are finite and in \[0,1\] (`np.isfinite`, assert)
+75. How do I avoid the deprecated `torch_dtype` → `dtype` issue?
+76. How do I handle dependency conflicts in Colab?
+77. Why does the DiNCo teacher give the best ECE/Brier but not always the best AUROC/AURC
+78. Evaluate my code
+79. Why can token\_prob have high AUPRC but poor ECE
+80. How do I interpret cases where verbalized confidence is high but the answer is wrong
+81. What does a typical failure case look like
+82. What are the limitations of the experiment
+83. How do I check that the distillation probe didn't just learn answer length or frequency artifacts
+84. Add comments to my code
 
 ## B: Wentao Qian
 
@@ -173,13 +198,43 @@ Tool for prompts 70–89: OpenAI Codex.
 1. Explain how lexical_cleaning and get_normalized_verbalized_confidence work in the original implementation.
 2. Which parts of the TriviaQA implementation need to change for document QA?
 3. Review my P(true) prompt. Does it correctly handle unanswerable questions without access to the reference answer?
-4. How can I calculate sequence probability and length-normalized token probability from model logits?
-5. How should I group examples with identical confidence scores when constructing a risk-coverage curve?
-6. Why is AUROC undefined when all predictions are correct?
-7. Would truncating documents be a reasonable way to evaluate confidence estimation under incomplete context? What are the limitations?
-8. How can I check whether low confidence on unanswerable questions is related to the model's tendency to reject refusals?
-9. How should I interpret the bootstrap confidence interval for the difference between two AUROC scores?
+4. Suggest a basic function for extracting text from PDFs using PyMuPDF.
+5. Provide a function skeleton for running an experiment with JSONL checkpoints and resuming completed examples.
+6. Write a helper function for calculating ECE with 15 equal-width bins.
+7. How can I calculate sequence probability and length-normalized token probability from model logits?
+8. Implement paired bootstrap confidence intervals for AUROC differences using NumPy and scikit-learn.
+9. How should I group examples with identical confidence scores when constructing a risk-coverage curve?
+10. Why does apply_chat_template return a BatchEncoding instead of a tensor? How should I access input IDs and attention masks?
+11. Fix the Float and Half dtype mismatch during indexed tensor assignment in my NLI function.
+12. Why is AUROC undefined when all predictions are correct?
+13. How can I rerun only the failed examples without losing the existing results?
+14. Would truncating documents be a reasonable way to evaluate confidence estimation under incomplete context? What are the limitations?
+15. How can I check whether low confidence on unanswerable questions is related to the model's tendency to reject refusals?
+16. Suggest a simple regex-based confidence baseline based on whether the prediction is a refusal.
+17. How should I interpret the bootstrap confidence interval for the difference between two AUROC scores?
+18. Write Matplotlib code for comparing AUROC and ECE across document fractions.
+19. Suggest a plot showing mean confidence and accuracy by question type.
+20. Review my notebook for redundant functions and diagnostic cells without changing the experimental methodology or saved results.
+21. Help me separate GPU inference from offline analysis so that the saved results and plots can be reproduced without running the models again.
+22. Help me to collect my prompts.
 
 ## D: Milena Kim
 
-Tool: Claude Code (Claude Opus 5.5)
+Tool: Claude Code (model Claude Opus 5.5), desktop app. Original prompts were in Russian; English translations are given below. Only prompts that directly concern code, data processing, running experiments or the repository are listed. The full list, including explanation-only prompts, is in the appendix of my individual report.
+
+1. [Attached: isa407finalCW-dinco-main.zip (current team repository) and ISA407_AI_Project_Review_261208-1205pm.docx] "Let's do the final project now. Here is the current code, I need to do my part."
+2. "I was added to our team's private GitHub repository. https://github.com/marksharkkk/isa407finalCW-dinco Here is the link, my code has to go into the folder team/D."
+3. "What were the correct settings for running it again?" (about running D_stress_test.ipynb in Colab)
+4. [Pasted: pip dependency-conflict warning from Colab (gradio/diffusers require huggingface-hub>=1.16, installed 0.36.2)] "But the cell has a check mark."
+5. "Was this the cell that takes several minutes? Because the second one has been running for 15 minutes already."
+6. "Great, everything has run. What is the files location?"
+7. [Pasted: OutOfMemoryError: CUDA out of memory traceback from the cell that loads the model and the NLI model]
+8. "Done." (after re-running the notebook and downloading member_D_full_results.zip)
+9. [Attached twice, without text: the result figure d_fig_outcomes_confidence.png from the notebook]
+10. "Is the Excel sheet really fine? It does not scroll sideways properly and the columns shift." (about annotation/d_annotation_sheet.xlsx generated by d_make_annotation_sheet.py)
+11. "Done, I finished it." (my manual annotation of all 80 questions is complete; request to compute agreement with d_agreement.py)
+12. "Done." (my manual review of answer agreement in d_answer_review.xlsx is complete)
+13. "I changed question 6 of document 6." (request to recompute answer agreement)
+14. "Let's make the slide. We are making it in Overleaf, check if you can open it; if not, I will send the code. https://www.overleaf.com/project/6b1808febe40e2a89102197e"
+15. [Pasted: the LaTeX (beamer) source of the group presentation] "Let me just send the whole code." (the Member D frames in 04_team/D/slides/d_frames.tex were generated from this)
+16. [Pasted message from the team leader asking D to confirm the materials are final and to provide a complete dependency list for running the scripts] "Are we all set?"
