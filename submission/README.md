@@ -5,7 +5,7 @@ Reproduction, Cheaper Inference, and Robustness on Document QA
 ## Contributions
 
 - Adelia Iakupova (A): TriviaQA reproduction, baseline evaluation and confidence-probe distillation.
-- Wentao Qian (B, group leader): component ablations, calibrated gate and cascade, equal-budget controls and statistical audits; submission integration.
+- Wentao Qian (B, group leader): component ablations, calibrated gate and cascade, equal-budget controls and statistical audits; established and maintained the team's GitHub repository, coordinated member deliverables and presentation handoff, checked consistency across contributions, and integrated and validated the final group submission.
 - Anna Iurchik (C): document-QA dataset, annotation, transfer experiments, context truncation, selective prediction and refusal-evaluation sensitivity.
 - Milena Kim (D): independent annotation and agreement analysis, paired misleading-document stress test and final result analysis.
 

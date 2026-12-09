@@ -8,7 +8,8 @@
     "D entry points read delivered C JSON, with six exact aliases matching existing D workbook IDs",
     "Added C offline dependency list and D portable dependency alternative",
     "Converted final 24-page PDF to presentation-ready PPTX, preserving page visuals",
-    "Combined supplied English prompt records and described team contributions"
+    "Combined supplied English prompt records and described team contributions",
+    "Expanded the group leader contribution statement to include GitHub setup, coordination, consistency review and final integration"
   ],
   "files": [
     {
@@ -618,13 +619,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3256,
-      "sha256": "1bf6be742c6000dbd8ebce5ec8981309398c6ed5535a44b79e324add4f672e0c"
+      "bytes": 3446,
+      "sha256": "d367275aca852cdc03c89c671079fc985870450086d60dc17d7e51bada24e8db"
     },
     {
       "path": "prompts.md",
-      "bytes": 12256,
-      "sha256": "1cef385d65bd6d30583c5e86a15885aac34625f09c46f53619ce5992d762525f"
+      "bytes": 12544,
+      "sha256": "fe39c59bf73f9bc0e39d78e48c94eb6b4027665f33307b5b17a9ba51981c0411"
     },
     {
       "path": "slides/Presentation_DinCo.pdf",

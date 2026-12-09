@@ -90,6 +90,10 @@ used another chat, its actual prompts must be merged into the group log.
 
 38. Finish our own part first. Are the files large?
 
+## Final contribution-description update (English translation)
+
+- Does the contribution statement mention my work as group leader, including integrating the project and establishing the GitHub repository? Add it if missing, and clarify whether the final presentation has 27 or 24 pages.
+
 ## Experiment prompt templates
 
 These are the actual templates from the original B inference snapshot. Together
