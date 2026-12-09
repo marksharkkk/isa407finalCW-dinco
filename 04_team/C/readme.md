@@ -61,11 +61,17 @@ A simple refusal-based baseline is also included in the additional analysis.
 
 ### Document truncation
 
-To investigate confidence estimation under incomplete context, the experiment uses four document fractions: 10%, 25%, 50%, and 100%.
+The experiment uses four document fractions: 10%, 25%, 50%, and 100%.
 
-Documents are truncated at the token level, while questions and reference answers remain unchanged. Answer correctness is evaluated against the original task and full document context.
+Documents are truncated at the token level, while questions and reference answers remain unchanged.
 
-Each condition contains the same 80 questions, allowing direct comparison across document fractions.
+Two evaluation criteria are considered:
+
+- **Original evaluation:** answer correctness is assessed against the full document and reference answer.
+- **Relaxed evaluation:** refusals under incomplete context are assumed to be justified. This provides a sensitivity analysis of the effect of refusal handling on confidence estimation.
+
+Both evaluations use the same generated answers and confidence scores.
+Each condition contains 80 questions.
 
 ### Evaluation metrics
 
@@ -81,21 +87,22 @@ Additional analysis includes performance by question type and paired bootstrap c
 
 ## Main findings
 
-Answer accuracy increases from 43.8% with 10% of the document to 98.8% with the complete document.
+- With full documents, the model achieves 98.8% accuracy. Both Qwen-based judges agree on all 80 predictions.
+- Under the original evaluation, accuracy decreases to 43.8% at 10% context, mainly due to refusals.
+- DiNCo achieves the highest AUROC at 25% context (0.870), but does not consistently outperform the baselines.
+- Under relaxed evaluation, accuracy reaches 98.8% across all document fractions, substantially changing the calibration results and method rankings.
+- Qualitative error analysis shows that DiNCo can reduce overconfidence when alternative answers disagree, but may fail when the model consistently generates the same incorrect answer.
 
-DiNCo achieves the highest AUROC at the 25% document fraction (0.870), but does not consistently outperform all other methods across different conditions.
-
-Self-consistency and token probability are less effective at distinguishing correct answers from incorrect refusals under severe context truncation.
-
-The results suggest that combining confidence signals can be beneficial when document context is incomplete.
+The results highlight the importance of distinguishing answer correctness, justified refusal, and task completion when evaluating confidence estimation in document QA.
 
 ## Limitations
 
-- A relatively small dataset of 80 questions.
+- A relatively small dataset of 80 questions from 10 documents.
 - A single answer-generation model.
-- Model-based correctness evaluation.
-- Truncation as a controlled simulation of incomplete document context.
-- Limited reliability of AUROC for full documents due to the small number of incorrect answers.
+- Model-based evaluation using judges from the same model family.
+- Truncation is a simplified simulation of incomplete document context.
+- Relaxed evaluation assumes that refusals under incomplete context are justified, without independently verifying evidence availability.
+- The small number of remaining errors limits reliable AUROC comparisons.
 
 ## Reproducibility
 
