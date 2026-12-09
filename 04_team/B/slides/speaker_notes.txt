@@ -1,24 +1,34 @@
 B presentation — 10 December 2026
-Target: about two minutes; 200 English words.
+Simple English speaking script: 211 words, about two minutes.
+Read only the English paragraphs aloud. Chinese lines are rehearsal cues.
 
-Slide 1 (0:00–0:25)
-Following our group's reproduction of DiNCo, we ask which components matter and where extra computation helps. We study distractors and NLI, then test a confidence cascade. This complements the probe's efficiency question. Within each comparison, generated answers and labels stay fixed. Fitting and thresholds use development data.
+Slide 1 (0:00–0:20)
+Our group first tested DiNCo and a cheaper confidence predictor. We now ask which parts help, and when extra work is worth doing. We keep the answers fixed and compare confidence scores.
 
-Slide 2 (0:25–0:55)
-In our development setting, NLI reduces ECE from 0.2295 to 0.1281 with three distractors. The paired interval supports this reduction. Three gives the lowest point ECE, but its difference from four is unresolved. The alias-label audit is also inconclusive, so we keep this conclusion specific to the original setting.
+指图提示：指左右两列。开头接 A 的复现与 probe，说明 B 继续问组件作用与计算预算；没有宣称 A/B 共用同一批题目。
 
-Slide 3 (0:55–1:25)
-The gate uses inexpensive features and sends low-confidence questions to full calibrated DiNCo. Both endpoints are fitted on development labels. DiNCo has lower point ECE on evaluation data, but all three paired intervals include zero. Our cost axis counts generation calls; it excludes P(true), NLI and fitting overhead.
+Slide 2 (0:20–0:50)
+Lower ECE means confidence better matches how often answers are right. NLI checks whether answers agree or conflict in meaning. With up to three other answers, NLI lowers ECE from 0.23 to 0.13. So checking meaning helps here. Three is not clearly better than four, and a smaller check against reference answers gives no clear NLI gain.
 
-Slide 4 (1:25–2:00)
-At 23.2 percent escalation, we save 38.4 percent of generation calls, with ECE 0.0418. More escalation does not consistently help. At 47.2 percent, targeted routing has worse Brier than random routing at the same budget. Our contribution to the group conclusion is that efficiency depends on allocation quality. Next, we examine confidence in document question answering.
+指图提示：指横轴 3 处红点，再指同位置蓝点。0.23 与 0.13 是关／开 NLI 的比较，不是沿蓝线相邻两点的变化。
 
-中文提示
-1. 接住整组复现主线：B 为同一个 DiNCo 研究提供组件与预算证据。
-2. NLI 的明显改善限定于原始 Llama 标签的开发集；3 与 4 的差异没有定论。
-3. DiNCo 的 ECE 点值更低，但三项成对区间都跨 0，不能说普遍显著更好。
-4. 38.4% 只指生成调用；随机对照说明低置信度不一定等于高追加收益。最后交接到文档问答场景。
+Slide 3 (0:50–1:20)
+The gate is a simple first check. Low-confidence questions get full DiNCo. We train it on one set and test it on another. Its AUROC of 0.84 shows it can help separate right from wrong answers. Full DiNCo has lower ECE, but the gap remains uncertain.
 
-上台前只记住四组数字
-0.2295 → 0.1281；0.0473 vs 0.0275；23.2% / 38.4%；47.2% 时 .1709 vs 随机期望 .1653。
-不要在两分钟口播里展开训练细节、临时复现计划或跨成员数值比较；这些放到问答。
+指图提示：先指门控分支图，再指表格 Gate 的 AUROC .8382。0.84 是口头近似值；最后指 ECE 两个数和差值区间。
+
+Slide 4 (1:20–2:00)
+Sending about 23 percent of questions to DiNCo saves 38.4 percent of generation calls, with ECE about 0.042. This offers a useful trade-off. We have not measured running time. But look at the middle of the blue line. At 47 percent, random selection uses the same budget but does better on Brier, another score for confidence errors. Being unsure does not always mean extra work will help. Next, our group tests confidence on questions about documents.
+
+指图提示：先指右侧 38.4%，再指蓝线中间升高的部分及 Brier 对照。23%、47%、.042 是幻灯片 23.2%、47.2%、.0418 的口头近似。最后自然交接 C。
+
+讲解时保留的边界
+- “Keep the answers fixed” 指 B 每项内部比较。不能把分数改善讲成生成答案准确率上升。
+- NLI 是答案之间的意义关系检查，不是外部事实核验。原始开发集有支持，较小的 reference-answer 审计未确认同样收益。
+- AUROC .84 表示对正确／错误答案有排序能力，不表示 84% 答案正确，也不表示与 DiNCo 等效。
+- 38.4% 只算生成调用数，不包含 P(true)、NLI 和训练开销；没有测出实际速度或 token 节省。
+- 随机对照的 Brier 优势限定于约 47% 升级比例；不要推广成任何预算下随机都更好。
+
+上台表达
+每页先说正在回答什么，再指关键图或数字。数字读口头近似即可，不逐项念表。
+英语读完一遍计时，以自己的速度调整停顿。口播之外的问题查 QA.md。

@@ -6,7 +6,7 @@ DiNCo study. The four content slides follow the group Madrid/Beamer template.
 ## Present and rehearse
 
 1. `slides/B_polished.pdf` — current four-slide presentation.
-2. `slides/speaker_notes.txt` — 200-word English script, about two minutes.
+2. `slides/speaker_notes.txt` — 211-word plain-English script, about two minutes.
 3. `slides/QA.md` — concise answers to likely questions.
 4. `slides/OVERLEAF_HANDOFF.md` — precise instructions for merging B only.
 
