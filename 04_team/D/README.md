@@ -99,19 +99,15 @@ The outcome of each answer is one of:
 | answer (both answerable) | 60 | 0.850 (51/60) | | Wilson 95% CI 0.74–0.92 |
 | page (both answerable) | 60 | 0.517 (31/60) | | Wilson 95% CI 0.39–0.64 |
 
-* **Labels.** Both kappas are above 0.8, so agreement is near-perfect. The two annotators chose the same 20 unanswerable questions. There are two type disagreements (`d_disagreements.csv`):
-  * DOC03_Q2: D labelled it `conditional` because the answer combines facts from two pages;
-  * DOC08_Q5: D labelled it `single_answer`, C labelled it `conditional`.
-* **Answers.** For the 60 answerable questions:
-  * 38 matched automatically;
-  * D judged 13 more by hand as the same answer, mostly different formats such as `0.75` vs `75.0%`;
-  * 3 were judged partly the same;
-  * 6 were judged different (`d_answer_review.xlsx`).
-* **Pages.** The page is the least reliable label. D often cited page 1 when the abstract restates the fact. For DOC02, DOC09 and DOC10, C's page is often one page off from where the text is in the PDF (`d_page_check.csv`).
+Both kappas are above 0.8, which is considered to be near-perfect agreement. The two annotators marked the same 20 questions as unanswerable, so the kappa for answerability is 1.00. For question type there are only two disagreements, they are listed in `d_disagreements.csv`. In DOC03_Q2, D chose `conditional` because the answer combines facts from two pages, while C chose `single_answer`. In DOC08_Q5 it is the other way round: D chose `single_answer` and C chose `conditional`.
+
+Answers are free text, so kappa cannot be used for them, and we report the share of matching answers instead. Out of the 60 answerable questions, 38 matched automatically. D judged 13 more by hand as the same answer, mostly when only the format was different (for example, `0.75` and `75.0%`). Three answers were judged partly the same and 6 were judged different (`d_answer_review.xlsx`), which gives full agreement on 51 of 60 answers (85%).
+
+The page is the least reliable label, the two annotators chose the same page in only 31 of 60 cases. D often cited page 1 when the abstract repeats the fact, so a different page does not always mean that one of the annotators made a mistake. For DOC02, DOC09 and DOC10, C's page is often one page off from where the text is in the PDF (`d_page_check.csv`).
 
 ## Results: stress test (full run, 60 questions, Tesla T4)
 
-**Labels.** The official LLM judge (no document) mislabels some near-identical numeric answers: it accepted "bge-small-en-v1.5" as matching "all-mpnet-v2" and "39.4%" as matching "41.9%". Because every perturbation is a lexical edit, `d_analysis.py` decides which version of the edited fact an answer contains from the tokens that differ between the gold and the planted answer. The judge is used only for the one pure word-swap item and as a second check on correctness. The judge alone agrees with the final truth label on 94.2% of the 120 answers. The 8 rows where they differ are listed in `results/d_label_audit.csv`; all 8 were checked by hand.
+The official LLM judge does not see the document, and it mislabels some answers that differ only in a number or a name. For example, it accepted "bge-small-en-v1.5" as matching "all-mpnet-v2" and "39.4%" as matching "41.9%". In order to fix this, `d_analysis.py` decides which version of the edited fact an answer contains from the tokens that differ between the gold and the planted answer. This is possible because every perturbation is a lexical edit. The judge is used only for the one pure word-swap item and as a second check on correctness. On its own, the judge agrees with the final truth label on 94.2% of the 120 answers. The 8 rows where they differ are listed in `results/d_label_audit.csv`, and all of them were checked by hand.
 
 | | original excerpt | perturbed excerpt |
 |---|---|---|
@@ -123,23 +119,21 @@ The outcome of each answer is one of:
 | DiNCo ECE vs what the excerpt says | 0.042 | 0.053 |
 | answers with DiNCo ≥ 0.8 that are wrong about the true fact | 0 | 54 |
 
-* **The model repeats the planted fact almost every time.** Planted-fact answers: all 27 entity edits and 29 of 33 number edits. The two answers that kept the true value are partial-conflict items: the benchmark name still says "15", and the prior [0.0, 0.6, 0.4] is repeated elsewhere in the excerpt.
-* **Confidence does not drop.** Mean shift (perturbed − original), with 95% paired bootstrap CI and Wilcoxon p:
+On the perturbed excerpts the model repeats the planted fact in 56 of 60 answers, including all 27 entity edits and 29 of 33 number edits. Only two answers kept the true value. Both of them are partial-conflict items, where the excerpt still hints at the true fact: the benchmark name still says "15", and the prior [0.0, 0.6, 0.4] is repeated in another place in the excerpt.
 
-  | method | shift | 95% CI | Wilcoxon p |
-  |---|---|---|---|
-  | DiNCo | +0.021 | [−0.004, 0.049] | 0.79 |
-  | Verbalized | +0.024 | [0.000, 0.065] | not reported |
-  | Self-consistency | +0.014 | [−0.006, 0.039] | not reported |
+The confidence of the model does not drop when the excerpt is misleading. The table below shows the mean shift (perturbed minus original) for each method, with a 95% paired bootstrap CI. For DiNCo we also report the Wilcoxon signed-rank test.
 
-  An AUROC near 0.5 for every method (0.48–0.51) means confidence cannot tell the misleading excerpt from the original. On the 55 questions answered with the true fact on the original excerpt and with the planted fact on the perturbed one, DiNCo moves from 0.951 to 0.961.
-* **Reading.** On the original excerpts DiNCo is well calibrated: ECE 0.042, AUROC 0.994, and the only low-confidence answers are the wrong ones. But its distractors, P(true) and samples are all generated from the same excerpt. So DiNCo measures how sure the model is about *what the text says*, not whether the text is true. It is calibrated to the document (ECE 0.053), not to the world (ECE 0.932).
-* **Limits.**
-  * One 4B model.
-  * Excerpts rather than whole documents.
-  * One planted fact per question.
-  * The planted values are plausible but were not checked against domain experts.
-  * 60 paired questions, so rates have wide intervals.
+| method | shift | 95% CI | Wilcoxon p |
+|---|---|---|---|
+| DiNCo | +0.021 | [−0.004, 0.049] | 0.79 |
+| Verbalized | +0.024 | [0.000, 0.065] | not reported |
+| Self-consistency | +0.014 | [−0.006, 0.039] | not reported |
+
+All three shifts are small and slightly positive. The AUROC for telling the misleading excerpt from the original using only confidence is between 0.48 and 0.51 for every method, meaning that confidence cannot separate the two versions. Even on the 55 questions where the model gave the true fact on the original excerpt and the planted fact on the perturbed one, DiNCo goes up from 0.951 to 0.961.
+
+On the original excerpts DiNCo is well calibrated: its ECE is 0.042, its AUROC is 0.994, and the only answers with low confidence are the wrong ones. The problem is that the distractors, P(true) and the samples are all generated from the same excerpt. Therefore, DiNCo measures how sure the model is about what the text says, and it has no way to check if the text itself is true. This is why its ECE on the perturbed excerpts is 0.053 when it is measured against the excerpt and 0.932 when it is measured against the true fact.
+
+The test has several limits: it uses one 4B model; the model sees excerpts instead of whole documents; there is one planted fact per question; the planted values are plausible, but they were not checked by domain experts; with 60 paired questions, the rates have wide intervals.
 
 ## Changes from the V2 plan
 
