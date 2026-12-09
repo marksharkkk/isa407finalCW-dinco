@@ -67,18 +67,16 @@ def brier(y_true, conf):
 
 
 def selective_accuracy(y_true, conf, coverage):
-    n = max(1, int(round(len(conf) * coverage)))
-    order = np.argsort(-conf)
-    chosen = order[:n]
-    return float(y_true[chosen].mean())
+    import math
+    from b_shared_metrics import risk_curve
+    return 1-risk_curve(y_true, conf)[max(1,math.ceil(len(conf)*coverage))-1]
 
 
 def risk_coverage_auc(y_true, conf):
-    order = np.argsort(-conf)
-    y = y_true[order]
-    risk = 1.0 - np.cumsum(y) / np.arange(1, len(y) + 1)
-    coverage = np.arange(1, len(y) + 1) / len(y)
-    return float(np.trapezoid(risk, coverage))
+    """Discrete mean-risk AURC, matching A; replaces legacy trapezoid."""
+    from b_shared_metrics import risk_curve
+    risk=risk_curve(y_true,conf)
+    return float(sum(risk)/len(risk))
 
 
 def safe_auc(y_true, conf):
@@ -103,19 +101,8 @@ def safe_auc(y_true, conf):
 
 
 def safe_ap(y_true, conf):
-    if len(np.unique(y_true)) < 2:
-        return float("nan")
-    order = np.argsort(-conf)
-    y = y_true[order]
-    tp = np.cumsum(y)
-    precision = tp / np.arange(1, len(y) + 1)
-    recall = tp / tp[-1]
-    ap = 0.0
-    prev_recall = 0.0
-    for p, r in zip(precision, recall):
-        ap += (r - prev_recall) * p
-        prev_recall = r
-    return float(ap)
+    from b_shared_metrics import metrics
+    return metrics(y_true,conf)["AUPRC"]
 
 
 def load_answers_and_lengths(results_dir):

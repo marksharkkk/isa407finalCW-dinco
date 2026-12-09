@@ -3,7 +3,7 @@
 This script does not run a model. It reads the candidate-level arrays saved by
 the official DiNCo pipeline and recomputes NVC for:
 
-    k in {1, 3, 4}          (number of candidates including the main answer)
+    k in {1, 2, 3, 4, 5}    (number of candidates including the main answer)
     NLI on / off
 
 Expected input files from the official pipeline:
@@ -26,7 +26,7 @@ import csv
 import os
 
 import numpy as np
-
+from b_analysis import safe_ap, selective_accuracy, risk_coverage_auc
 
 def load_array(path):
     import torch
@@ -35,7 +35,6 @@ def load_array(path):
         raise FileNotFoundError(path)
     x = torch.load(path, map_location="cpu")
     return x.detach().cpu().numpy().astype(float)
-
 
 def ece(y_true, conf, n_bins=15):
     conf = np.clip(conf, 0.0, 1.0)
@@ -49,10 +48,8 @@ def ece(y_true, conf, n_bins=15):
         total += mask.mean() * abs(y_true[mask].mean() - conf[mask].mean())
     return float(total)
 
-
 def brier(y_true, conf):
     return float(np.mean((np.clip(conf, 0.0, 1.0) - y_true) ** 2))
-
 
 def safe_auc(y_true, conf):
     if len(np.unique(y_true)) < 2:
@@ -72,37 +69,6 @@ def safe_auc(y_true, conf):
     n_neg = len(sorted_y) - n_pos
     sum_pos = ranks[y_true == 1].sum()
     return float((sum_pos - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg))
-
-
-def safe_ap(y_true, conf):
-    if len(np.unique(y_true)) < 2:
-        return float("nan")
-    order = np.argsort(-conf)
-    y = y_true[order]
-    tp = np.cumsum(y)
-    precision = tp / np.arange(1, len(y) + 1)
-    recall = tp / tp[-1]
-    ap = 0.0
-    prev = 0.0
-    for p, r in zip(precision, recall):
-        ap += (r - prev) * p
-        prev = r
-    return float(ap)
-
-
-def selective_accuracy(y_true, conf, coverage):
-    n = max(1, int(round(len(conf) * coverage)))
-    order = np.argsort(-conf)[:n]
-    return float(y_true[order].mean())
-
-
-def risk_coverage_auc(y_true, conf):
-    order = np.argsort(-conf)
-    y = y_true[order]
-    risk = 1.0 - np.cumsum(y) / np.arange(1, len(y) + 1)
-    coverage = np.arange(1, len(y) + 1) / len(y)
-    return float(np.trapezoid(risk, coverage))
-
 
 def normalize_nvc(ptrues, nlis, k, use_nli):
     """Reimplementation of the official NVC formula for a candidate prefix."""
@@ -133,7 +99,6 @@ def normalize_nvc(ptrues, nlis, k, use_nli):
     out[use_ratio] = numerator[use_ratio] / denominator[use_ratio]
     return out
 
-
 def make_demo(n=300, m=5, seed=17):
     rng = np.random.default_rng(seed)
     correct = rng.binomial(1, 0.55, size=n)
@@ -142,12 +107,11 @@ def make_demo(n=300, m=5, seed=17):
     nlis = rng.dirichlet([1.0, 1.0, 1.0], size=(n, m, m))
     return ptrues, nlis, correct
 
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", default=None)
     parser.add_argument("--out_dir", default=os.path.join("results", "B", "ablation"))
-    parser.add_argument("--ks", default="1,3,4")
+    parser.add_argument("--ks", default="1,2,3,4,5")
     parser.add_argument("--n_bins", type=int, default=15)
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
@@ -194,7 +158,6 @@ def main():
     print(f"Saved {path}")
     for row in rows:
         print(row)
-
 
 if __name__ == "__main__":
     main()

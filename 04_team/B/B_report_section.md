@@ -1,152 +1,105 @@
-# B. Ablations, Confidence Cascade, and Cost–Calibration Trade-off
+# B. Component Validation and Computation Budgets within the Group DiNCo Study
 
-> Draft section for the group report. All numbers come from the B run on 2026-12-01 (Qwen3-4B-Instruct-2507, TriviaQA rc.nocontext, Llama-3.1-8B judge). Source CSVs are in `04_team/B/data/`. This section is intentionally written as a negative/neutral result: the cascade hypothesis did not survive held-out validation.
+## B.1 Role in the joint research question
 
-## B.1 Scope and protocol
+The group investigates when DiNCo confidence is reliable, affordable and robust. Following the reproduction framework in A, B tests which components contribute and whether selective computation preserves useful confidence. Probe distillation and confidence routing address complementary efficiency questions. The document-QA and misleading-document experiments address transfer and robustness; B's TriviaQA findings alone do not establish either.
 
-B is responsible for two questions in the proposal:
+B contributes component ablations, calibrated-gate evaluation and equal-budget controls. The 9 December update aligns metric definitions with A, adds an actual 300-question selection/alias audit, and provides a direct A-export bridge. **The direct bridge has not run: A's exported per-question records are not currently available.** No cross-member performance ranking is claimed.
 
-1. Which components matter: the number of distractors \(k\) and NLI weighting.
-2. Can a confidence cascade run full DiNCo only on uncertain questions and keep most of the calibration gain at lower cost?
+## B.2 Protocol and comparisons
 
-We evaluate on TriviaQA `rc.nocontext`. The development set is the validation split (1000 questions), used for all feature and threshold choices. The held-out test set is a disjoint sample of 1000 questions from the training split. The test set was generated after the protocol in this subsection was fixed and was evaluated once.
+The existing B run uses Qwen3-4B-Instruct-2507, DeBERTa NLI and a Llama-3.1-8B judge on TriviaQA rc.nocontext. Development has 1,000 rows (979 distinct question IDs); evaluation has 1,000 rows (997 distinct IDs), sampled from disjoint validation and training splits respectively. No question-ID overlap was found. Development labels fit the gate and calibrators and set routing thresholds.
 
-Models and metrics: Qwen3-4B-Instruct-2507 in fp16; DeBERTa-v3-base-mnli-fever-anli for NLI; Llama-3.1-8B-Instruct as the answer judge. Calibration is measured with ECE (15 bins), Brier score, AUROC, AUPRC, selective accuracy at 60%/80% coverage, and risk–coverage AUC. Confidence intervals are bootstrap 95% intervals over questions; paired comparisons use the same resamples.
+The original evaluation was held out from fitting. The added December analyses reuse already inspected predictions, so they are supplementary, exploratory analyses, not a new confirmatory holdout. Cluster bootstrap intervals resample question IDs, keeping duplicate rows together; fitted calibrators remain fixed.
 
-Cost is reported as generation calls per question: 1 call = one beam-search generation (5 beams) or one 5-sample self-consistency generation. The cheap gate also needs one short P(true) forward pass; this is cheaper than a generation call but is not counted in the calls axis. Latency and token counts were not measured.
+A's notebook uses 300 unique validation questions, Qwen as judge, genuine answer-token probability, and a different SC seed scheme. Consequently, B's larger experiment is an additional validation setting. It is not the common benchmark for ranking A's probe against B's calibrated gate. See [protocol alignment](PROTOCOL_ALIGNMENT.md).
 
-## B.2 Main results on the development set
+### Shared metric definitions
 
-Accuracy is 0.48 for every method because confidence does not change the generated answer.
+All current B analysis entry points use the A-compatible selective convention: expected random ordering within exact confidence ties, ceiling for requested coverage, grouped average precision, and discrete mean-risk AURC. ECE uses 15 equal-width bins, Brier is mean squared probability error and AUROC uses average ranks for ties. A's torch float32 ECE may have small boundary/rounding differences from the shared evaluator's float64 arithmetic.
 
-| Method | ECE | Brier | AUROC | AUPRC | SelAcc@60 | SelAcc@80 | Calls |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Verbalized | 0.2673 | 0.2688 | 0.7764 | 0.7051 | 0.7000 | 0.5700 | 2 |
-| Self-consistency | 0.2763 | 0.2712 | 0.7615 | 0.6870 | 0.6650 | 0.5650 | 2 |
-| NVC (main + distractors, NLI) | 0.1294 | 0.1926 | 0.8100 | 0.7532 | 0.6850 | 0.5713 | 2 |
-| DiNCo (NVC + SC) | 0.1313 | 0.1741 | 0.8537 | 0.8128 | 0.7017 | 0.5863 | 2 |
-| Token-prob | 0.2725 | 0.2658 | 0.8034 | 0.8030 | 0.6517 | 0.5650 | 1 |
+The legacy feature labelled `Token-prob` in the original B scripts is **exp(beam sequence score / whitespace word count)**. It is a beam-score proxy, not A's geometric mean of actual answer-token probabilities. Legacy internal variable names remain for compatibility; current text and supplemental tables use the explicit proxy name.
 
-Two observations matter for the rest of the section. First, NVC and DiNCo reduce ECE substantially relative to Verbalized and SC. Second, most of that gain is calibration: after isotonic calibration on dev, DiNCo reaches ECE 0.0405 (not shown in the table), while its ranking quality (AUROC 0.8537) is only modestly better than token-prob (0.8034).
+## B.3 Completed component ablations
 
-## B.3 Distractor-count and NLI ablations
+The ablation recomputes NVC on fixed generated answers. Candidate counts are prefix maxima after cleaning; a row may contain fewer candidates than the configured limit.
 
-We recompute NVC from the saved candidate-level arrays, without rerunning the model, for \(k \in \{1,3,4,5\}\) candidates and NLI on/off.
-
-| Candidates \(k\) | NLI off ECE | NLI on ECE |
+| Maximum distractors | NLI off ECE | NLI on ECE |
 |---:|---:|---:|
-| 1 (main answer only) | 0.2673 | 0.2673 |
-| 3 | 0.2057 | 0.1366 |
-| 4 | 0.2295 | 0.1281 |
-| 5 | 0.2426 | 0.1294 |
+| 0 | .2673 | .2673 |
+| 1 | .2039 | .1759 |
+| 2 | .2057 | .1366 |
+| 3 | .2295 | .1281 |
+| 4 | .2426 | .1294 |
 
-NLI weighting is the component that matters: at \(k=4\), removing NLI increases ECE from 0.1281 to 0.2295. The best configuration is \(k=4\) (main answer plus three distractors). Adding the fifth beam candidate (\(k=5\)) slightly hurts, which is consistent with the weakest candidate adding noise. With \(k=1\) there are no pairs, so the NLI switch has no effect by construction.
+On the original development rows and Llama labels, NLI-on minus off at three distractors is -.10136, with question-cluster 95% interval [-.12204, -.06900]. The three-versus-four distractor difference is unresolved. Thus the result supports NLI in this setting, not a universal optimal candidate count. Sources: `data/enhanced/ablation_complete.csv` and `dev_cluster_paired.csv`.
 
-## B.4 Held-out validation of the cascade gate
+The additional 300-row alias audit changes both subset and label convention. At three distractors NLI-on ECE is .2117 versus .2013 off; at four, .2099 versus .2257. These point results do not reproduce the original pattern uniformly. Subset and label effects cannot be separated by this audit. We therefore do not generalize the NLI conclusion across labels or populations. Both alias-audit paired 95% intervals include zero: [-.03776, .07690] at three distractors and [-.06178, .04791] at four. Sources are in `data/alias_audit/paired.csv`.
 
-The proposal's cascade uses raw token probability as the cheap gate. On dev, raw token-prob has ECE 0.2725. We therefore tested a calibrated gate:
+## B.4 Calibrated gate on the larger evaluation setting
 
-- features: token-prob, beam margin (top-1 minus top-2 log-prob), main-answer P(true), answer length;
-- model: logistic regression with internal isotonic calibration;
-- all fitting and threshold selection on dev only;
-- test evaluated once on the disjoint train-split sample.
+The gate combines the beam-score proxy, beam margin, P(true) and log answer word count. Logistic regression with internal isotonic calibration and the DiNCo isotonic calibrator use development labels only.
 
-The test set contains 1000 questions. Judge accuracy is 0.479; normalized exact match against TriviaQA gold aliases is 0.391; the two labels agree on 90.4% of questions.
+| Method | ECE | Brier | AUROC | AUPRC | AURC |
+|---|---:|---:|---:|---:|---:|
+| Constant development accuracy | .0010 | .2496 | .5000 | .4790 | .5210 |
+| Beam-score proxy, raw | .2815 | .2706 | .7979 | .7574 | .3071 |
+| Beam-score proxy, calibrated | .0422 | .1859 | .7958 | .7489 | .3045 |
+| P(true), calibrated | .0370 | .1857 | .7568 | .6686 | .3603 |
+| DiNCo, raw | .1452 | .1865 | .8372 | .8022 | .2780 |
+| DiNCo, calibrated | .0275 | .1658 | .8343 | .7866 | .2808 |
+| Calibrated gate | .0473 | .1649 | .8382 | .7930 | .2816 |
 
-| Method | ECE | Brier | AUROC |
-|---|---:|---:|---:|
-| Verbalized | 0.3022 | 0.2987 | 0.7569 |
-| Self-consistency | 0.2860 | 0.2761 | 0.7663 |
-| NVC | 0.1360 | 0.2073 | 0.7897 |
-| DiNCo (raw) | 0.1452 | 0.1865 | 0.8372 |
-| Token-prob (raw) | 0.2815 | 0.2706 | 0.7979 |
-| Token-prob (calibrated) | 0.0422 | 0.1859 | 0.7958 |
-| P(true) (calibrated) | 0.0370 | 0.1857 | 0.7568 |
-| **DiNCo (calibrated)** | **0.0275** | 0.1658 | 0.8343 |
-| **Cheap gate** | 0.0473 | 0.1649 | 0.8382 |
-| Gate without P(true) | 0.0467 | 0.1836 | 0.8027 |
-| Gate + NVC | 0.0517 | 0.1585 | 0.8504 |
-| Gate + SC | 0.0528 | 0.1638 | 0.8399 |
-| Gate + NVC + SC | 0.0534 | 0.1569 | 0.8523 |
+The observed gate-minus-DiNCo ECE difference is **+.01982**, replacing the old .0218 value, which was a bootstrap mean. Its question-cluster 95% interval is [-.00051, .04319]; Brier and AUROC intervals also include zero. Across eight ECE binning specifications, the direction persists but interval exclusion is sensitive to the specification. We report lower point ECE for calibrated DiNCo, without a universal significant-superiority claim.
 
-Paired bootstrap, cheap gate minus calibrated DiNCo:
+The constant baseline demonstrates that a small ECE alone does not imply useful confidence: it has no ranking or selective-prediction skill. Frozen predictions and seven-method metrics are in `data/enhanced/`; `code/b_verify_frozen.py` reproduces all seven metrics per method using the shared standard-library evaluator.
 
-- ECE: +0.0218, 95% CI [0.0002, 0.0419], \(p=0.048\). The gate is significantly worse calibrated.
-- Brier: -0.0008, 95% CI [-0.0104, 0.0090], \(p=0.873\). No difference.
-- AUROC: +0.0037, 95% CI [-0.0138, 0.0210], \(p=0.670\). No difference.
+## B.5 Equal-budget routing control
 
-Adding expensive signals helps ranking but not calibration. Relative to calibrated DiNCo, gate + NVC improves Brier by 0.0072 (\(p=0.047\)) and AUROC by 0.0160 (\(p=0.014\)), but ECE is 0.0244 worse (\(p=0.024\)). Gate + NVC + SC improves Brier by 0.0088 (\(p=0.010\)) and AUROC by 0.0179 (\(p=0.002\)), while ECE is 0.0267 worse (\(p=0.016\)).
+![Budget control](figures/budget_control.png)
 
-The label-count learning curve tells the same story. With more dev labels the gate catches up on Brier and AUROC, but never on ECE:
-
-| Dev labels | Gate ECE | DiNCo ECE | Gate Brier | DiNCo Brier | Gate AUROC | DiNCo AUROC |
-|---:|---:|---:|---:|---:|---:|---:|
-| 25 | 0.1355 | 0.1252 | 0.2072 | 0.1900 | 0.7820 | 0.8081 |
-| 100 | 0.0886 | 0.0719 | 0.1744 | 0.1733 | 0.8319 | 0.8264 |
-| 400 | 0.0669 | 0.0471 | 0.1678 | 0.1674 | 0.8371 | 0.8336 |
-| 1000 | 0.0473 | 0.0275 | 0.1649 | 0.1658 | 0.8382 | 0.8343 |
-
-Under the stricter gold-alias labels, the direction is unchanged: DiNCo remains better calibrated (ECE 0.1071 vs 0.1194), while the gate has better Brier (0.1795 vs 0.1949) and AUROC (0.8310 vs 0.7912). The calibration advantage of DiNCo is therefore not an artifact of the Llama judge alone.
-
-## B.5 Cascade cost–calibration trade-off
-
-![Cost–calibration Pareto](figures/cost_calibration_pareto.png)
-
-*Figure B.1.* Cost–calibration Pareto on dev (left) and held-out test (right). The blue curve escalates a growing fraction of questions from the cheap gate to full calibrated DiNCo; the star is full DiNCo. The calls axis counts generation calls only; P(true) forward passes and NLI calls are not counted.
-
-On the held-out test, escalation does not produce a free lunch:
-
-| Share sent to DiNCo | Calls/question | ECE | Brier | AUROC |
+| Evaluation escalation share | Generation-call proxy | Targeted ECE | Targeted Brier | Random mean ECE |
 |---:|---:|---:|---:|---:|
-| 0% | 1.000 | 0.0473 | 0.1649 | 0.8382 |
-| 23.2% | 1.232 | 0.0418 | 0.1641 | 0.8396 |
-| 47.2% | 1.472 | 0.0596 | 0.1709 | 0.8304 |
-| 70.1% | 1.701 | 0.0579 | 0.1663 | 0.8402 |
-| 100% | 2.000 | 0.0275 | 0.1658 | 0.8343 |
+| 0% | 1.000 | .0473 | .1649 | .0473 |
+| 23.2% | 1.232 | .0418 | .1641 | .0474 |
+| 47.2% | 1.472 | .0596 | .1709 | .0448 |
+| 70.1% | 1.701 | .0579 | .1663 | .0396 |
+| 100% | 2.000 | .0275 | .1658 | .0275 |
 
-Escalating about 23% of questions improves ECE from 0.0473 to 0.0418, but full DiNCo is still much better calibrated (0.0275) at 2 calls. The middle of the curve is non-monotonic and does not dominate full DiNCo. The cascade therefore does not satisfy the proposal's goal of keeping most of the calibration gain at a fraction of the cost.
+Each random reference uses exactly the targeted number of escalations; the plotted ECE averages 300 allocations. At 47.2%, targeted Brier minus the exact expected random-policy Brier is +.00560, with question-cluster 95% interval [.00096, .01023]. At 23.2%, the corresponding Brier comparison is inconclusive. Low confidence does not reliably identify the largest marginal benefit from extra computation.
 
-## B.6 What B contributes
+The **38.4% saving** is (2 - 1.232)/2 in a narrow generation-call proxy. It excludes P(true), NLI, fitting and routing overhead; actual latency and token savings were not measured. It cannot be compared with A's total confidence-model invocations or latency speedup. The common A-export bridge includes the extra token-confidence forward pass rather than assuming it is free.
 
-The positive claim that a cheap calibrated gate can replace full DiNCo does **not** hold on the held-out test. The result is a negative/neutral finding with three useful pieces of evidence:
+## B.6 Completed selection and alias-label audit
 
-1. **DiNCo's unique value is calibration, not ranking.** Cheap signals (token-prob, beam margin, P(true), length) can match DiNCo on Brier and AUROC once enough dev labels are available, but they do not match its ECE.
-2. **NLI and SC add ranking information, not calibration.** Adding NVC/SC to the gate improves Brier and AUROC but leaves ECE worse than calibrated DiNCo.
-3. **The cascade is not a free lunch.** Full DiNCo remains the best-calibrated option; partial escalation gives only small ECE improvements at intermediate cost.
+`code/b_subset_alignment.py` reconstructs A's documented validation-selection rule: seed-17 permutation, unique normalized question text, exclusion of the two few-shot examples and nonempty gold answers. All 300 selected rows are covered by B's saved arrays, with 300 distinct IDs. The first five questions and answers match A's displayed notebook preview. Full identity verification still needs A's exported split manifest.
 
-This also explains why the earlier development-set result looked positive: the gate and its features were developed on the same validation questions, even with cross-fitting. The independent train-split test removed that optimism and reversed the conclusion. We report the negative result rather than selecting a favourable split.
+The audit reuses B's frozen scores and A-style gold-alias normalization. Accuracy is 128/300 (.4267). ECE is .3227 for verbalized confidence and .1930 for raw DiNCo. These are **alias-labelled B audit results**, not A's Qwen-judge metrics. It also evaluates raw P(true) routing with thresholds from disjoint train rows, avoiding reuse of B's supervised dev-fitted gate on the same 300 validation questions. This is a separate raw-gate diagnostic, not the calibrated-gate experiment in B.4.
 
-## B.7 Limitations and deviations from the proposal
+The raw P(true) route is non-monotonic and does not establish a broadly successful cascade. Neither these rows nor the extra robustness analyses are new unseen evaluation data. Sources and limitations are recorded in `data/alias_audit/manifest.json`.
 
-- **One model and one dataset.** All results use Qwen3-4B-Instruct-2507 on TriviaQA. Generalization to Qwen3-8B, SimpleQA, FActScore, or document QA is not tested.
-- **Judge.** The answer judge is Llama-3.1-8B-Instruct, not Qwen3-4B as in the proposal. The gold-alias check mitigates but does not eliminate judge dependence.
-- **Sample size.** The proposal planned 300 TriviaQA questions; we used 1000 dev and 1000 disjoint test questions. This is a deviation in the direction of more data, not fewer.
-- **Cost.** Calls are a coarse proxy. We did not measure latency or token counts; P(true) forward passes and NLI pairs are not included in the calls axis.
-- **Test distribution.** The held-out test is a different split of the same dataset, not a different dataset. It tests split generalization, not domain generalization.
-- **Statistical scope.** Bootstrap intervals quantify question sampling; they do not cover model selection or judge uncertainty.
+## B.7 Direct shared-output bridge: implementation ready, empirical run pending
 
-## B.8 Reproducibility
+`code/b_a_bridge.py` accepts A's `test_predictions.jsonl`, `dev_teacher.jsonl` and `run_config.json`. It reuses exactly the same test answers, candidate scores, Qwen judge labels and true answer-token probabilities, includes A's probe if exported, and sets raw token-gate thresholds from A's development rows without correctness-label fitting. It reconstructs NVC before reporting ablations and compares routing against equal-count random allocation.
 
-| Script | Purpose |
-|---|---|
-| `b_ablation.py` | Recompute NVC for \(k\) and NLI on/off from saved arrays |
-| `b_analysis.py` | Five confidence methods, ECE/Brier/AUROC/AUPRC/selective metrics, cascade table |
-| `b_cascade_v2.py` | Calibrated gate, forced-share cascade, feature variants |
-| `b_gate_stability.py` | Repeated 50/50 split stability check |
-| `b_gate_validate.py` | Held-out dev/test protocol, learning curve, alias labels, paired bootstrap |
+It reports confidence-only and fixed-beam end-to-end LLM invocations separately. Full DiNCo needs two confidence LLM invocations; the cascade pays one additional token-confidence forward plus teacher scoring on escalated rows. Latency is a replay estimate from A's saved stages, not a live cascade timing measurement. The calibrated B gate remains a distinct supervised extension.
 
-Example commands (paths refer to the run directory containing the official DiNCo outputs; scripts are in `04_team/B/code/`):
+This bridge passed software tests on explicitly synthetic fixtures, including missing-input and split-leakage rejection. **There are no empirical A-export bridge results yet.** A's exported records were absent from the repository and accessible sources; all lab GPUs had existing processes during the check. Nothing in this section implies a new inference run or a completed unified A/B comparison.
+
+## B.8 Reproduction and handoff
+
+- Presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider. The older root `B_slides.pptx` is superseded.
+- Current enhanced results: `data/enhanced/`; completed selection/alias audit: `data/alias_audit/`.
+- Historical rounded root CSVs and the original cost plot remain provenance artefacts; use the enhanced tables and report above for current claims.
+- Original arrays and datasets remain on the lab machine, outside Git; hashes are in the manifests. Current metric definitions intentionally differ from old arbitrary-tie/trapezoid summaries.
 
 ```bash
-python 04_team/B/code/b_ablation.py --results <official_output_dir> --out_dir results/repro --ks 1,3,4,5
-python 04_team/B/code/b_analysis.py --results <official_output_dir> --out_dir results/repro
-python 04_team/B/code/b_cascade_v2.py --results <official_output_dir> --out_dir results/repro
-python 04_team/B/code/b_gate_validate.py \
-  --dev_results <dev_official_output_dir> \
-  --test_results <test_official_output_dir> \
-  --dev_data data/triviaqa_dev_1000.parquet \
-  --test_data data/triviaqa_test_1000.parquet \
-  --out_dir results/gate_validate
+python 04_team/B/code/test_shared_metrics.py
+python 04_team/B/code/b_verify_frozen.py
+# Existing lab environment, no new model inference:
+python 04_team/B/code/b_subset_alignment.py --run-dir /path/to/original_B_run --out-dir /path/to/alias_audit
+# Once A exports are available; extract outside Git:
+python 04_team/B/code/b_a_bridge.py --a-export /path/to/member_A/full --out-dir /path/to/a_bridge
 ```
 
-Result CSVs used in this section are under `04_team/B/data/`; B scripts are under `04_team/B/code/`. The standalone reproducibility package is kept outside the repository. The raw remote outputs are in that offline package; `verify_tables.py` checks the curated tables against them (current status: PASS).
+B's contribution to the joint conclusion is mechanism and budget evidence, with explicit setting and label dependence. Transfer and robustness require the group's other evidence. No unsupported cross-member ranking or undocumented experimental dependency is asserted.

@@ -146,7 +146,8 @@ def paired_bootstrap(y, conf_a, conf_b, n_boot, seed):
         lo = float(np.quantile(vals, 0.025))
         hi = float(np.quantile(vals, 0.975))
         p = 2.0 * min(float((vals <= 0).mean()), float((vals >= 0).mean()))
-        out[key] = {"mean": mean, "lo": lo, "hi": hi, "p": min(1.0, p)}
+        point = metrics(y, conf_a)[key] - metrics(y, conf_b)[key]
+        out[key] = {"mean": mean, "point": point, "lo": lo, "hi": hi, "p": min(1.0, p)}
     return out
 
 
@@ -223,7 +224,7 @@ def main():
         diffs = paired_bootstrap(y_test, confs[name], confs["DiNCo_cal"], args.n_boot, args.seed)
         row = {"method": name, "baseline": "DiNCo_cal"}
         for key, val in diffs.items():
-            row.update({f"{key}_diff": val["mean"], f"{key}_lo": val["lo"],
+            row.update({f"{key}_diff": val["point"], f"{key}_bootstrap_mean": val["mean"], f"{key}_lo": val["lo"],
                         f"{key}_hi": val["hi"], f"{key}_p": val["p"]})
         paired_rows.append(row)
     with open(os.path.join(args.out_dir, "b_gate_paired.csv"), "w", newline="", encoding="utf-8") as f:

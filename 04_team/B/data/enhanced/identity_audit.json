@@ -1,0 +1,14 @@
+{
+  "test_rows": 1000,
+  "test_unique_ids": 997,
+  "duplicate_counts": {
+    "qw_6041": 2,
+    "qw_9135": 2,
+    "sfq_3324": 2
+  },
+  "alias_accuracy": 0.391,
+  "judge_alias_agreement": 0.904,
+  "source_alignment": "Alias labels independently reconstructed from original parquet and saved answers reproduce original figures.",
+  "dev_rows": 1000,
+  "dev_unique_ids": 979
+}

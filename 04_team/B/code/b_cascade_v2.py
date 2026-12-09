@@ -1,7 +1,7 @@
 """B: calibrated cheap gates for the confidence cascade.
 
-The V2 cascade uses raw token probability as the cheap gate and scans its
-threshold on the evaluation questions. This script fixes both issues using
+An early cascade implementation used a beam-score proxy as its gate and scanned its
+threshold on the evaluation questions. This script separates fitting and selection using
 only arrays saved by the official DiNCo pipeline:
 
     * held-out / cross-fitted threshold selection;
@@ -61,6 +61,7 @@ def load_features(results_dir):
 
     n = len(dinco)
     correct = (judge[:, 0] > judge[:, 1]).astype(int)
+    # Legacy internal name: word-normalized beam-score proxy, not answer-token probability.
     token_prob = np.clip(np.exp(np.clip(beam_lls[:, 0] / lengths, -50.0, 0.0)), 0.0, 1.0)
     margin = beam_lls[:, 0] - beam_lls[:, 1]
     margin = np.where(np.isfinite(margin), margin, np.nanmedian(margin))

@@ -1,0 +1,195 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetheme{Madrid}
+\setbeamertemplate{footline}{\leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.2ex,right]{footline}\usebeamerfont{footline}\insertframenumber{} / \inserttotalframenumber\hspace{1em}\end{beamercolorbox}}}
+\begin{document}
+% B conference-style content. Keep the group's title, Madrid theme and B divider.
+% Preamble: \usepackage{pgfplots} \pgfplotsset{compat=1.18}
+\begingroup
+\definecolor{Bblue}{HTML}{245B9E}
+\definecolor{Bred}{HTML}{B34743}
+\definecolor{Bgray}{HTML}{737D88}
+\definecolor{Bink}{HTML}{253447}
+
+\begin{frame}{B --- RQ2: Ablations Setup}
+\vspace{0.15cm}
+{\Large\color{Bink}Useful confidence at lower cost?}
+\vspace{0.45cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\color{Bblue}\textbf{Which components matter?}}\par
+\vspace{0.16cm}
+\small Fixed generated answers.\par
+Vary the distractor limit and NLI weighting.\par
+\vspace{0.3cm}
+{\Large\color{Bblue}$d\in\{0,1,2,3,4\}$}\par
+\vspace{0.15cm}
+\small Candidate limit $k=d+1$.
+\end{column}
+\begin{column}{.48\textwidth}
+{\color{Bblue}\textbf{Where should we spend more?}}\par
+\vspace{0.16cm}
+\small Calibrate a cheap gate.\par
+Escalate low-confidence questions.\par
+\vspace{0.3cm}
+\textbf{Control}\par
+Match the budget with random escalation.
+\end{column}
+\end{columns}
+\vspace{0.5cm}
+\begin{tabular}{@{}ll@{}}
+\small\textbf{Development} & \small 1,000 rows for fitting and thresholds\\[0.06cm]
+\small\textbf{Evaluation} & \small 1,000 separate rows for comparison
+\end{tabular}
+\vfill
+{\scriptsize\color{Bgray}
+Qwen3-4B-Instruct-2507; DeBERTa NLI; Llama-3.1-8B judge. TriviaQA rc.nocontext.
+New controls reuse previously inspected outputs. Source: B frozen experiment and supplementary analysis.}
+\note{Our group asks when DiNCo confidence is reliable, affordable, and robust. Building on the reproduction framework, we now examine components and computation budgets. This complements the probe's efficiency question. We vary distractors and NLI, then test a confidence cascade against random escalation. B uses a separate evaluation protocol, so we do not rank its scores directly against A's.}
+\end{frame}
+
+\begin{frame}{B --- RQ2: Ablation Results}
+\vspace{0.12cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.64\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+width=\linewidth,height=5.0cm,
+xmin=-.12,xmax=4.12,ymin=.10,ymax=.29,
+xtick={0,1,2,3,4},ytick={.12,.16,.20,.24,.28},
+scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+xlabel={Maximum distractors},ylabel={ECE},
+axis line style={Bgray!65},tick style={Bgray!65},
+tick label style={font=\scriptsize},label style={font=\small},
+grid=major,grid style={Bgray!13},minor tick num=0,
+legend style={at={(.5,1.08)},anchor=south,legend columns=2,font=\scriptsize,draw=none},
+clip=false]
+\addplot[Bred,thick,dashed,mark=square*,mark size=2pt] coordinates {(0,.2673)(1,.2039)(2,.2057)(3,.2295)(4,.2426)};
+\addlegendentry{NLI off}
+\addplot[Bblue,very thick,mark=*,mark size=2.2pt] coordinates {(0,.2673)(1,.1759)(2,.1366)(3,.1281)(4,.1294)};
+\addlegendentry{NLI on}
+\draw[Bblue!60,thin] (axis cs:3,.1281)--(axis cs:3,.2295);
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.32\textwidth}
+{\color{Bblue}\Large\textbf{0.1014}}\par
+\vspace{0.1cm}
+\small lower ECE with NLI at $d=3$.\par
+\vspace{0.38cm}
+\footnotesize
+Three distractors have the lowest observed ECE.\par
+\vspace{0.16cm}
+The three-versus-four difference remains unresolved.
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize\color{Bgray}
+Development, 15 ECE bins. Counts are prefix limits after candidate cleaning.
+At $d=3$, NLI-on minus off is $-.1014$; paired question-cluster 95\% CI $[-.1220,-.0690]$.
+Source: completed ablation and development cluster audit.}
+\note{NLI reduces ECE from 0.2295 to 0.1281 with a three-distractor limit. The clustered interval is clearly below zero. Three distractors give the lowest point ECE, but the difference from four remains unresolved. The evidence supports the role of NLI more strongly than a precise optimum in candidate count. This is specific to the original Llama-labelled development setting; the additional 300-question alias audit does not reproduce the NLI pattern uniformly.}
+\end{frame}
+
+\begin{frame}{B --- RQ2: Confidence Cascade}
+\vspace{0.15cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+{\color{Bblue}\textbf{Development-calibrated routing}}\par
+\vspace{0.15cm}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},x=1cm,y=1cm]
+\node[draw=Bgray!55,minimum width=3.9cm,minimum height=.60cm,align=center] (g) at (0,0) {Cheap confidence gate};
+\node[draw=Bblue,fill=Bblue!5,minimum width=2.0cm,minimum height=.60cm,align=center,font=\footnotesize] (d) at (-1.0,-1.8) {Full DiNCo};
+\node[draw=Bgray!55,minimum width=1.8cm,minimum height=.60cm,align=center,font=\footnotesize] (r) at (1.2,-1.8) {Gate score};
+\draw[->,thick,Bblue] (g.south)--(0,-.6)--(-1,-.6)--node[left,font=\scriptsize] {$g<\tau$}(d.north);
+\draw[->,thick,Bgray] (0,-.6)--(1.2,-.6)--node[right,font=\scriptsize] {$g\geq\tau$}(r.north);
+\end{tikzpicture}
+\end{center}
+\footnotesize Beam-score proxy, beam margin,\par
+P(true) and answer word count.
+\end{column}
+\begin{column}{.48\textwidth}
+{\color{Bblue}\textbf{Calibrated evaluation endpoints}}\par
+\vspace{0.24cm}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & ECE & Brier & AUROC\\
+\midrule
+Gate & .0473 & .1649 & .8382\\
+DiNCo & \textbf{.0275} & .1658 & .8343\\
+\bottomrule
+\end{tabular}\par
+\vspace{0.25cm}
+\raggedright
+\small Lower point ECE for DiNCo.\par
+\vspace{0.13cm}
+\footnotesize Brier and AUROC comparisons are inconclusive.
+\end{column}
+\end{columns}
+\vspace{0.20cm}
+\centering\small
+Generation calls per question $=1+\text{escalation share}$
+\vfill
+\raggedright
+{\scriptsize\color{Bgray}
+Test, 15 bins. Gate and DiNCo calibration use development labels.
+Gate-minus-DiNCo ECE is +.01982; cluster 95\% CI $[-.00051,.04319]$.
+Calls exclude P(true), NLI compute and fitting. Source: test metrics and cluster audit.}
+\note{The gate combines cheap features and uses a development-derived threshold. Low-confidence questions receive full calibrated DiNCo. Both endpoints use development labels for calibration. DiNCo has lower point ECE. Brier and AUROC comparisons are inconclusive, and ECE uncertainty is sensitive to binning and clustering. Our cost unit counts generation calls.}
+\end{frame}
+
+\begin{frame}{B --- RQ2: Cascade Results}
+\vspace{0.12cm}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.63\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+width=\linewidth,height=4.7cm,
+xmin=.98,xmax=2.02,ymin=.02,ymax=.065,
+xtick={1,1.25,1.5,1.75,2},ytick={.02,.03,.04,.05,.06},
+scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+xlabel={Generation calls/question},ylabel={ECE},
+axis line style={Bgray!65},tick style={Bgray!65},
+tick label style={font=\scriptsize},label style={font=\small},
+grid=major,grid style={Bgray!13},
+legend style={at={(.5,1.08)},anchor=south,legend columns=1,font=\scriptsize,draw=none}]
+\addplot[Bblue,very thick,mark=*,mark size=2.1pt] coordinates {(1,.0473078)(1.232,.0417545)(1.472,.0595996)(1.701,.0579164)(2,.0274882)};
+\addlegendentry{Low-confidence escalation}
+\addplot[Bgray,thick,dashed,mark=square*,mark size=1.8pt] coordinates {(1,.0473078)(1.232,.0473818)(1.472,.0447842)(1.701,.0395716)(2,.0274882)};
+\addlegendentry{Budget-matched random}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{.33\textwidth}
+{\color{Bblue}\Large\textbf{38.4\%}}\par
+\small fewer generation calls\par
+\vspace{0.12cm}
+\footnotesize At 23.2\% escalation,\par
+ECE is .0418.\par
+\vspace{0.38cm}
+\textbf{Allocation matters}\par
+At 47.2\%, targeted Brier is .1709;\par
+random expectation is .1653.
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize\color{Bgray}
+Random curve averages 300 equal-count allocations. At 47.2\%, targeted-minus-random Brier is +.00560;
+cluster 95\% CI [.00096,.01023]. Supplementary analysis.
+Latency and tokens remain unmeasured. Source: budget controls and cluster audit.}
+\note{At twenty-three percent escalation, generation calls fall by thirty-eight percent, with ECE 0.0418. At forty-seven percent, low-confidence routing has worse Brier than budget-matched random allocation. For our joint conclusion, saving computation depends on routing quality. This benchmark analysis leaves transfer and robustness open; the following document-QA and stress-test sections examine those questions.}
+\end{frame}
+\endgroup
+
+
+\end{document}
