@@ -1,4 +1,3 @@
-"""Offline submission checks. No model inference, downloads or output overwrites."""
 import ast
 import csv
 import hashlib
@@ -34,7 +33,6 @@ def main():
     for saved in table(ap / 'final_metrics.csv'):
         method = saved['']
         result = metrics([int(r['y']) for r in ar], [float(r[method]) for r in ar])
-        # A computes ECE/Brier in torch float32; allow its rounding difference.
         for k in ['ECE', 'Brier', 'AUROC', 'AUPRC', 'AURC']:
             close(result[k], saved[k], 3e-6, f'A {method} {k}')
     try:

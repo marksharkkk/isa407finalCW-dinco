@@ -36,7 +36,6 @@ SEED, N_BOOT = 17, 2000
 
 def load_c():
     docs = json.loads((ROOT / "04_team" / "C" / "document_qa_dataset.json").read_text(encoding="utf-8"))
-    # Preserve D's historical IDs when C uses zero-padded question numbers.
     for doc in docs:
         for q in doc["questions"]:
             q["question_id"] = {'DOC07_Q06': 'DOC07_Q6', 'DOC07_Q07': 'DOC07_Q7', 'DOC07_Q08': 'DOC07_Q8', 'DOC09_Q06': 'DOC09_Q6', 'DOC09_Q07': 'DOC09_Q7', 'DOC09_Q08': 'DOC09_Q8'}.get(q["question_id"], q["question_id"])

@@ -27,9 +27,7 @@ HALF_WINDOW = 1400  # characters on each side of the anchor (about 450-500 words
 
 
 def load_c_dataset():
-    """Read C's delivered JSON dataset without changing the questions or labels."""
     docs = json.loads((C_DIR / "document_qa_dataset.json").read_text(encoding="utf-8"))
-    # Preserve D's historical IDs when C uses zero-padded question numbers.
     for doc in docs:
         for q in doc["questions"]:
             q["question_id"] = {'DOC07_Q06': 'DOC07_Q6', 'DOC07_Q07': 'DOC07_Q7', 'DOC07_Q08': 'DOC07_Q8', 'DOC09_Q06': 'DOC09_Q6', 'DOC09_Q07': 'DOC09_Q7', 'DOC09_Q08': 'DOC09_Q8'}.get(q["question_id"], q["question_id"])

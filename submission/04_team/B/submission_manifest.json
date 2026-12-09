@@ -1,9 +1,8 @@
 {
-  "scope": "B component only; merged group slides, prompt log and contributions are separate",
   "files": {
     "README.md": {
-      "bytes": 2124,
-      "sha256": "598628ae3d111d7fbc5a58e84af1b625f902dbe33785357c22f392812780c68e"
+      "bytes": 415,
+      "sha256": "ab2d7d3e51dd05cbda1b3e5a89cd1dccd91d5f3bd83529268485c8978662f4ca"
     },
     "code/b_ablation.py": {
       "bytes": 5836,
@@ -12,10 +11,6 @@
     "code/b_analysis.py": {
       "bytes": 9899,
       "sha256": "15060bbd31a69bf2244d74d3f31fae36a1fa96ed237c48479481106fd267d1e4"
-    },
-    "code/b_build_submission.py": {
-      "bytes": 4329,
-      "sha256": "ef5fb449379bfd943e9d50078d3ce18d2b522eb91b040f72cc279b93d91ae289"
     },
     "code/b_cascade_v2.py": {
       "bytes": 10619,

@@ -10,7 +10,7 @@ The dataset consists of 10 research papers and 80 questions (8 questions per doc
 - `document_qa_dataset.json` — dataset annotations in JSON format, including questions, reference answers, evidence quotes, page numbers, question types, and answerability labels.
 - `document_qa_dinco_final.ipynb` — experimental pipeline and results analysis.
 - `results/` — saved experimental results, metrics, and figures.
-- `../../prompts.md` — group AI usage record, including Part C.
+- `../../prompts.md` — documentation of AI assistance.
 
 ## Document selection
 
@@ -93,7 +93,7 @@ Additional analysis includes performance by question type and paired bootstrap c
 - Under relaxed evaluation, accuracy reaches 98.8% across all document fractions, substantially changing the calibration results and method rankings.
 - Qualitative error analysis shows that DiNCo can reduce overconfidence when alternative answers disagree, but may fail when the model consistently generates the same incorrect answer.
 
-Refusal handling changes the correctness labels and method rankings. The original and relaxed evaluations therefore measure different notions of success.
+The results highlight the importance of distinguishing answer correctness, justified refusal, and task completion when evaluating confidence estimation in document QA.
 
 ## Limitations
 
@@ -104,17 +104,15 @@ Refusal handling changes the correctness labels and method rankings. The origina
 - Relaxed evaluation assumes that refusals under incomplete context are justified, without independently verifying evidence availability.
 - The small number of remaining errors limits reliable AUROC comparisons.
 
-## Running the analysis
+## Reproducibility
 
-Start Jupyter in `04_team/C/` and open `document_qa_dinco_final.ipynb`.
+The notebook supports both analysis of previously saved results and fresh model inference.
 
-- For saved-results analysis, install `requirements-analysis.txt` and leave
-  `recompute = False`. The notebook reads `results/dinco_C_results.zip` and
-  computes tables and figures without GPU inference.
-- For fresh inference, set `recompute = True`. This also requires torch,
-  transformers, accelerate, sentencepiece, tqdm and PyMuPDF, public model
-  downloads, and the official code revision specified in the notebook.
+Set `recompute = False` to reproduce tables and figures from the saved experimental results without GPU inference.
 
-Original implementation: https://github.com/victorwang37/dinco .
-AI assistance covered coding, debugging and analysis; the supplied prompts
-are recorded in the group-root `prompts.md`.
+Set `recompute = True` to rerun the experiment.
+
+The original DiNCo implementation is available at:
+https://github.com/victorwang37/dinco
+
+AI assistance was used for code implementation, debugging, statistical analysis, and notebook refactoring. Representative prompts are documented in `../../prompts.md`.
