@@ -1,0 +1,15 @@
+# Member D: D_stress_test.ipynb (Google Colab, Tesla T4 GPU)
+# torch comes preinstalled on Colab; the full run used torch 2.14.1+cu130.
+# The notebook also clones https://github.com/victorwang37/dinco at commit
+# b82751b2ef2463ed4e5a4a25f83babe215f2a780 (official DiNCo code: dinco_triviaqa,
+# eval_metrics, judge_triviaqa). Models are pinned to revisions in results/run_config.json:
+#   Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554
+#   MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli @ 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+transformers==4.57.1
+accelerate>=1.0,<2
+sentencepiece
+scikit-learn
+scipy
+pandas
+matplotlib
+tqdm
