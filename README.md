@@ -13,7 +13,7 @@ Plan document: `03_proposal_v2/proposal_dinco_v2.docx`
 | `02_official_code/` | Untouched official code |
 | `03_proposal_v2/` | V2 proposal |
 | `04_team/` | Team work areas `A/`, `B/`, `C/`, `D/` |
-| `submission/` | Integrated submission folder shared with the team; large files are links |
+| `submission/` | Integrated course hand-in with portable data and result artifacts |
 | `04_team/B/code/b_*.py` | Part B analysis and validation scripts |
 
 ## Team work areas
@@ -43,16 +43,21 @@ B's report section and small result tables are in `04_team/B/`. The full reprodu
 
 ## Submission folder
 
-`submission/` is the integrated folder for the teacher and is shared with all team members through this repository. It does **not** contain per-person A/B/C/D subfolders; those original files stay in `04_team/A-D`.
+`submission/` is the integrated course hand-in. It contains:
 
-- `submission/code/`: final code snapshot
-- `submission/data/`: exact evaluation subsets
-- `submission/results/`: tables, raw result CSVs, figures
-- `submission/report/`: report sections
-- `submission/slides/`: final `group_name.pptx` (added at freeze time)
-- `submission/README.md`: submission notes and model download links
+- root `README.md`, English `prompts.md` and `DiNCo_in_Practice.pptx`;
+- `04_team/A-D/`, preserving member-relative paths and exact supplied data/results;
+- `slides/Presentation_DinCo.pdf`, the authoritative 24-page final deck;
+- `verify_submission.py` and a file-hash manifest for offline checks.
 
-Do not commit model weights or very large artefacts. Put a download link in the relevant folder README instead. `prompts.md` is maintained separately by the group leader and is not committed here.
+Run `python submission/verify_submission.py` from this repository, or run it
+from inside the extracted hand-in. The source repository's member originals
+remain in `04_team/`; only the submission copies contain the C archive-path
+and D JSON-dataset/ID compatibility repairs. Completed annotation workbooks
+and all saved model predictions are preserved.
+
+The final teacher ZIP is generated from the contents of `submission/`, with
+required files at the ZIP root. It is kept outside this repository.
 
 ## Basic GitHub Desktop workflow
 

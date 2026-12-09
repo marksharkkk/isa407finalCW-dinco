@@ -1,0 +1,9 @@
+# Portable alternative for offline scripts; recorded versions remain in requirements.txt.
+pypdf
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+openpyxl
+fonttools
