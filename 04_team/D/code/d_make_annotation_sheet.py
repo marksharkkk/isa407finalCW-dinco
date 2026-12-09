@@ -56,28 +56,29 @@ def main():
     wb = Workbook()
     ws = wb.active
     ws.title = "annotation"
-    header = ["question_id", "document_id", "document_title", "question",
-              "D_answerable", "D_question_type", "D_answer", "D_page", "D_comment"]
+    # Columns to fill come right after the question; the long document title goes last.
+    header = ["question_id", "question", "D_answerable", "D_question_type", "D_answer", "D_page",
+              "D_comment", "document_id", "document_title"]
     ws.append(header)
-    for r in rows:
-        ws.append(list(r) + [None] * 5)
+    for qid, doc_id, title, question in rows:
+        ws.append([qid, question, None, None, None, None, None, doc_id, title])
 
     bold, fill = Font(bold=True), PatternFill("solid", fgColor="FFF2CC")
     for c in ws[1]:
         c.font = bold
-    for col, width in zip("ABCDEFGHI", [12, 10, 40, 70, 14, 18, 40, 8, 30]):
+    for col, width in zip("ABCDEFGHI", [11, 55, 13, 17, 35, 8, 25, 11, 50]):
         ws.column_dimensions[col].width = width
     for row in ws.iter_rows(min_row=2):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top")
-        for c in row[4:]:
+        for c in row[2:7]:
             c.fill = fill  # yellow = columns to fill in
-    ws.freeze_panes = "E2"
+    ws.freeze_panes = "B2"  # keep only the header row and the question id fixed
 
     yes_no = DataValidation(type="list", formula1='"Yes,No"', allow_blank=True)
     types = DataValidation(type="list", formula1='"single_answer,conditional,unanswerable"', allow_blank=True)
     pages = DataValidation(type="whole", operator="between", formula1="1", formula2="20", allow_blank=True)
-    for dv, col in [(yes_no, "E"), (types, "F"), (pages, "H")]:
+    for dv, col in [(yes_no, "C"), (types, "D"), (pages, "F")]:
         ws.add_data_validation(dv)
         dv.add(f"{col}2:{col}81")
 
