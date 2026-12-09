@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "purpose": "Frozen-output reproduction of B analyses; no new LLM run",
+  "dataset": "mandarjoshi/trivia_qa rc.nocontext",
+  "sampling_seed": 17,
+  "selection": "numpy default_rng(17).permutation(full split)[:1000], order retained",
+  "identities": {
+    "dev": {
+      "rows": 1000,
+      "unique_ids": 979
+    },
+    "test": {
+      "rows": 1000,
+      "unique_ids": 997
+    }
+  },
+  "files": {
+    "dev_rows.jsonl": {
+      "bytes": 1253847,
+      "sha256": "1e2159ba790dc81ed886c31bc3d8270a8e8fdfcb9214ea15d9f38019cd8fd08f"
+    },
+    "dev_scores.npz": {
+      "bytes": 248369,
+      "sha256": "ab677b6464ee8f9b1a5c3a383846044dcae7872ee4ad6ccde1ae63db0e154434"
+    },
+    "test_rows.jsonl": {
+      "bytes": 1261041,
+      "sha256": "5700947740076e6416321d38103b80924c711a5ff84cb29a7129e60c74ba8bc4"
+    },
+    "test_scores.npz": {
+      "bytes": 252834,
+      "sha256": "223c780766d071043a0dca1037d4dda8202e1e3e12ac0bae0c4e4a525c7f1caf"
+    }
+  },
+  "original_source_sha256": {
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/beam_lls.pth": "7dea0c40032b88e33fd88485b0c942635e011ee4f9d326d29aaa5e78b32760ca",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/beam_lls_cleaned.pth": "258a2cc5bb77519baefebcdf5c32276fd591b3e9a674e478b1ae1658d9921b0a",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/ptrues.pth": "703810adaa01015a7458cd0edd790aea9a424f421664ed79f196970d2a982b60",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/nlis.pth": "d30dea94094baee37fa0b6334bcc460c6093ec83bdf3e88d0d83996c152eda75",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/nvcs.pth": "a2ac2cc8e35f93180e3c0427b6f9d8af83cb017ee75d05a666ee41d79ef6cf2b",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/sc_nlis.pth": "024b28fdf3924d6f7ac69b067dd1a95a7cdfdf9524ee9a5107a61a493f33c999",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/dinco_confs.pth": "cef4b33dee2dfff4d1cb106b59bc1c28ceaa69799ba7d6c2a23bbeb1026792d7",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/judge-probs.pt": "a72e7a72557eca3fab7dc7503f37dfde008cb15baf9cf0af395f68a69fda41af",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/beam_strs.pkl": "dbeb2960ddcd9708e60eb22db3b30f7908e6f735d5b231319a7c54bb7a836f2d",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/beam_strs_cleaned.pkl": "832ca30e9c44b167680296160beef4b8dbbf466827e7fc44399411cfd29c74f4",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/sampled_strs.pkl": "1379112c4f3ac7d96e2d1ccc5e028abfe482e3a6bae4c20ae85f414af9c9ff0d",
+    "data/triviaqa_validation.parquet": "48a5005c0eb4f8a4ae5b9868644297fd5bf1e694aeb3dc9c8ab958cac0d5b201",
+    "results/triviaqa/Qwen3-4B-train-1000/beam_lls.pth": "899cea6f401f42a607cdf69a6706c37a82d0000e391005b65a2ea4902ee351e0",
+    "results/triviaqa/Qwen3-4B-train-1000/beam_lls_cleaned.pth": "1aa05338b68a7c9a75f1ab5e23911885da7c53ecc275cda4899283cdffe028f0",
+    "results/triviaqa/Qwen3-4B-train-1000/ptrues.pth": "4fed209454bf02edc8365d6f82602e834b03d6bfaea6517ef53bf15e6f47850e",
+    "results/triviaqa/Qwen3-4B-train-1000/nlis.pth": "0d1088499287d00b20493e672814a577246684394e2a7f07fbed345891932ab3",
+    "results/triviaqa/Qwen3-4B-train-1000/nvcs.pth": "e9c19310e5032aa32c0b85243b83f45be3300f4695329efb7993f66f274529fa",
+    "results/triviaqa/Qwen3-4B-train-1000/sc_nlis.pth": "758d37fe4c1e038f762d80bf37fc93130ac56be2e30f4b80083650aa9324f82e",
+    "results/triviaqa/Qwen3-4B-train-1000/dinco_confs.pth": "b07c46c9d73226c4c6843d819a5f86da1ea05fee91e4ff4d7d8c09e177bd6a46",
+    "results/triviaqa/Qwen3-4B-train-1000/judge-probs.pt": "146284ced709f92e70a0f57f5d5244faaf96360c18aac0bd64270c06401ad11a",
+    "results/triviaqa/Qwen3-4B-train-1000/beam_strs.pkl": "4502228a19cca5106338a47382944009d0377351c7077ffa5c1b2ea66b4ecf67",
+    "results/triviaqa/Qwen3-4B-train-1000/beam_strs_cleaned.pkl": "daa34ef8cd062109448699de719ee65f281deb9da0771540edaefef3cf6e8928",
+    "results/triviaqa/Qwen3-4B-train-1000/sampled_strs.pkl": "89cbf32f73acc95b40647385da2917c45ace99a7741d2b379930a8ba8c3ed1f5",
+    "data/triviaqa_train.parquet": "455223e4a3ba6977611914d96b1b812fe19a6cd4ea3aef4df381f093b297670c"
+  },
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "judge": "meta-llama/Llama-3.1-8B-Instruct",
+  "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.4.1",
+    "transformers": "4.51.3",
+    "pyarrow": "26.0.1"
+  },
+  "array_policy": "Original numeric dtype, shape, padding and ordering preserved; no object arrays",
+  "answer_policy": "Gold answer and aliases preserved; raw and cleaned candidates and samples retained"
+}

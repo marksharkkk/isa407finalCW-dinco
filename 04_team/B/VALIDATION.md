@@ -45,3 +45,29 @@ preview wrapper uses `\input{B_frames.tex}` to avoid a second copy of the frames
 The revised speaking notes explain ECE and Brier in ordinary language, link the
 positive findings to the displayed figures, and retain their scope. LaTeX hidden
 notes match the script. Only hidden notes changed; the visible PDF is unchanged.
+
+## Portable submission reproduction
+
+Exact 1,000-row development and evaluation selections, original/cleaned candidates
+and samples, gold aliases, and all numeric scores are bundled in `data/inputs/`.
+All 16 exported numeric arrays passed dtype/element-preserving round-trip checks.
+The export is about 3.0 MB before final ZIP compression; no model weights are used.
+
+`code/b_reproduce.py` ran in the existing lab Python 3.11 CPU environment with
+two numeric-library threads. It rebuilt all 18 enhanced/alias CSV tables and
+matched the reference values within 1e-8, together with the identity audit.
+`data/reproduction_check.json` records PASS and the input hashes. This is
+reproduction of existing analyses, not new language-model inference.
+
+The raw source torch files are retained in the lab. Graders use bundled safe
+numeric NPZ files and JSONL, requiring only NumPy/SciPy/scikit-learn for the full
+analysis; the quick metric check uses the standard library. No dependencies were
+installed while preparing this release.
+
+The final 1,289,264-byte B ZIP was extracted into a separate lab directory. All
+51 file checksums listed in the component manifest passed, as did the
+standard-library metric check.
+Running the documented full command from that extracted directory rebuilt and
+matched the same 18 tables and identity audit using only bundled inputs.
+The B component occupies 3,507,384 bytes before ZIP compression; its English
+prompt record is included separately for the group-log merge.

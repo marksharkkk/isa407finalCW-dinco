@@ -1,0 +1,4 @@
+# Original analysis versions; no model inference packages required.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1

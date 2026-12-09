@@ -1,0 +1,26 @@
+{
+  "seed": 20261209,
+  "n_boot": 2000,
+  "n_dev": 1000,
+  "n_test": 1000,
+  "protocol": "supplementary reanalysis of previously inspected frozen test predictions",
+  "feature_definition": "exp(sequence score / whitespace word count), beam margin, P(true), log1p(word count)",
+  "tie_policy": "expected random ordering within exact confidence ties",
+  "aurc_definition": "mean risk across all discrete coverages 1/n,...,1; differs from legacy trapezoid",
+  "random_intervals": "2.5-97.5 percentiles across 300 random allocations, not sampling confidence intervals",
+  "bootstrap_scope": "question sampling with fitted calibrators fixed; no training uncertainty or multiplicity correction",
+  "input_sha256": {
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/ptrues.pth": "703810adaa01015a7458cd0edd790aea9a424f421664ed79f196970d2a982b60",
+    "results/triviaqa/Qwen3-4B-Instruct-2507-1000/nlis.pth": "d30dea94094baee37fa0b6334bcc460c6093ec83bdf3e88d0d83996c152eda75",
+    "results/triviaqa/Qwen3-4B-train-1000/dinco_confs.pth": "b07c46c9d73226c4c6843d819a5f86da1ea05fee91e4ff4d7d8c09e177bd6a46",
+    "results/triviaqa/Qwen3-4B-train-1000/judge-probs.pt": "146284ced709f92e70a0f57f5d5244faaf96360c18aac0bd64270c06401ad11a",
+    "data/triviaqa_train.parquet": "455223e4a3ba6977611914d96b1b812fe19a6cd4ea3aef4df381f093b297670c",
+    "data/triviaqa_validation.parquet": "48a5005c0eb4f8a4ae5b9868644297fd5bf1e694aeb3dc9c8ab958cac0d5b201"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "torch": "2.4.1+cu121"
+  }
+}

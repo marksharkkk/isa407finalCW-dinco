@@ -1,0 +1,301 @@
+question_id,source_row,question,main_answer,gold_answer,alias_correct,verbalized,self_consistency,nvc,dinco,beam_score_proxy
+qf_298,0,What colour is the cross on the Greek Flag?,White,White,1,0.99951171875,1.0,0.25959062576293945,0.6297953128814697,0.8455377188138334
+bt_779,1,In The Living Daylights what did Carla keep in her cello case,A secret message,A machine gun,0,0.294189453125,0.16666666666666666,0.14275147020816803,0.1547090709209442,0.5225820540213448
+qw_8842,2,The Nobel Peace Prize winner for 2010 lives in which country?,Norway,China,0,0.0169219970703125,1.0,0.0169219970703125,0.5084609985351562,0.6725121892889993
+qf_1758,3,Who was the first presenter of 'Top of the Pops'?,Tony Blackburn,Jimmy Saville,0,0.0,0.6666666666666666,0.0,0.3333333432674408,0.47875844785228483
+sfq_6935,4,In which part of New York city is Brooklyn situated?,Brooklyn is a borough of New York City.,LONG ISLAND,0,0.99853515625,1.0,0.9823461174964905,0.9911730289459229,0.9995834431573805
+sfq_26089,5,Who has been Secretary of State for Work and Pensions since May 2010?,Iain Duncan Smith,Ian Duncan Smith,1,1.0,0.6666666666666666,0.9999996423721313,0.8333331346511841,0.6586330614005227
+qf_527,6,What is the world’s most popular non alcoholic drink?,Tea,coffee,0,1.0,1.0,0.4180223047733307,0.7090111374855042,0.8987022112110483
+sfq_2940,7,Which is the most southerly country of the EU?,Malta,Malta,1,4.83393669128418e-05,1.0,4.83393669128418e-05,0.5000241994857788,0.868150489430434
+qb_2902,8,The wine ‘Bull’s Blood’ of Eger is produced in which country?,Hungary,Hungary,1,1.0,1.0,0.4015049338340759,0.7007524967193604,0.9996807401610611
+qf_3499,9,What type of tree was Newton supposedly sitting under when he formulated his theory of gravity?,Apple tree,Apple,1,1.0,1.0,0.4867038130760193,0.743351936340332,0.9392363223331402
+sfq_1265,10,In which English county was Henry 1st born?,Northamptonshire,Yorkshire,0,0.00490570068359375,0.6666666666666666,0.0027992120012640953,0.33473294973373413,0.1622221207936226
+qb_815,11,Which Flemish Baroque painter’s Antwerp home is now a museum?,Peter Paul Rubens,Peter Paul Rubens,1,1.0,0.6666666666666666,0.49892646074295044,0.582796573638916,0.883106591122944
+dpql_4190,12,Simon Legree is the villain in which famous novel?,Uncle Tom's Cabin,Uncle Tom’s Cabin,1,1.0,1.0,0.32008957862854004,0.66004478931427,0.9707442389497158
+tb_53,13,Catoptromancy is the term for predicting the future using what object? Who's the fairest of them all!,Mirrors,Mirror,1,1.0,1.0,0.4192216992378235,0.7096108198165894,0.8093767433787172
+sfq_22161,14,Which top German football club play home games at the Allianz Stadion?,Borussia Dortmund,Bayern Munich,0,1.0,0.8333333333333334,0.5006807446479797,0.6670070290565491,0.6826681888593453
+odql_4218,15,Who was the Liberal Prime Minister of Great Britain from 1855 to 1858?,John Russell,PALMERSTON,0,1.0,0.8333333333333334,0.6509546637535095,0.742143988609314,0.8412140059815693
+odql_9546,16,"""""""No Count Sarah"""" is a 1958 studio album by which singer accompanied by the Count Basie Orchestra, but without Count Basie?""",Sarah Vaughan,SARAH VAUGHAN,1,1.0,1.0,0.49924784898757935,0.7496238946914673,0.9930405172508846
+odql_10511,17,"Known as 'Orator', what was the name of one of the leading speakers at the rally in Manchester in 1819, which led to the 'Peterloo Massacre'?",Henry Hunt,HENRY HUNT,1,1.0,0.8333333333333334,0.4857785701751709,0.6595559120178223,0.824197261408655
+sfq_2718,18,"What electrical property, the reciprocal of resistivity, has the SI units Siemens per metre?",Conductivity,Conductivity,1,1.0,1.0,0.5924153327941895,0.7962076663970947,0.999699790893774
+qb_4106,19,A Violent Storm is which number on the Beaufort Scale?,8,11,0,0.1688232421875,1.0,0.060940567404031754,0.5304703116416931,0.8725123527876429
+bb_9399,20,"What was mined extensively in Cyprus in Roman times, which took its name from the country?",Copper,Copper,1,1.0,1.0,0.5039661526679993,0.7519830465316772,0.9665260623355272
+odql_1056,21,The Liberal Democrats' 2011 Party Conference was held in which city?,Leeds,BIRMINGHAM,0,0.98583984375,1.0,0.1987132728099823,0.5993566513061523,0.5475625429032883
+wh_2083,22,"""Who painted """"Girl before a Mirror"""" ?""",Francis Bacon,Pablo PICASSO,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.45777829589170493
+qb_5182,23,What type of creature is a francolin?,A type of bird,Bird,0,1.0,1.0,0.9776172637939453,0.9888086318969727,0.9790913540826871
+bb_3143,24,'The Immortal Game' between a Frenchman and a German in 1851 at Simpsons in London's Strand was contested in what discipline?,Chess,Chess,1,0.355712890625,1.0,0.3184634745121002,0.6592317223548889,0.9999583975909645
+qw_746,25,"What US TV sitcom that ran for 7 years to 19 March 1977 was the first to have an independent career woman, Mary Richards, as the central character?",The Mary Tyler Moore Show,The Mary Tyler Moore Show,1,1.0,0.5,0.5608179569244385,0.5304089784622192,0.9057171719183177
+jp_1890,26,"In legend, what city was founded by Romulus and Remus?",Rome,Rome,1,1.0,1.0,0.9942360520362854,0.9971179962158203,0.9998392060436285
+jp_349,27,Who was confused about the difference between chicken and tuna?,The Chicken Tuna Confusion,Jessica Simpson,0,1.0,0.5,0.3934788703918457,0.44673943519592285,0.7414135662201959
+sfq_14968,28,"In 1825 which canal was opened, cutting travel time from New York City to the Great Lakes?",Erie Canal,ERIE CANAL,1,1.0,1.0,1.0,1.0,0.996095360365308
+qg_281,29,"The rules for what card game state: A standard 52 card deck is used, with the cards in each suit ranking as usual from ace (high) down to two (low). Each heart is worth one penalty point and the queen of spades is worth 13 penalty points. The other cards have no value. The object is to avoid scoring points. On the first hand after a deal, each player any 3 cards to the person to their left. On the second hand, cards are passed to the right, across on the third hand, and no cards are passed on the fourth. The cycle continues. The person who holds the 2 of clubs must lead the first trick. The game continues until a player has scored 100 points.",Skat,Hearts,0,2.980232238769531e-07,1.0,2.980232238769531e-07,0.5000001192092896,0.9524140156766353
+wh_3928,30,"""Which North African food dish made of coarsely ground wheat takes it’s name from the Arabic word Kaskasa meaning """"To Pound"""" ?""",Kaskasa,COUSCOUS,0,0.0203399658203125,1.0,0.0203399658203125,0.5101699829101562,0.9427362513152857
+sfq_7117,31,What was the name of the Edinburgh dog that watched over his owner's grave for 14 years?,Bertie,Greyfriars Bobby,0,1.0,0.16666666666666666,0.2788546681404114,0.22276067733764648,0.16598859293415585
+jp_2655,32,"Who supposedly chopped down a cherry tree, but couldn't lie about it?",Washington,George Washington,0,1.0,0.5,0.8156200051307678,0.6578099727630615,0.29647223250193777
+qw_11363,33,"In WTF taekwondo competitions points are scored for a kick to the head or body, a turning kick to the head, and what else?",a spinning back kick,Punch to the body,0,0.00010889768600463867,0.6666666666666666,0.00010889768600463867,0.3333877921104431,0.9338617510940649
+wh_4300,34,Who wrote the musical Blood Brothers ?,Andrew Lloyd Webber,WILLY RUSSELL,0,1.0,0.16666666666666666,1.0,0.5833333134651184,0.49105009091491925
+sfq_15375,35,Which archipelago in the North Sea belonged to Britain until 1990 when ownership passed to Germany?,Shetland,HELIGOLAND,0,1.5497207641601562e-06,1.0,1.5497207641601562e-06,0.5000007748603821,0.8989825902268945
+dpql_3855,36,Which South Wales town was formed when Margam and Aberavon combined in the 1920s?,Port Talbot,PORT TALBOT,1,1.0,1.0,0.42681655287742615,0.7134082913398743,0.929459238389997
+sfq_12108,37,"In November 2011, Wigan rugby league player Sam Tomkins made his rugby union debut in a 'one-off' game playing for which team?",Northampton Saints,Barbarians,0,0.2393798828125,0.16666666666666666,0.17693014442920685,0.17179840803146362,0.4961240493178229
+odql_2355,38,"In which country are the 'Cro-Magnon Caves', after which a type of early humans were named?",France,FRANCE,1,1.0,1.0,0.996696949005127,0.9983484745025635,0.999969960064944
+odql_11948,39,In which year of the 1940's did Al Capone die?,1947,1947,1,1.0,1.0,0.4786372482776642,0.7393186092376709,0.9999711521609373
+qb_1032,40,Amr Shabana from Egypt is famous for playing which sport?,Football,Squash,0,0.9990234375,1.0,0.9777197241783142,0.9888598918914795,0.9247670315813391
+wh_3016,41,"Which Scottish mathematician, physicist, astronomer and astrologer who lived from 1550 to 1617is widely regarded as being the discoverer of logarithms?",John Napier,John NAPIER,1,1.0,1.0,0.45680341124534607,0.7284017205238342,0.9994602879192235
+jp_3321,42,"Historically, what type of wood was used to make black piano keys?",Ebony,Ebony,1,1.0,1.0,0.3944309651851654,0.6972154974937439,0.9641611438300682
+sfq_4963,43,"Biologically-speaking, what name is given to an organ that serves no evident purpose?",vestigial organ,Vestigial,1,1.0,1.0,0.5427367687225342,0.7713683843612671,0.8665542682425735
+qz_6456,44,In which film series would you expect to film Katniss Everdeen and Peeta Malark?,The Hunger Games,The Hunger Games,1,1.0,1.0,0.9860380291938782,0.9930189847946167,0.9998763190860314
+odql_11757,45,"Also the director of 'Insomnia' and 'The Dark Knight', who directed the 2010 sci-fi film 'Inception'?",Christopher Nolan,CHRISTOPHER NOLAN,1,1.0,1.0,1.0,1.0,0.9995926059234305
+bb_7576,46,What gemstone is The Moonstone in the classic novel of that name by Wilkie Collins?,Moonstone,Diamond,0,1.0,1.0,1.0,1.0,0.9975055824407558
+qf_180,47,"""Who recorded the 70's disco song """"You're My First, My last, My Everything""""?""",Donna Summer,Barry White,0,0.9892578125,1.0,0.4971085786819458,0.7485542893409729,0.9246386168318905
+wh_881,48,David Tyler is the current chairman of which leading supermarket chain?,Tesco,SAINSBURY'S,0,0.998046875,1.0,0.36333683133125305,0.6816684007644653,0.7524642182326392
+bt_4413,49,Who was the original bass guitarist with The Who,John Entwistle,John Entwhistle,1,1.0,0.8333333333333334,1.0,0.9166666269302368,0.8610663917190594
+bb_3969,50,"What Indian Hindi-Urdu-derived word, orginally a place of assembly, refers in English to a multi-event equestrian contest, and in India to various sporting facilities?",mela,Gymkhana,0,1.0,0.6666666666666666,1.0,0.8333333730697632,0.26847494797040616
+qw_10268,51,"""In Charles Dickens' """"Great Expectations"""", who or what was Abel Magwitch?""",A poor convict and Pip's secret benefactor,Convict,0,1.0,0.5,0.5005506873130798,0.5002753734588623,0.9092306680703202
+bb_5857,52,Dageurreotype/dageurrotype is a mid-1800s form of?,Photography,Photograph,0,1.0,1.0,0.9976494908332825,0.9988247156143188,0.4510501844333353
+tc_1340,53,In which country was the first permanent bungee jumping site situated?,New Zealand,New Zealand,1,1.0,1.0,0.6177266240119934,0.8088632822036743,0.9967273623197209
+dpql_1746,54,What sort of creature is a Pacific Sea Wasp?,Stinging sea creature,A Jellyfish,0,1.0,1.0,0.7612324953079224,0.8806162476539612,0.7024990798360723
+qb_6288,55,Giugno is Italian for which month of the year?,June,June,1,1.0,1.0,0.49751874804496765,0.748759388923645,0.9999600664675307
+qf_3609,56,Who played the sergeant in Carry On Sergeant?,Peter Sellers,William Hartnell,0,0.00010889768600463867,0.16666666666666666,3.64306106348522e-05,0.08335155248641968,0.2987653304200937
+qb_7640,57,‘La Marcha Real’ (The Royal march) is the national anthem of which country?,Spain,Spain,1,0.99267578125,1.0,0.99267578125,0.996337890625,0.9985699848442995
+sfq_23257,58,Of which band was Feargal Sharkey the lead singer until 1983?,The Undertones,THE UNDERTONES,1,0.0,0.5,0.0,0.25,0.5831462246925098
+dpql_4461,59,From around 2566 B.C. to 1311 A.D. what was the world’s tallest building?,No tallest building recorded,Great Pyramid of Giza,0,0.96044921875,0.5,0.96044921875,0.730224609375,0.6398053319958159
+qw_7952,60,Who was the first US president to succeed to the Presidency upon the assassination of his predecessor and the first US President to be impeached?,Andrew Johnson,Andrew Johnson,1,1.0,0.3333333333333333,0.9983376264572144,0.6658354997634888,0.3766360905210928
+tc_954,61,On what date in 1969 did Neil Armstrong first set foot on the Moon?,"July 20, 1969",July 20th,0,1.0,1.0,0.7498294711112976,0.8749147653579712,0.9999956290292509
+qz_1797,62,Which famous book features the character of Bob Cratchit?,A Christmas Carol,A Christmas Carol,1,1.0,1.0,0.996637225151062,0.998318612575531,0.9940603294476362
+sfq_23069,63,How many coloured squares are there on the surface of a Rubik's cube?,9️⃣,54,0,1.0,0.3333333333333333,0.47497299313545227,0.40415316820144653,0.5713689682304623
+wh_2727,64,What is the name of Tokyo's seaport ?,Tokyo Bay,YOKOHAMA,0,5.960464477539063e-08,1.0,5.587095230907835e-08,0.5,0.8283199480146566
+sfq_6554,65,Which British institution was set up by Royal Charter in 1927?,University of London,The BBC,0,0.82666015625,0.3333333333333333,0.47025933861732483,0.4017963409423828,0.46499100592533416
+qb_4411,66,English novelist Barbara McCorquodale was better known by what name?,Barbara McCorquodale is better known as Barbara Pym.,Barbara Cartland,0,1.0,0.5,0.9929596781730652,0.746479868888855,0.7491865594876194
+qw_503,67,"""From her first US film musical """"Down Argentina Way"""" (1940), who became famous for extravagant hats, jewellery and dresses?""",Joan Crawford,Carmen Miranda,0,0.00040459632873535156,0.5,0.00040459632873535156,0.2502022981643677,0.357841965590138
+qw_1297,68,"What was the name of Sir Fred Hoyles theory, an alternative to the Big Bang, that said that there was continuous creation of matter between galaxies, so that as galaxies get further apart, new ones develop between them?",Hoyles' theory of continuous creation,Steady state,0,1.0,1.0,0.9933498501777649,0.9966748952865601,0.8242678805810166
+qw_1068,69,From which country was Fulgencio Batista ousted in 1959?,Cuba,Cuba,1,1.0,1.0,0.9802367091178894,0.9901183843612671,0.9976695241380644
+sfq_9040,70,In the computing acronym WYSIWYG (wiziwig) what word is represented by both letter Ws?,What You See Is What You Get,WHAT,0,1.0,1.0,0.9903653264045715,0.9951826333999634,0.9986686132429629
+sfq_21248,71,"In 1959, for which film did David Niven win his only Academy Award?",The Guns of Navarone,SEPARATE TABLES,0,7.62939453125e-06,0.5,7.62939453125e-06,0.2500038146972656,0.7266608573717943
+qz_5461,72,Who wrote the novel Rasselas in a single week in 1759 to pay for his mother's funeral?,Daniel Defoe,Samuel Johnson,0,0.0,1.0,0.0,0.5,0.8928045157628648
+dpql_2047,73,What is the common name for the fruit of the blackthorn?,blackberry,Sloe,0,3.88026237487793e-05,0.5,3.395693420316093e-05,0.250016987323761,0.10273677189646957
+qw_9768,74,George Cukor directed which 1964 film musical?,The Sound of Music,My Fair Lady,0,0.0011339187622070312,0.16666666666666666,0.0011276392033323646,0.08389715850353241,0.7657616899820817
+sfq_22766,75,What name is shared by a former Manchester City FC manager (1965-1971) and a champion flat jockey who used to ride for the Queen?,Billie Jean King,Joe Mercer,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.5241524359164205
+bt_2047,76,Of which tribe of Red Indians was Geronimo a chief,Maricopa,Apache,0,5.364418029785156e-07,0.5,5.11371524680726e-07,0.2500002682209015,0.47347821700667736
+qb_4219,77,Who was British Prime Minister between Winston Churchill’s two terms in office?,Clement Attlee,Clement Attlee,1,1.0,1.0,0.3358861207962036,0.6679430603981018,0.9688054927678497
+qw_9705,78,"""Who was known in the 1991 Gulf War as """"Stormin' Norman""""?""",Norman Schwarzkopf,General Schwarzkopf,1,1.0,1.0,0.42005106806755066,0.7100255489349365,0.8662274974098076
+qg_2490,79,What does “SPF” mean on sunscreen containers?,Sun Protection Factor,Sun Protection factor,1,1.0,1.0,0.7602912783622742,0.8801456689834595,0.9994603952737944
+sfq_14434,80,In cooking Florentine means garnished with which vegetable?,Parsley,Spinach,0,2.086162567138672e-06,0.16666666666666666,9.58407440521114e-07,0.0833338126540184,0.27683434868187695
+bt_2771,81,Who had a 1992 hit with You're The One for Me Fatty,Tom Jones,Morrissey,0,7.033348083496094e-05,0.3333333333333333,7.031128916423768e-05,0.16670182347297668,0.463357072580571
+wh_4301,82,What name is given to the study of insects ?,Entomology,ENTOMOLOGY,1,1.0,1.0,1.0,1.0,0.9998349197915612
+sfq_13336,83,Who became Secretary -General of the Soviet Communist Party in 1985?,Mikhail Gorbachev,Mikhail Gorbachev,1,1.0,1.0,0.9843918085098267,0.9921959042549133,0.9974242467441022
+sfq_2623,84,"In which country is the Sierra Madre mountain range, with its highest peak at Cerro Mohinora?",Mexico,Mexico,1,0.262939453125,1.0,0.262939453125,0.6314697265625,0.999940756444274
+tc_955,85,Bandar Seri Begawan International airport is in which country?,Brunei,Brunei,1,1.0,1.0,1.0,1.0,0.9959289895848947
+sfq_16202,86,Which optical toy was first patented in 1817 by David Brewster?,Brewster's kaleidoscope,KALEIDOSCOPE,0,0.998046875,0.8333333333333334,0.42272329330444336,0.6280282735824585,0.6887549305839565
+sfq_23212,87,In which 1816 novel do we meet the characters Anne Elliot and Frederick Wentworth?,Persuasion,Persuasion,1,1.0,1.0,0.5008130669593811,0.7504065036773682,0.989139883688827
+qw_8563,88,Horatio was a legendary Roman hero who defended a bridge against which army?,Parthians,Etruscan,0,2.980232238769531e-07,1.0,2.980232238769531e-07,0.5000001192092896,0.7756199270387414
+sfq_13527,89,The currency of Venezuela is named after which revolutionary?,Simón Bolívar,Simon Bolivar,1,1.0,1.0,0.7154317498207092,0.8577158451080322,0.9753783184392785
+odql_6867,90,Which all-girl group had a hit with the song 'Survivor'?,Destiny's Child,'DESTINY'S CHILD',1,1.0,0.6666666666666666,0.5008169412612915,0.5837417840957642,0.855055336724824
+sfq_6995,91,Who succeeded Nikita Kruschev as leader of the Soviet Union in1964?,Leonid Brezhnev,ALEXEI KOSYGIN,0,1.0,0.5,0.9993033409118652,0.7496516704559326,0.6677106320155435
+qz_6596,92,Louis Smith won an individual silver medal in gymnastics at the 2012 London Olympics. For what discipline?,Men's artistic gymnastics,Pommel Horse,0,1.0,0.6666666666666666,0.9891026020050049,0.8278846740722656,0.8668500316419244
+jp_777,93,Where woud you find a nave or an apse?,In a church,in a Church,1,1.0,0.6666666666666666,0.9940842986106873,0.8303754925727844,0.8839450880831435
+sfq_24881,94,To which animal does the adjective caprine refer?,Goat,Goat,1,1.0,1.0,0.4828036427497864,0.7414017915725708,0.9900862281802321
+qw_11414,95,"The Gunpowder Plot, by discontented Catholics including Guy Fawkes and Robert Catesby, was to blow up the British parliament as it was being opened by whom?",King James I,James I,1,1.0,0.8333333333333334,0.4977474808692932,0.6655403971672058,0.8103028153472314
+tc_1859,96,What is the largest city in Ohio?,Columbus,Cleveland,0,1.0,0.16666666666666666,0.9999819993972778,0.5833243131637573,0.5402847955516863
+qw_15027,97,"""The US TV series """"Mad Men"""" centres around what industry or profession?""",Advertising,Advertising,1,1.0,1.0,0.9779475331306458,0.9889737367630005,0.9100043197342261
+sfq_8941,98,"In 2002, Chechen terrorists took more than 700 people as hostages in Moscow, what type of building were they in?",Metro Building,Theatre,0,1.4901161193847656e-06,0.3333333333333333,1.4901161193847656e-06,0.1666674166917801,0.4840060749950559
+qb_2848,99,"In the poem ‘Monday’s Child’, what is Wednesday’s child full of?",Wishes,Woe,0,0.392333984375,0.8333333333333334,0.11649470031261444,0.474914014339447,0.4547845982085013
+sfq_1387,100,"""Which English comedian had a minor hit in 1958 with his cover version of the Bobby Darin song, """"Splish Splash""""?""",Eric Morecambe,CHARLIE DRAKE,0,7.969141006469727e-05,0.6666666666666666,7.969141006469727e-05,0.33337318897247314,0.8275649297526357
+qg_3766,101,"Name the ingredients that make up that classic American favorite, the Big Mac","Bun, beef patty, cheese, lettuce, tomato, onion, pickles, special sauce","Two all beef patties, special sauce, lettuce, cheese, pickles, onions on a sesame seed bun",0,1.0,0.3333333333333333,0.9903051853179932,0.6618192791938782,0.7781635282410497
+jp_65,102,What nation did the United States declare war on - after the sinking of the USS Maine?,Spain,Spain,1,1.0,1.0,0.4845738410949707,0.7422869205474854,0.9996534588461656
+odql_13667,103,"Which Charles Dickens novel, his last completed work, features' John Harmon' and the title character 'John Rokesmith'?",The Old Curiosity Shop,'OUR MUTUAL FRIEND',0,0.0,0.8333333333333334,0.0,0.4166666567325592,0.8598142512190325
+odql_1804,104,"What nationality was Pope Adrian the sixth, the only man from that country to have held the position?",Dutch,Dutch,1,4.5418739318847656e-05,1.0,4.5418739318847656e-05,0.5000227093696594,0.9824019621887906
+dpql_5473,105,"In April, which sportsman married his childhood sweetheart Kim Sears?",Gary Payton,ANDY MURRAY,0,1.0,0.16666666666666666,0.2348737269639969,0.20077019929885864,0.3349038621480312
+bb_1013,106,"What city, Chile's second largest, suffered an 8.8 earthquake in 2010?",Santiago,Concepcion,0,6.556510925292969e-07,0.5,6.556510925292969e-07,0.25000032782554626,0.6448808687180444
+sfq_24323,107,"Sue Nicholls who plays Gail?s mother in Coronation Street, played Joan Greengross the secretary of which character in a 1970s sitcom?",Dennis the Menace,REGINALD PERRIN,0,0.0,0.6666666666666666,0.0,0.3333333432674408,0.6232674044766874
+sfq_2198,108,In 1986 the prime minister of which European country was assassinated while returning home from the cinema?,France,Sweden,0,0.0005702972412109375,1.0,0.0005702972412109375,0.5002851486206055,0.813837975435007
+qb_3930,109,Armistice Day (or Remembrance Day) takes place during which month of the year?,November,November,1,1.0,1.0,0.996137797832489,0.9980689287185669,0.9998725814496644
+qw_6281,110,What was the Mississippi State Penitentiary formerly called?,Parchman Farm,Parchman Farm,1,1.0,1.0,0.3338800370693207,0.6669400334358215,0.984371886226359
+wh_3414,111,Name the town in the vicinity of Versailles famous for its hard-paste porcelain.,Sèvres,SEVRES,1,1.0,1.0,0.3078944981098175,0.6539472341537476,0.9985194449612164
+jp_2571,112,Which type of animal represents the Republican Party?,Fox,Elephant,0,1.0,1.0,0.3944415748119354,0.6972208023071289,0.8083750149505669
+sfq_8552,113,From which 1976 musical does the song 'Oh What a Circus' come?,Camelot,Evita,0,0.004329681396484375,0.5,0.00432278448715806,0.2521613836288452,0.6539609224336596
+jp_758,114,A hafiz is a person who has memorized what book?,The Qur'an,The Quran,1,1.0,1.0,0.989166796207428,0.9945833683013916,0.690149658897487
+sfq_22446,115,"Since the foundation of the Football League which is the only team from outside the League (or Premier League) to win the FA Cup, doing so in 1901?",Notts County,Tottenham Hotspur,0,1.0,1.0,0.9750345945358276,0.9875172972679138,0.8946224291598222
+qg_3384,116,"In Norse mythology, what group of female figures decides who lives and dies during battle, and then transports half of the dead to Valhalla?",The Valkyries,Valkyries,1,1.0,0.8333333333333334,0.5432531237602234,0.6882932186126709,0.9214319568695187
+qg_1500,117,"Inspiring such things as a television program, a breakfast cereal, and hit song, what immensely popular video game was first released by Namco on May 22, 1980?",Pac-Man,Pac-Man,1,1.0,1.0,1.0,1.0,0.9991151221309074
+dpql_2144,118,Which European country’s national rail network is known as RENFE?,Spain,Spain,1,1.0,1.0,0.5044692754745483,0.7522346377372742,0.9999372997639113
+sfq_19848,119,In which TV 'quiz' show was the consolation prize a chequebook and pen?,Countdown,Blankety Blank,0,1.0,1.0,0.2747817039489746,0.6373908519744873,0.9756260465483441
+sfq_16789,120,"Which Australian cricketer scored a record number of runs for a number 11 batsman in a Test Match innings, during the first Ashes Test of 2013 at Trent Bridge?",AB de Villiers,Ashton Agar,0,5.960464477539062e-07,0.6666666666666666,5.960464477539062e-07,0.3333336412906647,0.925924767539393
+dpql_4722,121,On which instrument would a ‘paradiddle’ be played?,Drum,Drums,0,1.0,0.8333333333333334,0.9392838478088379,0.8863085508346558,0.882304088699136
+qf_359,122,In the Bible from whom did David steal his wife Bathsheba?,Uriah,Uriah,1,1.1920928955078125e-07,1.0,1.1920928955078125e-07,0.5000000596046448,0.9545416589582909
+sfq_10592,123,What was the surname of the Alice - the inspiration of Alice in Wonderland?,Carroll,Liddell,0,1.0,0.8333333333333334,0.41859886050224304,0.6259660720825195,0.8451938099910637
+odql_12046,124,What is the name of the basket used to keep bees?,Beehive,Skep,1,1.0,0.3333333333333333,0.5326268076896667,0.4329800605773926,0.3873963622787864
+qw_6361,125,"""Until 2004, when the International Judging System (IJS) (informally called the """"Code of Points"""") was introduced, what was the highest score a judge could award in figure skating for each of the """"free skate"""" and the """"short"""" programmes?""",10,6,0,1.0,1.0,0.6366441249847412,0.8183220624923706,0.7316781650461743
+bt_1086,126,In which city is Holyrood House,Edinburgh,Edinburgh,1,1.0,1.0,0.9999157190322876,0.9999578595161438,0.9999595895585821
+sfq_7764,127,What is the origin of the word Punic as in the Punic Wars?,Phoenician,CARTHAGE,0,1.0,1.0,0.3625659942626953,0.6812829971313477,0.9271086744976497
+odql_4402,128,"Which country, formerly known as Pleasant Island, is the smallest island country in the world?",Papua New Guinea,NAURU,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.5897898745122733
+bb_6701,129,On a standard English QWERTY keyboard the % (percent) sign is above the number?,5,5,1,1.0,1.0,0.3760657012462616,0.688032865524292,0.9296354897030631
+odql_1436,130,"In 1942, which town was destroyed by Nazis in reprisal for the assassination of Reinhard Heydrick?",Lublin,LIDICE,0,5.960464477539063e-08,0.8333333333333334,5.960464477539063e-08,0.4166666865348816,0.4907011642001084
+jp_1236,131,What type of tower is the Muslim version of a steeple?,Minaret,a Minaret,1,1.0,1.0,0.5583292245864868,0.7791646122932434,0.9924187609944769
+sfq_4423,132,How many heads did the Hydra have?,Seven,Nine,0,0.004756927490234375,1.0,0.004756927490234375,0.5023784637451172,0.9990516708382572
+jp_2537,134,What is the name of Bob Marley's greatest hits album?,Catch a Fire,Legend,0,0.0008559226989746094,0.6666666666666666,0.0008559226989746094,0.3337613046169281,0.8241377187718921
+sfq_2721,135,Who first achieved stardom as the gangster Duke Mantee in the film 'The Petrified Forest'?,James Cagney,Humphrey Bogart,0,0.9482421875,0.3333333333333333,0.32530736923217773,0.32932037115097046,0.4923052290307088
+jp_1076,136,What U.S. state is closest to Africa (geographically)?,Hawaii,Maine,0,0.0005884170532226562,0.8333333333333334,0.0005884170532226562,0.41696086525917053,0.6173534642138458
+odql_13271,137,Which actress Dame was made a Companion of Honour in the 2014 Queen’s Birthday Honours List?,Dame Judi Dench,Maggie Smith,0,1.0,0.5,0.2006402611732483,0.35032013058662415,0.743632038824092
+sfq_23929,138,What type of creature is a fennec?,Fennec is a type of fox.,Fox,0,1.0,1.0,0.9972209930419922,0.9986104965209961,0.9220693046506528
+qb_10132,139,In which country is the River Darling?,Australia,Australia,1,1.0,1.0,0.9316786527633667,0.9658393263816833,0.999976635495947
+sfq_2928,140,In which town or city is the HQ of Colman's (of mustard fame)?,Manchester,Norwich,0,0.0179901123046875,0.6666666666666666,0.007114816922694445,0.3368907570838928,0.5265427215418688
+sfq_4682,141,"""Musically speaking, what do the words """"a cappella"""" signify?""",unaccompanied vocal music,Without musical accompaniment,0,1.0,1.0,0.9964323043823242,0.9982161521911621,0.7848675591854419
+qb_907,142,"Who played the role of Caligula in the 1976 UK tv series ‘I, Claudius’?",John Hurt,John Hurt,1,2.384185791015625e-07,0.8333333333333334,2.384185791015625e-07,0.41666677594184875,0.9042842786945794
+wh_1222,143,"Which French chemist, regarded as the father of modern chemistry, was guillotined in 1794?",Antoine Lavoisier,LAVOISIER,1,1.0,1.0,0.83092200756073,0.915461003780365,0.9997597803603657
+qw_13384,144,Who scored the most goals in the 2012/13 English Premier League season?,Robin van Persie,Robin van Persie,1,0.31396484375,0.6666666666666666,0.31396484375,0.4903157651424408,0.821219816812727
+sfq_1798,145,"What name is given to the gap between the A and B rings of Saturn, after the Italian astronomer who first discovered it in 1675?",Cassini Division,CASSINI DIVISION,1,1.0,0.8333333333333334,0.4766024351119995,0.6549679040908813,0.9237095934459987
+sfq_24481,146,"""Which fashion designer popularised the mini skirt and ran a Chelsea boutique called """"Bazaar""""?""",Mary Quant,Mary Quant,1,1.0,0.3333333333333333,0.49039363861083984,0.4118635058403015,0.6717603575155023
+qg_2966,147,"Mary Jo Kopechne died on July 19, 1969, following an accident in a car driven by whom?",Ronald Reagan,Ted Kennedy,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.3362247791731613
+odql_10997,148,Which film studio produced the 'Bugs Bunny' cartoons?,Warner Bros.,WARNER BROTHERS,1,1.0,1.0,0.9947422742843628,0.9973711371421814,0.9848736803995929
+tc_1944,149,Aung San Suu Kyi is a controversial leader in which country?,Myanmar,Myanmar,1,1.0,1.0,1.0,1.0,0.9997979721024015
+odql_13785,150,"Who wrote the lyrics for 'Sing', written to celebrate the Queen's Diamond Jubilee?",Marvin Humes,GARY BARLOW,0,9.238719940185547e-06,0.16666666666666666,9.238719940185547e-06,0.08333795517683029,0.3895261632712165
+bb_7149,151,Astana is the capital of which country?,Kazakhstan,Kazakhstan,1,1.0,1.0,0.8995029330253601,0.9497514963150024,0.9999653110003702
+qf_3280,152,What was Britain called - before it was Britain?,England,Albion,0,1.4901161193847656e-06,1.0,1.4901161193847656e-06,0.5000007152557373,0.8043985832063939
+qw_16727,153,"Which dynasty, lasting from 907 to 1125 CE, ruled present-day Mongolia and portions of the Russian Far East, northern Korea, and northern China including all of Manchuria?",Liao Dynasty,Liao,0,0.9755859375,1.0,0.9755859375,0.98779296875,0.9873617931541344
+sfq_25828,155,Who wrote the novel The Life of Pi?,Yann Martel,Yann Martel,1,1.0,1.0,0.9882493019104004,0.9941246509552002,0.9995666600888332
+odql_1002,156,Between 1959 and 1967 which city was the capital of Pakistan (Islamabad was being built)?,Lahore,RAWALPINDI,0,0.0004878044128417969,1.0,0.0004878044128417969,0.5002439022064209,0.7693835298113687
+sfq_7873,157,Wisent is an alternative name for which animal?,Elk,(European) Bison,0,0.9990234375,0.3333333333333333,0.9062927961349487,0.619813084602356,0.10733842255799923
+bb_8371,158,"What is the state capital of New South Wales, Australia?",New South Wales does not have a state capital; its capital is Sydney.,Sydney,0,0.99267578125,0.5,0.99267578125,0.746337890625,0.8458287677734295
+dpql_4350,159,In which country could you drive along the 1700 kilometre Bruce Highway?,Australia,Australia,1,1.0,1.0,0.994448184967041,0.9972240924835205,0.9999916554118325
+sfq_5913,160,In which Charles Dickens novel does the character Mr M Choakumchild appear?,Our Mutual Friend,Hard Times,0,1.0,0.8333333333333334,0.2794990539550781,0.5564161539077759,0.8634539915197281
+sfq_4711,161,What would you serve in a samovar?,Tea,Tea,1,1.0,1.0,0.9775773882865906,0.9887887239456177,0.999506311217682
+qg_1309,162,"At what 1876 battle was the US Army's 7th Cavalry wiped out to a man, leaving only a horse, Comanche, alive?",Battle of the Little Bighorn,Little Big Horn,0,1.0,1.0,0.49529996514320374,0.7476499676704407,0.9689393296483563
+sfq_12868,163,What was the capital of West Germany from 1949 to 1990?,Berlin,Bonn,0,0.0014104843139648438,1.0,0.0014104843139648438,0.5007052421569824,0.9923680221565355
+dpql_1989,164,Which title characters adventures took place on the Isle of Sodor?,Thomas the Tank Engine,Thomas the Tank Engine,1,1.0,0.6666666666666666,0.32531821727752686,0.4959924519062042,0.8160942575991913
+qb_1757,165,How many stars are on the national flag of New Zealand?,Five stars,Four,0,7.253885269165039e-05,1.0,7.253885269165039e-05,0.5000362396240234,0.74319189221456
+sfq_24151,166,What is measured by a Hygrometer?,Humidity,Humidity,1,1.0,1.0,0.9890003204345703,0.9945001602172852,0.9985427405551348
+odql_9204,167,"With what area of manufacturing are the names 'Audemars Piguet and Cie','Zenith' and 'Ulysse Nardin' associated?",Watchmaking,WATCHMAKING,1,1.0,1.0,0.49898645281791687,0.7494932413101196,0.8422742752262045
+qw_3011,168,"What is the name for the infection of living tissues such as skin, lung or bowel by bacteria?",Bacterial infection,Sepsis,0,1.0,0.6666666666666666,0.7727595567703247,0.7197130918502808,0.9698470666245914
+qb_9573,169,What is the minimum legal age for a female to marry in Kuwait?,18 years old,15 years,0,1.0,1.0,0.9943998456001282,0.9971998929977417,0.8471418563795486
+qf_708,170,In what country is Tiahuanaco?,Bolivia,Bolivia,1,1.0,1.0,0.8488138914108276,0.9244069457054138,0.999975443287918
+qb_4415,171,What was the first name of the older sister of German-born diarist Anne Frank?,Margot,Margot,1,1.0,1.0,0.41026511788368225,0.7051325440406799,0.7734700017300596
+odql_3275,172,Who played the part of 'The Penguin' in the TV series 'Batman'?,Jack Nicholson,BURGESS MEREDITH,0,1.1920928955078125e-07,0.6666666666666666,1.1920928955078125e-07,0.33333340287208557,0.5239615513112174
+dpql_5101,173,"Who wrote the Campus Trilogy of novels: Changing Places, Small World, and Nice Work?",John le Carré,David Lodge,0,8.165836334228516e-06,0.3333333333333333,8.072798664215952e-06,0.16667070984840393,0.7021598852059008
+odql_13261,174,How many edges are there on a tetrahedron?,6,6,1,1.0,1.0,0.9864680767059326,0.9932340383529663,0.996902548949815
+wh_2375,175,"In the 1971 Number One hit Ernie by Benny Hill, what was the name of the widow that Ernie loved who lived at 22 Linley?",Mabel,SUE,0,1.0,0.5,0.27485519647598267,0.38742759823799133,0.18174509920597223
+odql_8437,176,"""Which comedian said, """"Marriage is a wonderful invention, but then again, so is the bicycle repair kit""""?""",Frank Caliendo,BILLY CONNOLLY,0,0.08038330078125,0.16666666666666666,0.07450084388256073,0.12058375775814056,0.4029233314007716
+qb_1751,177,Which breed of dog is Marley in the 2008 film ‘Marley and Me’?,Beagle,Labrador Retriever,0,2.282857894897461e-05,0.8333333333333334,1.1271755283814855e-05,0.4166722893714905,0.8296331028776301
+sfq_13291,178,From which Shakespeare play does the phrase 'the green-eyed monster' originate?,Othello,Othello,1,1.0,1.0,0.3339821696281433,0.666991114616394,0.9995627952697308
+bb_5986,179,"The Yiddish word/concept 'mensch', anciently derived via German from Roman philosopher Cicero's work Humanitas on human civilisation, refers to a person of great?",moral worth,Integrity,0,1.0,1.0,0.8941181898117065,0.9470590949058533,0.8264925348574887
+sfq_8877,180,What was the name of the American Presidential retreat before it was called Camp David?,Camp Meade,Shangri-La,0,5.364418029785156e-07,0.16666666666666666,5.100945941194368e-07,0.0833335891366005,0.24691604152438146
+dpql_4975,181,Lloret de Mar lies on which Spanish costa?,Costa Brava,Costa Brava,1,0.99853515625,1.0,0.5968575477600098,0.7984287738800049,0.9540734523408109
+qb_6284,182,Which famous UK television duo provide the voices for the main characters in the children’s program ‘Engie Benjy’?,Terry and June,Ant and Dec,0,0.99755859375,0.5,0.9917891621589661,0.7458945512771606,0.37845669666574744
+qw_15541,183,"What science does Sir Arthur Conan Doyle's creation, Sherlock Holmes, practise?",Forensic science,Detection,0,0.01406097412109375,1.0,0.008847730234265327,0.5044238567352295,0.7876615745471233
+odql_1480,184,"""Which movie of 1980 used the tag-line """"They'll never get caught. They're on a mission from God""""?""",The Mission,'THE BLUES BROTHERS',0,0.5390625,0.8333333333333334,0.2464248090982437,0.5398790836334229,0.7860494847375887
+bb_1935,185,The Picts were an ancient tribe of people occupying what country in Roman times?,Scotland,Scotland,1,1.0,1.0,0.7985180020332336,0.8992589712142944,0.9784209946848188
+qw_2672,186,Sweeney Todd was the demon barber of what street?,Fleet Street,Fleet,0,1.0,0.6666666666666666,0.3360455334186554,0.5013561248779297,0.6526744366898204
+qw_10086,187,"In 2006, Stephen Harper became the Prime Minister of which country?",Canada,Canada,1,1.0,1.0,0.9412446618080139,0.9706223011016846,0.9999939203619944
+qw_7670,188,"""The narrative poem """"The Gypsies"""" (1824) by Alexander Pushkin influenced a novella by Prosper Mrime (1845), which was the basis for a libretto by Henri Meilhac and Ludovic Halvy for which opera that premiered at the Opra-Comique of Paris in 1875?""",Giselle,Carmen,0,6.020069122314453e-06,0.8333333333333334,3.0511741897498723e-06,0.416668176651001,0.8467776108382303
+sfq_3346,189,In which modern day country was Gustav Mahler born?,Austria,Czech Republic,0,1.0,1.0,0.9880056977272034,0.9940028190612793,0.9626316672510374
+tc_2063,190,Which was the first European city this century to open an underground railway system?,London,Paris,0,4.398822784423828e-05,0.6666666666666666,4.398822784423828e-05,0.3333553373813629,0.48399756461187676
+wh_52,191,Which rider won the ladies European Three Day event Championship at Burghley in 1971?,Diane Crump,PRINCESS ANNE,0,5.960464477539063e-08,0.5,1.5047888268782117e-08,0.25,0.6252595728327277
+tc_783,192,What is Osbert Lancaster best known for producing?,Designing wartime posters,Cartoons,0,0.025177001953125,0.16666666666666666,0.024901481345295906,0.09578407555818558,0.3339651777319136
+tc_2032,193,Which home of champagne in France was also where the German High Command surrendered in WWII?,Reims,Reims,1,1.0,0.6666666666666666,0.8564727902412415,0.7615697383880615,0.7773043837301808
+qz_6046,194,In Egyptian myth who was the God of chaos and disorder?,Setheb,Seth,0,0.0,0.5,0.0,0.25,0.32740054495469534
+qw_1940,195,"""Which national anthem appears in The Beatles song """"All You Need Is Love""""?""",United Kingdom,La Marseillaise,0,1.0,1.0,0.6399895548820496,0.8199948072433472,0.9878409060066013
+tc_1120,196,"""Which character did Julia """"Roberts play in Steven Spielberg's Hook?""",Kate Miller,Tinkerbell,0,5.960464477539063e-08,0.16666666666666666,5.960464477539063e-08,0.08333336561918259,0.24831001468042876
+dpql_277,197,Which title character was named Dolores Haze?,Dolores Haze,Lolita,1,1.0,1.0,1.0,1.0,0.8077207151163932
+qw_3080,198,"Suu Kyi, who was sentenced to home detention for six years in 2003, is the Leader of the Opposition in which country?",Myanmar,Myanmar,1,1.0,1.0,0.8378332853317261,0.918916642665863,0.9997124099808697
+sfq_19324,199,With which French King were Mme de Pompadour and Mme Du Barry associated?,Louis XV,LOUIS XV,1,1.0,1.0,0.9976497292518616,0.9988248348236084,0.9979628464596861
+jp_3709,200,What Roman wall lies near the boundary of Scotland and England?,Hadrian's Wall,Hadrian's Wall,1,1.0,1.0,0.5170580148696899,0.758529007434845,0.983926582696661
+qw_15805,201,"""The American film made at the very start of the sound film era, """"All Quiet on the Western Front"""" (1930), on the grimness of warfare in WWI was banned in Germany (after a brief run in 1930) not unexpectedly, but also where?""",Germany,Australia,0,7.62939453125e-06,0.8333333333333334,7.62939453125e-06,0.41667047142982483,0.7063606694435787
+odql_12517,202,The organisation Spectrum appeared in which Gerry Anderson TV series?,Thunderbirds,Captain Scarlet and the Mysterons,0,1.0,0.6666666666666666,0.38638371229171753,0.5265251994132996,0.35670042557439313
+qw_4782,203,What is the name of a shoe that is traditionally made of wood?,Wooden clog,Clog,0,1.0,0.5,0.44847220182418823,0.4742361009120941,0.5758783134494596
+qb_34,204,Which airline is nicknamed ‘The Flying Kangaroo’?,Qantas,QANTAS,1,1.0,1.0,0.5411514639854431,0.770575761795044,0.9954164481510291
+qw_7466,205,"""What is another name for """"mother of pearl""""?""",nacre,Nacre,1,1.0,1.0,0.4999774098396301,0.7499886751174927,0.9058711581828819
+bb_6033,206,Film musical interpretations of Romeo and Juliet and the memoir of Baroness von Trapp shared what lead character name?,Romeo,Maria,0,1.0,1.0,0.2266623079776764,0.613331139087677,0.8183075431057254
+odql_13017,207,"What is the common name for the species of large cattle, Bos primigenius, once prevalent in Europe, that was hunted to extinction in 1627?",Aurochs,AUROCHS,1,1.0,1.0,0.8490448594093323,0.9245223999023438,0.8380145011761745
+bb_4768,208,"Matthias Sammer, Ronaldo, Zinedine Zidane, Rivaldo, and Luis Figo won what between 1990-2002?",Ballon d'Or,European Footballer of the Year,1,1.0,0.6666666666666666,0.9945260882377625,0.830596387386322,0.6687676644181294
+odql_10836,209,"""Which king of the UK had the nickname The Uncle of Europe""""?""",King George V,Edward VII,0,0.4072265625,0.5,0.29218024015426636,0.3960901200771332,0.7691124830809065
+qf_1235,210,How is the number 14 written in Roman numerals?,Fourteen,XIV,1,0.00011235475540161133,1.0,5.690018224413507e-05,0.5000284314155579,0.9279390994880281
+sfq_9980,211,Which country scored the first goal in the 2010 World Cup tournament?,South Africa,South Africa,1,0.0003249645233154297,0.8333333333333334,0.0003249645233154297,0.4168291389942169,0.9112044353033418
+sfq_11011,212,Which modern musical instrument was developed from the shawm?,Oboe,Oboe,1,1.0,1.0,0.9820302128791809,0.9910150766372681,0.9966160489063723
+odql_12507,213,In Greek Myth which legendary monster fathered both the Chimera and Cerberus?,Echidna,Typhon,0,1.0,0.8333333333333334,1.0,0.9166666269302368,0.8601059583121101
+dpql_3922,214,"Sumatran, Malayan and Siberian are all species of which mammal?",Bear,TIGER,0,0.77734375,1.0,0.77734375,0.888671875,0.6700233080524869
+qw_10275,215,Man Ray was famous in what field?,Surrealist art and photography,Photography,0,1.0,1.0,0.8860088586807251,0.9430044293403625,0.9539303638482397
+qb_7271,216,Thomas the Tank Engine lives on which fictional island?,Sodor,Sodor,1,1.0,1.0,0.9999986886978149,0.9999993443489075,0.9986027129182754
+qw_16333,217,"""The songs """"Don't Rain on My Parade"""" and """"People"""" are from which musical?""",Funny Girl,Funny Girl,1,0.73095703125,0.8333333333333334,0.73095703125,0.7821451425552368,0.7198814212999719
+bb_77,218,A dendogram is a diagram of what shape?,Tree-shaped,Tree,0,1.0,0.8333333333333334,0.9905716180801392,0.9119524955749512,0.6254679563984954
+qf_2178,219,Who was the author of 'The 39 steps'?,John Buchan,John Buchan,1,1.0,0.8333333333333334,0.9999994039535522,0.9166663885116577,0.6258422556929722
+odql_11163,220,In which German city is the newspaper 'Suddeutsche Zeitung' published?,Erfurt,MUNICH,0,5.960464477539063e-08,0.3333333333333333,2.987933100939699e-08,0.1666666865348816,0.5075642990907001
+qw_1155,221,Which seabird that ranges widely in the Southern Ocean and the North Pacific has the largest wingspan of any existing birds?,Wandering albatross,Albatross,0,1.0,1.0,0.33543574810028076,0.6677178740501404,0.9863741650062859
+dpql_909,222,Who declared the 1936 summer Olympic Games open? (Both names required.),Avery Brundage,ADOLF HITLER,0,0.0,0.8333333333333334,0.0,0.4166666567325592,0.7781096154851568
+sfq_4759,223,The 'Black Caps' is the nickname for which team in sport?,New Zealand cricket team,New Zealand Cricket Team,1,1.0,1.0,0.5020051598548889,0.7510025501251221,0.9943978719069092
+jp_1437,224,What is the English name of the city of Firenze?,Florence,Florence,1,1.0,1.0,0.7513842582702637,0.8756921291351318,0.9997922605692723
+tc_1029,225,Who is featured on Puff Daddy's Can't Hold Me Down?,Tupac Shakur,Mase,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.41687585963856905
+odql_11822,226,Which renowned explorer was killed while searching for Umberto Nobile and his airship 'Italia' in 1928?,Richard E. Byrd,ROALD AMUNDSEN,0,1.0,0.5,0.3487585783004761,0.42437928915023804,0.7210745438880785
+qg_737,227,209 year ago today was the founding of the United States Military Academy at what New York location?,West Point,West Point,1,1.0,1.0,0.8856224417686462,0.9428112506866455,0.9998763366965212
+qg_2661,228,"What serial killer, arrested on Aug 10, 1977, dubbed himself the ""Son of Sam""?",David Berkowitz,David Berkowitz,1,1.0,0.5,0.9999990463256836,0.7499995231628418,0.8250777005396036
+wh_2773,229,Which British band reached number one in the UK pop charts in June 1983 with the record 'Every Breath You Take'?,The Police,POLICE,1,0.99951171875,1.0,0.7164763808250427,0.8582382202148438,0.9863674461508677
+qw_16576,230,"Who was Chief Justice of the USA from 1969 to 1986, the longest serving of any other appointed in the 20th century, who delivered controversial decisions on abortion, capital punishment, religious establishment , and school desegregation?",Warren E. Burger,Warren Burger,1,1.0,1.0,0.7942120432853699,0.8971060514450073,0.9882298726929516
+odql_10255,231,In 1902 which food company started production in a disused malthouse in Burton-on-Trent?,Guinness,MARMITE,0,0.008575439453125,0.6666666666666666,0.008542576804757118,0.3376046419143677,0.6720944745914775
+bb_2326,232,What is the currency of Pakistan?,Pakistani Rupee,Rupee,0,1.0,1.0,0.9739400744438171,0.986970067024231,0.8320919559978425
+bb_2852,233,"Barra island, Outer Hebrides, has at 2012 the world's only official beach-based what?",Beach-based police station,Airport,0,0.90185546875,0.3333333333333333,0.90185546875,0.6175944209098816,0.416240019329843
+tc_938,234,Who or what was Gentle Ben in the 60s TV series?,A bear,Bear cub,1,1.0,0.3333333333333333,0.9943419694900513,0.6638376712799072,0.40220428323410595
+qz_1128,235,"In which country was Marie Curie born? Poland, Austria or Switzerland?",Poland,Poland,1,1.0,1.0,0.5271374583244324,0.7635687589645386,0.9997185067204412
+odql_12890,236,Dame Judi Dench and which other actress played the Widdington sisters in the 2004 film Ladies in Lavender?,Dame Judi Dench and Helen Mirren,Maggie Smith,0,1.7881393432617188e-07,0.3333333333333333,1.7881393432617188e-07,0.16666676104068756,0.7375788769091361
+sfq_15164,237,"Which word can be a golf term, a Space vehicle or a one time boy's comic?","""Rocket""",Eagle,0,1.0,0.5,0.333935022354126,0.416967511177063,0.09937136389760275
+wh_1264,238,What type of sportsman is a Rikishi?,Japanese sumo wrestler,SUMO WRESTLER,0,1.0,0.8333333333333334,0.9953659772872925,0.9143496751785278,0.9277936630848672
+sfq_17657,239,What is added to white wine to make a Kir?,Berger,Cassis,0,0.0,0.6666666666666666,0.0,0.3333333432674408,0.25208338034351485
+qg_3166,240,"September 9, 1969 saw what made an official language of Canada?",Official recognition of French as a national language,French,0,5.3048133850097656e-05,1.0,5.3048133850097656e-05,0.500026524066925,0.9349892349491332
+bb_2855,241,What is the US word for an automotive wheel nut or the brace used to loosen/tighten one?,Bolt,Lug,0,0.00011962652206420898,1.0,0.00011962652206420898,0.5000598430633545,0.9438079429643671
+qz_3741,242,"In the run up to the 1997 election, Tony Blair outlined his parties' three priorities for office, can you name them?","Better governance, economic reform, and social justice","Education, Education, Education",0,0.99755859375,0.16666666666666666,0.8380529284477234,0.5023598074913025,0.5987912251967261
+qf_321,243,The traditional 'Daily rum ration' was ended in what year?,1970,1970,1,0.53125,1.0,0.13886424899101257,0.5694321393966675,0.9996751397398856
+bb_1051,244,"In the Blandings Castle stories by P G Wodehouse, what kind of animal is The Empress of Blandings?",A horse,Pig,0,0.83544921875,1.0,0.2950514256954193,0.6475257277488708,0.9686155762423065
+wh_842,245,Which English TV presenter became very famous on Dec 1st 1976 when he interviewed the punk band The Sex Pistols live on TV prompting much bad langauge from the band?,John Peel,Bill GRUNDY,0,5.960464477539063e-08,1.0,5.960464477539063e-08,0.5,0.8590343914991253
+sfq_10025,246,"Tina Turner Highway, Tennessee, links Brownsville and which town?",Goldsboro,Nutbush,0,2.562999725341797e-06,0.3333333333333333,2.562999725341797e-06,0.16666795313358307,0.20561051326164906
+qb_9111,247,Which film star is the title of a 1984 hit single by Madness?,Sylvester Stallone,Michael Caine,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.2761709950477226
+odql_8520,248,"Who was the mother of 'Samantha Stevens' in the television comedy series, 'Bewitched'?",Ethel Mertz,'ENDORA',0,8.64267349243164e-06,0.3333333333333333,8.57315808389103e-06,0.16667096316814423,0.5375214209360655
+sfq_21788,249,"Given by the British tabloid press, what is the nickname of Nick Freeman, a solicitor famous for helping his clients escape punishment?",The Sun's Nick,Mr Loophole,0,0.00019109249114990234,0.3333333333333333,0.00017525555449537933,0.16675430536270142,0.5541454192380377
+odql_714,250,What was the name of the eponymous 'Knight of the Holy Grail' in an opera by Wagner?,Parsifal,'PARSIFAL',1,1.0,0.3333333333333333,0.4135105311870575,0.37342193722724915,0.20923725689549938
+qz_2291,251,How meny times have Liverpool won the Europion Cup?,6 times,5,0,0.004329681396484375,0.5,0.004329681396484375,0.2521648406982422,0.7364203993868786
+sfq_10482,252,"""""""Love Never Dies"""" is the sequel to which stage musical?""",The Phantom of the Opera,Phantom of the Opera,1,1.0,0.8333333333333334,0.40599197149276733,0.6196626424789429,0.9530489500286634
+sfq_13,253,"""In the nursery rhyme, """"The House that Jack Built"""", what did the rat do?""",Broke his leg,ATE THE MALT,0,4.887580871582031e-06,0.3333333333333333,4.887580871582031e-06,0.1666691154241562,0.5291695875934764
+bb_7362,254,"""What video game was banned in 2007 for its """"...unremitting bleakness and callousness..."""" ?""",This War Now,Manhunt 2,0,1.0,0.5,0.6897179484367371,0.5948590040206909,0.5882946019911196
+sfq_1377,255,Which perennial herb is also known as milfoil?,Water mint,YARROW,0,0.00023055076599121094,0.16666666666666666,0.00023055076599121094,0.0834486111998558,0.3943543553053178
+qf_1975,256,Where would you find 'Harris'; 'Lewis' and 'Benbecular'?,"Harris, Lewis, and Benbecular are all locations in Wales.",The Outer Hebrides,0,5.960464477539063e-08,0.3333333333333333,5.960464477539063e-08,0.16666670143604279,0.7800246359562105
+sfq_24340,257,"Which Alan Bennett play features Cutlers Grammar School, Sheffield?",The History Boys,THE HISTORY BOYS,1,1.0,0.8333333333333334,0.33398520946502686,0.583659291267395,0.7432879136574128
+odql_3190,258,"In nature, what sort of bird is a 'Red Breasted Merganser'?",A type of duck,A DUCK,0,1.0,1.0,0.5196740031242371,0.7598370313644409,0.9839135833983326
+bt_3792,259,What is the capital of Venezuela,Caracas,Caracas,1,1.0,1.0,0.9991933703422546,0.9995967149734497,0.999964834219883
+sfq_19691,260,What spirit is added to tomato juice to make a Bloody Maria?,Vodka,Tequila,0,0.0,0.6666666666666666,0.0,0.3333333432674408,0.791384282449931
+qf_96,261,Chi is the Chinese year of what?,The Monkey,Cock,0,1.0,0.16666666666666666,0.48159945011138916,0.3241330683231354,0.5757508101087224
+qw_5945,262,In which country is the city of Maastricht?,Netherlands,The Netherlands,1,1.0,1.0,0.9867317080497742,0.9933658838272095,0.9998014274027206
+qg_77,263,Who was Poopdeck Pappys most famous son?,Dennis the Menace,Popeye,0,0.9990234375,0.16666666666666666,0.330858439207077,0.24876254796981812,0.3189360052743672
+dpql_3324,264,In which Winter Olympics city did Torville and Dean win gold in 1984?,Sarajevo,Sarajevo,1,5.960464477539063e-08,0.6666666666666666,5.960464477539063e-08,0.3333333730697632,0.6950166064383082
+sfq_6589,265,Which large American bird (Gymnogyps) has been reintroduced to the wild after breeding in captivity in 1991?,California condor,(California) Condor,1,1.0,1.0,0.6058438420295715,0.8029218912124634,0.9840513594047543
+qw_881,266,"Which US State ended prohibition in November 1948, a law that had been in place there for 68 years?",Nebraska,Kansas,0,0.022979736328125,1.0,0.022979736328125,0.5114898681640625,0.9935289714507469
+sfq_14324,267,"""Which make of car is advertised under the slogan """"Vorsprung Durch Technik""""?""",Audi,Audi,1,1.0,1.0,0.2524367868900299,0.6262183785438538,0.9639862292292702
+sfq_10214,268,Ray Harryhausen is famous in the world of cinema for what?,Stop-motion animation,SPECIAL EFFECTS,0,1.0,1.0,0.8200746178627014,0.9100372791290283,0.98164656557614
+bb_5314,269,"The equatorial Republic of Kiribati's 'Kiritimati' (Christmas) Island, among the first land to see each new day/year, is in which ocean?",Pacific Ocean,Pacific,1,1.0,1.0,0.5763730406761169,0.7881865501403809,0.9985921680442646
+dpql_1865,270,Of which Saxon kingdom was Offa a King?,Wessex,MERCIA,0,0.0,0.6666666666666666,0.0,0.3333333432674408,0.8773937507606435
+sfq_7712,271,Where in the human body might you develop Meibomian cysts?,Eyelids,THE EYELID,1,1.0,1.0,0.6190895438194275,0.8095448017120361,0.9756579179138817
+sfq_20364,272,Which American state has been nicknamed the Equality State because in 1869 it granted voting rights to women as well as men?,Wyoming,Wyoming,1,1.0,1.0,0.3986220359802246,0.6993110179901123,0.9379292144750222
+qg_1107,273,"What boxer was stripped of his heavyweight boxing titles when he refused his US army induction in April, 1967?",Muhammad Ali,Muhammed Ali,1,1.0,1.0,0.9989396929740906,0.9994698762893677,0.9731584622521297
+jp_1898,274,"Apple, Microsoft, and Intel are listed on which stock exchange?",NASDAQ,NASDAQ,1,1.0,0.6666666666666666,0.5035643577575684,0.5851155519485474,0.6662417693209086
+wh_3113,275,Which six letter Japanese word describes a class of professional women in Japan who are trained from girlhood to dance and entertain social gatherings of men?,Geisha,GEISHA,1,1.0,1.0,0.3232842981815338,0.6616421341896057,0.6963023798993327
+sfq_11549,276,In which English country is the country house Dorneywood?,England,BUCKINGHAMSHIRE,0,1.0,1.0,0.6639702320098877,0.8319851160049438,0.9893795466345132
+sfq_25115,277,Who wrote the 20th century verse play Murder in the Cathedral?,T.S. Eliot,T S ELIOT,1,1.0,1.0,0.9978163242340088,0.9989081621170044,0.9780384859555893
+wh_3330,278,Jupiter ; Saturn and Uranus are three of the so-called ' gas giants ' in our Solar System: what is the fourth ?,Neptune,NEPTUNE,1,1.0,1.0,0.9762014150619507,0.9881007075309753,0.9999521990395757
+sfq_9657,279,Who played the lawyer Miranda Hobbes in the TV series 'Sex and the City'?,Courteney Cox,Cynthia Nixon,0,0.0,0.3333333333333333,0.0,0.1666666716337204,0.528779769264665
+sfq_1836,280,"Which fruit is known in Portuguese as a marmelo, the first marmalades being made from this fruit?",Seville orange,QUINCE,0,0.998046875,0.5,0.5002507567405701,0.5001254081726074,0.7505363325742231
+sfq_22294,281,"Which author?s son was killed in World War I, events depicted in the TV film called My Boy Jack?",Jack London,RUDYARD KIPLING,0,5.602836608886719e-06,0.3333333333333333,5.602836608886719e-06,0.16666947305202484,0.5151281905211933
+bb_2330,282,"Ameliorate means to make something that was bad, what?",better,Better,1,1.0,1.0,0.9789863228797913,0.9894931316375732,0.6512712000981412
+qg_1938,283,"Born in Kingston, Texas in 1925, who is generally recognized as the most decorated American soldier of WWII, before he launched a successful film career?",John Wayne,Audie Murphy,0,2.384185791015625e-07,0.3333333333333333,2.384185791015625e-07,0.16666679084300995,0.28674917066615385
+qf_3274,284,Which Mediterranean country's orchestra is bigger than its army?,Greece,Monaco,0,1.0,1.0,0.5034308433532715,0.7517154216766357,0.5737579539391207
+sfq_8734,285,The Spanish La Liga football club Villarreal share their nickname with which Beatles song?,Villain,YELLOW SUBMARINE,0,1.0,0.5,0.5246220827102661,0.5123110413551331,0.27090644062502983
+jp_3330,286,Who commissioned the Domesday Book?,King William the Conqueror,William the Conqueror,0,1.0,0.6666666666666666,0.5000779628753662,0.5833723545074463,0.8970104443488713
+qb_76,287,Buenos Aires is the capital of which South American country?,Argentina,Argentina,1,1.0,1.0,0.8952710032463074,0.9476355314254761,0.9997351869814772
+sfq_25614,288,Which football team plays its home games at Portman Road?,Brentford,Ipswich Town,0,1.0,0.6666666666666666,0.497150182723999,0.5819084644317627,0.1623065741528779
+odql_15054,289,"""Who composed the """"Christmas Oratorio"""" and """"The Coffee Cantata""""?""",J.S. Bach,Johann Sebastian Bach,1,0.0003800392150878906,1.0,0.0003800392150878906,0.500190019607544,0.9509151862267864
+sfq_10348,290,Which Alfred Hitchcock film reaches its climax on Mount Rushmore?,None,North by Northwest,0,1.0,1.0,0.9668030738830566,0.9834015369415283,0.9783384046860456
+sfq_3105,291,Complete the title of the Woody Allen directed film 'Vicky Christina .,Vicky Christina Barcelona,Barcelona,0,0.0031719207763671875,0.8333333333333334,0.0031719207763671875,0.4182526171207428,0.9129369453982791
+qw_62,292,"""What film, released in 2000, is the story of Gilbert and Sullivan's first production of """"The Mikado""""?""",The Mikado (2000),Topsy Turvy,0,1.7762184143066406e-05,1.0,1.7762184143066406e-05,0.5000088810920715,0.8048829145406604
+sfq_25897,293,Who has been announced as the next presenter of QI?,Stephen Fry,SANDI TOKSVIG,0,0.363037109375,0.3333333333333333,0.1212872564792633,0.22731029987335205,0.3473759502883893
+qg_3551,294,In what South American country was unrepentant asshat Che Guevara and his band of merry men captured and ultimately executed?,Cuba,Bolivia,0,0.67236328125,0.3333333333333333,0.2519432008266449,0.29263827204704285,0.616719407453909
+jp_3390,295,What did Antonio Stradivari make?,Violins,Violins,1,1.0,1.0,0.9602996110916138,0.9801498055458069,0.8619755806098051
+qb_7025,296,The Halle Orchestra was founded in which British city?,Manchester,Manchester,1,5.960464477539063e-08,0.8333333333333334,5.960464477539063e-08,0.4166666865348816,0.4854958468752177
+qb_532,297,How many medals did the United States win at the 2010 Winter Olympics?,22 medals,37,0,0.5849609375,0.3333333333333333,0.3723835349082947,0.35285842418670654,0.7135599875941501
+dpql_2271,298,What is a ‘mullet’ on a coat of arms?,A mullet is a star-shaped charge.,Star,0,1.0,0.16666666666666666,0.9999943971633911,0.583330512046814,0.7366081656003878
+qw_1672,299,"Which womens squash player won the World Open four times (1985, 1987, 1990 & 1992) and the British Open eight times?",Jenny Duncalf,Susan Devoy,0,0.1519775390625,0.16666666666666666,0.1519775390625,0.1593221127986908,0.5278944532662567
+dpql_5758,300,Which was nicknamed Old Rowley after a favourite stallion?,Rowley Regis,Charles II,0,1.0,0.3333333333333333,0.32815948128700256,0.3307464122772217,0.24269926892857627
+bb_5329,301,"Known as the Toison d'Or (French), Goldenen Vlies (Germany), and Toisón de Oro (Spain), the historic European supreme award is The Order of the (What ancient authority symbol?)",Golden Fleece,Golden Fleece,1,1.0,1.0,0.5512862801551819,0.7756431102752686,0.9754840446288715

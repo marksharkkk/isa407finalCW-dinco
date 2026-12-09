@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checked_csv": [
+    "enhanced/ablation_complete.csv",
+    "enhanced/ablation_paired.csv",
+    "enhanced/budget_matched_cascade.csv",
+    "enhanced/cluster_paired.csv",
+    "enhanced/dev_cluster_paired.csv",
+    "enhanced/ece_sensitivity.csv",
+    "enhanced/effective_candidate_counts.csv",
+    "enhanced/illustrative_cases.csv",
+    "enhanced/paired_differences.csv",
+    "enhanced/predictions.csv",
+    "enhanced/reliability.csv",
+    "enhanced/risk_coverage.csv",
+    "enhanced/test_methods.csv",
+    "alias_audit/ablation.csv",
+    "alias_audit/cascade.csv",
+    "alias_audit/endpoints.csv",
+    "alias_audit/paired.csv",
+    "alias_audit/predictions.csv"
+  ],
+  "inputs_sha256": {
+    "dev_rows.jsonl": "1e2159ba790dc81ed886c31bc3d8270a8e8fdfcb9214ea15d9f38019cd8fd08f",
+    "dev_scores.npz": "ab677b6464ee8f9b1a5c3a383846044dcae7872ee4ad6ccde1ae63db0e154434",
+    "test_rows.jsonl": "5700947740076e6416321d38103b80924c711a5ff84cb29a7129e60c74ba8bc4",
+    "test_scores.npz": "223c780766d071043a0dca1037d4dda8202e1e3e12ac0bae0c4e4a525c7f1caf"
+  },
+  "mode": "frozen-output CPU analysis; no language-model inference"
+}

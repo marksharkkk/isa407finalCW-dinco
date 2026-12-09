@@ -1,0 +1,16 @@
+{
+  "status": "completed_selection_and_alias_audit",
+  "n": 300,
+  "unique_ids": 300,
+  "accuracy": 0.4266666666666667,
+  "seed": 17,
+  "selection": "A notebook rule: validation permutation seed 17, unique normalized question text, exclude two prompt examples",
+  "selection_validation": "first five questions and answers match notebook preview; full A manifest unavailable",
+  "source": "B frozen generation and confidence arrays, not A exported outputs",
+  "labels": "A-style normalized exact match against gold aliases; not Qwen judge",
+  "token_baseline": "beam-score proxy retained under explicit name; true token probability unavailable",
+  "cascade": "raw P(true) gate; thresholds on disjoint train-split P(true), no correctness labels",
+  "limitations": "B original per-run SC seed; previously inspected validation rows; no new confirmatory claim; no A/probe ranking",
+  "generation_proxy": "beam generation + optional SC generation; P(true) and NLI excluded; not A LLM invocation count",
+  "parquet_sha256": "48a5005c0eb4f8a4ae5b9868644297fd5bf1e694aeb3dc9c8ab958cac0d5b201"
+}

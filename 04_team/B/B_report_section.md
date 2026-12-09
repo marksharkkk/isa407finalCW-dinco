@@ -83,13 +83,13 @@ The raw P(true) route is non-monotonic and does not establish a broadly successf
 - Tomorrow's presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider.
 - Current enhanced results: `data/enhanced/`; completed selection/alias audit: `data/alias_audit/`.
 - Current tables are in the two result directories above. Superseded files have been removed from the working tree and remain recoverable from Git history (`3908469`).
-- Original arrays and datasets remain on the lab machine, outside Git; hashes are in the manifests. Current metric definitions intentionally differ from old arbitrary-tie/trapezoid summaries.
+- Portable arrays and exact selected rows are bundled in `data/inputs/`, with original-input and export hashes. They support CPU-only reproduction without models or full datasets. Current metric definitions intentionally differ from old arbitrary-tie/trapezoid summaries.
 
 ```bash
 python 04_team/B/code/test_shared_metrics.py
 python 04_team/B/code/b_verify_frozen.py
-# Existing lab environment, no new model inference:
-python 04_team/B/code/b_subset_alignment.py --run-dir /path/to/original_B_run --out-dir /path/to/alias_audit
+# Self-contained CPU analysis from bundled inputs:
+python 04_team/B/code/b_reproduce.py --out-dir reproduced_B --verify
 ```
 
 B's contribution to the joint conclusion is mechanism and budget evidence, with explicit setting and label dependence. Transfer and robustness require the group's other evidence. No unsupported cross-member ranking or undocumented experimental dependency is asserted.

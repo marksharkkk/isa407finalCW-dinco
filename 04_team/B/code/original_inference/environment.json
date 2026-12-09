@@ -1,0 +1,22 @@
+{
+  "python": "3.11.15",
+  "packages": {
+    "torch": "2.4.1",
+    "transformers": "4.51.3",
+    "datasets": "2.21.0",
+    "accelerate": "0.34.2",
+    "numpy": "2.4.6",
+    "pyarrow": "26.0.1"
+  },
+  "models": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "judge": "meta-llama/Llama-3.1-8B-Instruct",
+    "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+  },
+  "seed": 17,
+  "beams": 5,
+  "samples": 5,
+  "max_new_tokens": 100,
+  "generator_dtype": "float16",
+  "source": "Actual original B inference snapshot, not a new run"
+}
