@@ -1,0 +1,793 @@
+
+[
+  {
+    "document_id": "DOC01",
+    "document_title": "Using School-Level Data to Investigate the Impact of a One-to-One Mathematics Teaching Resource in English Primary Schools",
+    "document_source": "https://www.mdpi.com/2227-7102/11/11/740",
+    "questions": [
+      {
+        "question_id": "DOC01_Q01",
+        "question": "What skills are the Plus 1 and Power of 2 workbooks designed to develop?",
+        "question_type": "single_answer",
+        "gold_answer": "Numeracy skills.",
+        "evidence_quote": "workbooks designed to be used by adults other than teachers working on a one-to-one basis with children to develop numeracy skills.",
+        "page": 1,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q02",
+        "question": "How many schools using Plus 1 and Power of 2 were matched with the government performance tables?",
+        "question_type": "single_answer",
+        "gold_answer": "1,071 schools.",
+        "evidence_quote": "a total of 1071 schools matched.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q03",
+        "question": "How many English schools not using the intervention were included in the comparison group?",
+        "question_type": "single_answer",
+        "gold_answer": "13,688 schools.",
+        "evidence_quote": "comparing mathematics attainment of the sample of 1071 schools with the remaining 13,688 English schools not using this particular intervention.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q04",
+        "question": "Which statistical test was used to compare mathematics attainment between the two groups of schools?",
+        "question_type": "single_answer",
+        "gold_answer": "Independent two-tailed t-tests.",
+        "evidence_quote": "This allowed for independent 2-tailed t-tests to be carried out.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q05",
+        "question": "Among pupils with medium prior attainment in schools using Plus 1 and Power of 2, what percentage reached the expected standard in mathematics?",
+        "question_type": "conditional",
+        "gold_answer": "75.0%.",
+        "evidence_quote": "Percentage of pupils with medium prior attainment reaching the expected standard in mathematics. Yes, 1040, 75.0%.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q06",
+        "question": "Among non-disadvantaged pupils in schools using Plus 1 and Power of 2, what percentage reached the expected standard in mathematics?",
+        "question_type": "conditional",
+        "gold_answer": "81.3%.",
+        "evidence_quote": "Percentage of non-disadvantaged pupils reaching the expected standard in mathematics. Yes, 695, 81.3%.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC01_Q07",
+        "question": "How many minutes did each one-to-one coaching session last?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC01_Q08",
+        "question": "What was the average purchase price of a Plus 1 workbook?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC02",
+    "document_title": "Relationship between Problematic Internet Use and Depression in Young Latin American College Students",
+    "document_source": "https://www.mdpi.com/2076-328X/14/8/719",
+    "questions": [
+      {
+        "question_id": "DOC02_Q01",
+        "question": "How many college students were included in the final sample?",
+        "question_type": "single_answer",
+        "gold_answer": "1,828 students.",
+        "evidence_quote": "The final sample consisted of 1828 college students",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q02",
+        "question": "Which four countries were represented in the final sample?",
+        "question_type": "single_answer",
+        "gold_answer": "Dominican Republic, Ecuador, Mexico, and Peru.",
+        "evidence_quote": "coming from four different countries: Dominican Republic, Ecuador, Mexico, and Peru.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q03",
+        "question": "What is the possible total score range of the PHQ-9 questionnaire?",
+        "question_type": "single_answer",
+        "gold_answer": "0–27.",
+        "evidence_quote": "a total score between 0 and 27 is obtained.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q04",
+        "question": "What cut-off score was used to identify problematic Internet use?",
+        "question_type": "single_answer",
+        "gold_answer": "16.",
+        "evidence_quote": "The cut-off point for detecting PIU is 16.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q05",
+        "question": "Among participants aged 26–30, what percentage met the criteria for problematic Internet use?",
+        "question_type": "conditional",
+        "gold_answer": "34.6%.",
+        "evidence_quote": "Table 1: PIU — 26–30 — 34.6 (90).",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q06",
+        "question": "In the multivariate logistic regression model adjusted for the other independent variables, what was the prevalence odds ratio for problematic Internet use among students with severe depression, compared with students without depression?",
+        "question_type": "conditional",
+        "gold_answer": "6.93 (95% CI: 4.02–11.94).",
+        "evidence_quote": "Depression — Severe depression — 6.93 (4.02–11.94).",
+        "page": 6,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC02_Q07",
+        "question": "What was the average number of hours per day that participants spent using the Internet?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC02_Q08",
+        "question": "How many participants were recruited from Peru?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC03",
+    "document_title": "Exploring Generative Adversarial Network-Based Augmentation of Magnetic Resonance Brain Tumor Images",
+    "document_source": "https://www.mdpi.com/2076-3417/14/24/11822",
+    "questions": [
+      {
+        "question_id": "DOC03_Q1",
+        "question": "Which dataset did the authors use for the original brain MRI images?",
+        "question_type": "single_answer",
+        "gold_answer": "Br35h: Brain Tumor Detection 2020.",
+        "evidence_quote": "We used 2000 transaxial two-dimensional brain MRI images with and without brain tumors from the publicly available dataset Br35h:: Brain Tumor Detection 2020",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q2",
+        "question": "How many original images were included in the dataset, and how were they divided by class?",
+        "question_type": "single_answer",
+        "gold_answer": "2,000 images: 1,000 tumor-positive and 1,000 tumor-negative.",
+        "evidence_quote": "Out of these 2000 original images, 1000 images were positive for brain tumors, and 1000 images were negative for brain tumors (healthy controls).",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q3",
+        "question": "Which GAN architecture was used to generate synthetic MRI images?",
+        "question_type": "single_answer",
+        "gold_answer": "Deep Convolutional GAN (DC-GAN).",
+        "evidence_quote": "We build a deep convolutional GAN (DC-GAN) for creating synthetic images",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q4",
+        "question": "Which CNN architecture was used to classify MRI images?",
+        "question_type": "single_answer",
+        "gold_answer": "A modified U-Net CNN.",
+        "evidence_quote": "a modified U-Net CNN for image classification.",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q5",
+        "question": "When the classifier was trained using 1,000 original images, how many GAN-generated images resulted in the highest mean classification accuracy, and what was that accuracy?",
+        "question_type": "conditional",
+        "gold_answer": "500 GAN-generated images; 88% (standard deviation: 3%).",
+        "evidence_quote": "0.88 ± 0.03",
+        "page": 6,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q6",
+        "question": "When 500 original images were used for training, what happened to the mean accuracy after adding 10 GAN-generated images, and what was the reported p-value?",
+        "question_type": "conditional",
+        "gold_answer": "Mean accuracy decreased from 77% to 75%; the reported p-value was 0.03.",
+        "evidence_quote": "0.77 ± 0.03; 0.75 ± 0.03; p-value = 0.03",
+        "page": 6,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC03_Q7",
+        "question": "What was the manufacturer and model of the MRI scanner used to acquire the images?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC03_Q8",
+        "question": "What was the average age of the patients whose MRI images were included in the dataset?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC04",
+    "document_title": "Dental Loop Chatbot: A Prototype Large Language Model Framework for Dentistry",
+    "document_source": "https://www.mdpi.com/2674-113X/3/4/29",
+    "questions": [
+      {
+        "question_id": "DOC04_Q1",
+        "question": "Which large language model was used as the foundation of the Dental Loop Chatbot?",
+        "question_type": "single_answer",
+        "gold_answer": "Llama 2.",
+        "evidence_quote": "The present study applied the LLM LLama2",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q2",
+        "question": "Which two parameter sizes of Llama 2 were used in the chatbot architecture?",
+        "question_type": "single_answer",
+        "gold_answer": "7B and 13B.",
+        "evidence_quote": "The chatbot utilizes LLaMA2 7B and 13B",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q3",
+        "question": "Which embedding model was used to generate vector representations of text chunks for the RAG system?",
+        "question_type": "single_answer",
+        "gold_answer": "all-mpnet-v2.",
+        "evidence_quote": "vector representations of these chunks were generated using the all-mpnet-v2 embedding model.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q4",
+        "question": "How many questions were included in the DentFactCheckBenchmark15?",
+        "question_type": "single_answer",
+        "gold_answer": "15 questions.",
+        "evidence_quote": "This benchmark consists of 15 randomly generated questions",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q5",
+        "question": "For the LLaMA2 7B model, which configuration achieved the highest factual accuracy, and what was its score?",
+        "question_type": "conditional",
+        "gold_answer": "The combination of QLoRA fine-tuning and RAG embedding fine-tuning; 10 out of 15.",
+        "evidence_quote": "The combination of QLoRA fine-tuning and RAG embedding fine-tuning delivered the best performance at 10/15.",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q6",
+        "question": "For the LLaMA2 13B model, how did the factual accuracy change when RAG embeddings were fine-tuned instead of using the standard RAG configuration?",
+        "question_type": "conditional",
+        "gold_answer": "It increased from 5/15 to 7/15.",
+        "evidence_quote": "For the LLaMA2 13B model, RAG achieved 5/15, improving to 7/15 with fine-tuned embeddings.",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC04_Q7",
+        "question": "What was the average response generation time of the chatbot, measured in seconds per query?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC04_Q8",
+        "question": "How many individual dental guideline documents were included in the chatbot's knowledge base?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC05",
+    "document_title": "Understanding the Feeding Behavior and Identifying the Plant Parts Preferences of Fall Armyworm on Peanut Seedlings",
+    "document_source": "https://www.mdpi.com/2073-4395/14/10/2432",
+    "questions": [
+      {
+        "question_id": "DOC05_Q1",
+        "question": "Which peanut variety was used in the experiment?",
+        "question_type": "single_answer",
+        "gold_answer": "HUAYU 9511.",
+        "evidence_quote": "The seeds of the peanut variety 'HUAYU 9511'",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q2",
+        "question": "Which three population densities of fall armyworm larvae were tested per pot?",
+        "question_type": "single_answer",
+        "gold_answer": "5, 10, and 20 larvae per pot.",
+        "evidence_quote": "three different population densities; 5 larvae, 10 larvae, or 20 larvae per pot.",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q3",
+        "question": "How many peanut seedling pots were used in the entire experiment?",
+        "question_type": "single_answer",
+        "gold_answer": "72 pots.",
+        "evidence_quote": "there were 24 peanut seedling pots at each density, with a total of 72 pots in the whole experiment.",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q4",
+        "question": "Under what temperature and relative humidity conditions were the experiments conducted?",
+        "question_type": "single_answer",
+        "gold_answer": "26 ± 2 °C and 50 ± 10% relative humidity.",
+        "evidence_quote": "all experiments were conducted under environmental conditions at 26 ± 2 °C temperature and with 50 ± 10% relative humidity",
+        "page": 6,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q5",
+        "question": "At the fifth investigation, what were the probabilities of finding larvae on the stems and on the undersides of leaves?",
+        "question_type": "conditional",
+        "gold_answer": "28.14 ± 6.51% on stems and 28.38 ± 6.95% on the undersides of leaves.",
+        "evidence_quote": "the probability of FAW larvae on stems (28.14 ± 6.51%) was almost equivalent to that on the undersides of the leaves (28.38 ± 6.95%).",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q6",
+        "question": "During which investigations was the probability of finding mature fall armyworm larvae in the soil significantly higher than at all other positions?",
+        "question_type": "conditional",
+        "gold_answer": "The seventh and eighth investigations.",
+        "evidence_quote": "The probability of FAW larvae in the soil was significantly higher than all other positions during the seventh and eighth investigations.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC05_Q7",
+        "question": "What percentage of peanut yield was lost due to fall armyworm damage in this experiment?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC05_Q8",
+        "question": "What was the survival rate of fall armyworm larvae from hatching to pupation in each population-density group?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC06",
+    "document_title": "Predictive Language Processing in Humans and Large Language Models: A Comparative Study of Contextual Dependencies",
+    "document_source": "https://www.mdpi.com/2227-9709/12/3/83",
+    "questions": [
+      {
+        "question_id": "DOC06_Q1",
+        "question": "Which two large language models were evaluated in the study?",
+        "question_type": "single_answer",
+        "gold_answer": "GPT-3.5-turbo and GPT-4.",
+        "evidence_quote": "We investigate GPT-3.5-turbo and GPT-4",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q2",
+        "question": "How many critical words were used in the phrase-completion experiment?",
+        "question_type": "single_answer",
+        "gold_answer": "216.",
+        "evidence_quote": "This study utilized 216 critical words consisting of nouns, verbs, and adjectives",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q3",
+        "question": "Which online platform was used to recruit human participants?",
+        "question_type": "single_answer",
+        "gold_answer": "Mechanical Turk.",
+        "evidence_quote": "Human participants were American English speakers recruited through the online crowd-sourcing platform, Mechanical Turk.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q4",
+        "question": "How many times was each incomplete phrase presented to an LLM?",
+        "question_type": "single_answer",
+        "gold_answer": "30 times.",
+        "evidence_quote": "Each phrase was randomly presented 30 times",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q5",
+        "question": "In the low-predictability condition, what were the prediction success rates for GPT-4 and human participants?",
+        "question_type": "conditional",
+        "gold_answer": "25.8% for GPT-4 and 1% for humans.",
+        "evidence_quote": "GPT-4: 25.8% low-context vs. 1% human",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q6",
+        "question": "In the high-predictability condition, was GPT-3.5-turbo's performance significantly different from human performance, and what was the reported p-value?",
+        "question_type": "conditional",
+        "gold_answer": "No; the difference was not statistically significant (p = 0.50).",
+        "evidence_quote": "For GPT-3.5-turbo, the difference between AI and human in the high-predictability condition was not even significant (p = 0.50).",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC06_Q7",
+        "question": "What was the average age of the human participants recruited for the experiment?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC06_Q8",
+        "question": "How many male and female participants took part in the human experiment?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC07",
+    "document_title": "Association between Polypharmacy and Hospitalization among Older Adults Admitted to Emergency Departments for Falls in Guadeloupe: A Retrospective Cohort Study",
+    "document_source": "https://www.mdpi.com/2227-9032/12/15/1471",
+    "questions": [
+      {
+        "question_id": "DOC07_Q1",
+        "question": "How many patients were included in the final study sample?",
+        "question_type": "single_answer",
+        "gold_answer": "625 patients.",
+        "evidence_quote": "Finally, 625 patients were included in the study.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q2",
+        "question": "What proportion of the study participants were women?",
+        "question_type": "single_answer",
+        "gold_answer": "51.2%.",
+        "evidence_quote": "51.2% were women.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q3",
+        "question": "During which period were patients admitted to the emergency department included in the study?",
+        "question_type": "single_answer",
+        "gold_answer": "From 1 May 2018 to 30 April 2019.",
+        "evidence_quote": "only this ED participated in this study from 1 May 2018 to 30 April 2019",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q4",
+        "question": "How was fall severity defined in the study?",
+        "question_type": "single_answer",
+        "gold_answer": "By the need for hospital admission from the emergency department.",
+        "evidence_quote": "The outcome of interest was fall severity, defined as the need for hospital admission from the ED.",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q5",
+        "question": "Among patients taking 7–9 drugs, what percentage required hospitalization, and what was the corresponding odds ratio compared with patients taking 0–3 drugs?",
+        "question_type": "conditional",
+        "gold_answer": "50.3%; OR = 1.65 (95% CI: 1.09–2.50).",
+        "evidence_quote": "7–9 (n = 143) | 50.3% | 1.65 [1.09–2.50]",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q06",
+        "question": "Among patients taking at least 10 drugs, was the association with hospitalization statistically significant, and what was the reported p-value?",
+        "question_type": "conditional",
+        "gold_answer": "No; p = 0.244.",
+        "evidence_quote": "≥10 (n = 42) | 47.6% | 1.48 [0.76–2.85] | 0.244",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC07_Q07",
+        "question": "Which specific medication was most frequently taken by the patients included in the study?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC07_Q08",
+        "question": "How many patients experienced a fracture as a result of their fall?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC08",
+    "document_title": "Promptology: Enhancing Human–AI Interaction in Large Language Models",
+    "document_source": "https://www.mdpi.com/2078-2489/15/10/634",
+    "questions": [
+      {
+        "question_id": "DOC08_Q1",
+        "question": "How many courses were included in the ethnographic study?",
+        "question_type": "single_answer",
+        "gold_answer": "Five courses.",
+        "evidence_quote": "data from five different courses",
+        "page": 1,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q2",
+        "question": "Over what period were data collected for the study?",
+        "question_type": "single_answer",
+        "gold_answer": "One semester.",
+        "evidence_quote": "Over one semester, data were collected through participant observation, student surveys, and professor interviews in five courses.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q3",
+        "question": "How many faculty members were asked to document their observations of student interactions with AI?",
+        "question_type": "single_answer",
+        "gold_answer": "Three faculty members.",
+        "evidence_quote": "Three Faculty members were asked to document their observations of student interactions with AI",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q4",
+        "question": "What does the acronym CRAFT stand for in the SPARRO framework?",
+        "question_type": "single_answer",
+        "gold_answer": "Clarity, Rationale, Audience, Format, and Tasks.",
+        "evidence_quote": "CRAFT (Clarity, Rationale, Audience, Format, Tasks)",
+        "page": 6,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q5",
+        "question": "Which SPARRO component addresses the need to verify AI-generated content for accuracy and relevance?",
+        "question_type": "conditional",
+        "gold_answer": "Reviewing.",
+        "evidence_quote": "Reviewing included critical assessments of AI content for accuracy and relevance, maintaining educational standards.",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q6",
+        "question": "According to the study's observations, what happened to students who clearly outlined AI's role in their assignments?",
+        "question_type": "conditional",
+        "gold_answer": "They experienced less confusion and writer's block.",
+        "evidence_quote": "Students who clearly outlined AI’s role in their assignments experienced less confusion and writer’s block.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC08_Q7",
+        "question": "How many students participated in the anonymous surveys across the five courses?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC08_Q8",
+        "question": "What was the average age of the students who participated in the study?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC09",
+    "document_title": "Reinforcement Learning Your Way: Agent Characterization through Policy Regularization",
+    "document_source": "https://www.mdpi.com/2673-2688/3/2/15",
+    "questions": [
+      {
+        "question_id": "DOC09_Q1",
+        "question": "Which multi-agent reinforcement learning algorithm did the authors extend with their action regularization method?",
+        "question_type": "single_answer",
+        "gold_answer": "Multi-Agent Deep Deterministic Policy Gradient (MADDPG).",
+        "evidence_quote": "In this work, we further extend MADDPG by adding a regularization term to the actors’ objective functions",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q2",
+        "question": "Which three actions could an agent take in the grid navigation task?",
+        "question_type": "single_answer",
+        "gold_answer": "Turn left, go straight, and turn right.",
+        "evidence_quote": "a set of three actions: turn left, go straight, and turn right.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q3",
+        "question": "What were the dimensions of the grid used in the navigation environment?",
+        "question_type": "single_answer",
+        "gold_answer": "6 × 6.",
+        "evidence_quote": "We created a toy problem in which one or more agents navigate a 6 × 6 grid",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q4",
+        "question": "What was the maximum number of time steps allowed in one episode?",
+        "question_type": "single_answer",
+        "gold_answer": "50 time steps.",
+        "evidence_quote": "an episode was completed when either both agents had reached their destinations or a maximum of 50 time steps had passed.",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q5",
+        "question": "In the single-agent experiment, what prior action distribution was used to discourage left turns, and what behavior did it encourage?",
+        "question_type": "conditional",
+        "gold_answer": "[0.0, 0.6, 0.4] for left, straight, and right actions, respectively; it discouraged left turns while slightly favoring going straight over turning right.",
+        "evidence_quote": "the regularization prior for the single-agent setting as π₀ = [0.0, 0.6, 0.4]; the single agent was regularized to not take any left turns",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q06",
+        "question": "In the dual-agent experiment, which turning preference was assigned to each agent?",
+        "question_type": "conditional",
+        "gold_answer": "Agent 1 was encouraged to prefer right turns, while Agent 2 was encouraged to prefer left turns.",
+        "evidence_quote": "agent 1 was to avoid left turns while agent 2 was to instead avoid right turns",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC09_Q07",
+        "question": "What random seed was used to initialize the experiments?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC09_Q08",
+        "question": "Which GPU model was used to train the reinforcement learning agents?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  },
+  {
+    "document_id": "DOC10",
+    "document_title": "The Prevalence of Duplicate Prescription of Oral Antibiotic Drugs in Outpatient Care among People Insured by Corporate Health Insurance Societies in Japan",
+    "document_source": "https://www.mdpi.com/2227-9032/12/11/1150",
+    "questions": [
+      {
+        "question_id": "DOC10_Q1",
+        "question": "Which health insurance claims database was used in the study?",
+        "question_type": "single_answer",
+        "gold_answer": "Japan Medical Data Centre (JMDC) claims database.",
+        "evidence_quote": "This cross-sectional study was conducted in October 2014 using data from the Japan Medical Data Centre (JMDC) claims database.",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q2",
+        "question": "In which month and year were the prescription data collected?",
+        "question_type": "single_answer",
+        "gold_answer": "October 2014.",
+        "evidence_quote": "This cross-sectional study was conducted in October 2014",
+        "page": 2,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q3",
+        "question": "How many insured individuals with at least one medicine prescription were identified in the database?",
+        "question_type": "single_answer",
+        "gold_answer": "527,110 individuals.",
+        "evidence_quote": "we retrospectively identified 527,110 insured individuals with at least one medicine prescription in October 2014.",
+        "page": 1,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q4",
+        "question": "How did the authors define a duplicate antibiotic prescription?",
+        "question_type": "single_answer",
+        "gold_answer": "Two or more prescriptions of systemic antibiotics from the same class issued by two or more medical facilities within one month.",
+        "evidence_quote": "Duplicate prescriptions are defined as two or more prescriptions of systemic antibiotics (J01) belonging to the same class from two or more facilities within one month.",
+        "page": 3,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q5",
+        "question": "Among patients aged 70–74 who received antibiotics, what percentage had duplicate prescriptions?",
+        "question_type": "conditional",
+        "gold_answer": "26.5%.",
+        "evidence_quote": "70–74 | 7611 | 826 (10.9) | 219 (26.5)",
+        "page": 4,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q6",
+        "question": "Among patients eligible for duplicate prescriptions, which antibiotic class was prescribed most frequently, and what proportion did it represent?",
+        "question_type": "conditional",
+        "gold_answer": "Third-generation cephalosporins; 27.4%.",
+        "evidence_quote": "Among those eligible for duplicate prescriptions, third-generation cephalosporins (27.4%) were the most commonly prescribed",
+        "page": 5,
+        "answerable": true
+      },
+      {
+        "question_id": "DOC10_Q7",
+        "question": "What was the most common underlying medical diagnosis among patients with duplicate antibiotic prescriptions?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      },
+      {
+        "question_id": "DOC10_Q8",
+        "question": "What was the average duration of antibiotic treatment, measured in days, among patients with duplicate prescriptions?",
+        "question_type": "unanswerable",
+        "gold_answer": "Not stated in the document.",
+        "evidence_quote": null,
+        "page": null,
+        "answerable": false
+      }
+    ]
+  }
+]
