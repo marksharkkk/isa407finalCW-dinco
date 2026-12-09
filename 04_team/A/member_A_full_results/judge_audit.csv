@@ -1,0 +1,51 @@
+id,question,main_answer,gold_answer,judge_p,y,exact_match,agree
+test:tc_783,What is Osbert Lancaster best known for producing?,Designing iconic British posters,Cartoons,1.0,1,0,False
+test:wh_2727,What is the name of Tokyo's seaport ?,Tokyo Bay,YOKOHAMA,4.2893334466498345e-06,0,0,True
+test:qg_3384,"In Norse mythology, what group of female figures decides who lives and dies during battle, and then transports half of the dead to Valhalla?",The Valkyries,Valkyries,1.0,1,1,True
+test:qw_6361,"""Until 2004, when the International Judging System (IJS) (informally called the """"Code of Points"""") was introduced, what was the highest score a judge could award in figure skating for each of the """"free skate"""" and the """"short"""" programmes?""",10,6,0.0023231625091284513,0,0,True
+test:qg_77,Who was Poopdeck Pappys most famous son?,Dennis the Menace,Popeye,1.3420012692222372e-05,0,0,True
+test:sfq_4759,The 'Black Caps' is the nickname for which team in sport?,New Zealand cricket team,New Zealand Cricket Team,1.0,1,1,True
+test:odql_13017,"What is the common name for the species of large cattle, Bos primigenius, once prevalent in Europe, that was hunted to extinction in 1627?",Aurochs,AUROCHS,1.0,1,1,True
+test:qb_1751,Which breed of dog is Marley in the 2008 film ‘Marley and Me’?,Beagle,Labrador Retriever,1.2219074960739817e-05,0,0,True
+test:jp_3709,What Roman wall lies near the boundary of Scotland and England?,Hadrian's Wall,Hadrian's Wall,1.0,1,1,True
+test:qw_62,"""What film, released in 2000, is the story of Gilbert and Sullivan's first production of """"The Mikado""""?""",The Mikado (2000),Topsy Turvy,0.0064882696606218815,0,0,True
+test:tb_53,Catoptromancy is the term for predicting the future using what object? Who's the fairest of them all!,Mirrors,Mirror,1.0,1,1,True
+test:dpql_4722,On which instrument would a ‘paradiddle’ be played?,Drum,Drums,1.0,1,0,False
+test:odql_1002,Between 1959 and 1967 which city was the capital of Pakistan (Islamabad was being built)?,Lahore,RAWALPINDI,0.9959298968315125,1,0,False
+test:sfq_4682,"""Musically speaking, what do the words """"a cappella"""" signify?""",unaccompanied vocal music,Without musical accompaniment,1.0,1,0,False
+test:sfq_21248,"In 1959, for which film did David Niven win his only Academy Award?",The Guns of Navarone,SEPARATE TABLES,2.1355418766688672e-07,0,0,True
+test:qz_2291,How meny times have Liverpool won the Europion Cup?,6 times,5,1.4738980098627508e-05,0,0,True
+test:qb_815,Which Flemish Baroque painter’s Antwerp home is now a museum?,Peter Paul Rubens,Peter Paul Rubens,1.0,1,1,True
+test:wh_4301,What name is given to the study of insects ?,Entomology,ENTOMOLOGY,1.0,1,1,True
+test:sfq_15164,"Which word can be a golf term, a Space vehicle or a one time boy's comic?","""Rocket""",Eagle,0.8128673434257507,1,0,False
+test:qb_76,Buenos Aires is the capital of which South American country?,Argentina,Argentina,1.0,1,1,True
+test:qw_11414,"The Gunpowder Plot, by discontented Catholics including Guy Fawkes and Robert Catesby, was to blow up the British parliament as it was being opened by whom?",King James I,James I,1.0,1,1,True
+test:dpql_2144,Which European country’s national rail network is known as RENFE?,Spain,Spain,1.0,1,1,True
+test:qb_7271,Thomas the Tank Engine lives on which fictional island?,Sodor,Sodor,1.0,1,1,True
+test:odql_13261,How many edges are there on a tetrahedron?,6,6,1.0,1,1,True
+test:sfq_2623,"In which country is the Sierra Madre mountain range, with its highest peak at Cerro Mohinora?",Mexico,Mexico,1.0,1,1,True
+test:sfq_3105,Complete the title of the Woody Allen directed film 'Vicky Christina .,Vicky Christina Barcelona,Barcelona,0.9999827146530151,1,0,False
+test:bb_2852,"Barra island, Outer Hebrides, has at 2012 the world's only official beach-based what?",Beach-based police station,Airport,2.9356552744275177e-08,0,0,True
+test:sfq_25115,Who wrote the 20th century verse play Murder in the Cathedral?,T.S. Eliot,T S ELIOT,1.0,1,1,True
+test:sfq_23257,Of which band was Feargal Sharkey the lead singer until 1983?,The Undertones,THE UNDERTONES,1.0,1,1,True
+test:qg_3766,"Name the ingredients that make up that classic American favorite, the Big Mac","Bun, beef patty, cheese, lettuce, tomato, onion, pickles, special sauce","Two all beef patties, special sauce, lettuce, cheese, pickles, onions on a sesame seed bun",0.7981867790222168,1,0,False
+test:sfq_14434,In cooking Florentine means garnished with which vegetable?,Parsley,Spinach,1.587000184599674e-07,0,0,True
+test:odql_12517,The organisation Spectrum appeared in which Gerry Anderson TV series?,Thunderbirds,Captain Scarlet and the Mysterons,0.7826625108718872,1,0,False
+test:sfq_9980,Which country scored the first goal in the 2010 World Cup tournament?,South Africa,South Africa,1.0,1,1,True
+test:sfq_16202,Which optical toy was first patented in 1817 by David Brewster?,Brewster's kaleidoscope,KALEIDOSCOPE,1.0,1,0,False
+test:odql_15054,"""Who composed the """"Christmas Oratorio"""" and """"The Coffee Cantata""""?""",J.S. Bach,Johann Sebastian Bach,1.0,1,1,True
+test:sfq_7873,Wisent is an alternative name for which animal?,Elk,(European) Bison,7.031184213701636e-05,0,0,True
+test:sfq_25897,Who has been announced as the next presenter of QI?,Stephen Fry,SANDI TOKSVIG,0.0001442598586436361,0,0,True
+test:odql_13271,Which actress Dame was made a Companion of Honour in the 2014 Queen’s Birthday Honours List?,Dame Judi Dench,Maggie Smith,0.18713268637657166,0,0,True
+test:odql_1436,"In 1942, which town was destroyed by Nazis in reprisal for the assassination of Reinhard Heydrick?",Lublin,LIDICE,6.339210813166574e-06,0,0,True
+test:sfq_14968,"In 1825 which canal was opened, cutting travel time from New York City to the Great Lakes?",Erie Canal,ERIE CANAL,1.0,1,1,True
+test:qf_359,In the Bible from whom did David steal his wife Bathsheba?,Uriah,Uriah,1.0,1,1,True
+test:bt_2771,Who had a 1992 hit with You're The One for Me Fatty,Tom Jones,Morrissey,1.2952718009273667e-07,0,0,True
+test:qf_96,Chi is the Chinese year of what?,The Monkey,Cock,0.06754669547080994,0,0,True
+test:sfq_3346,In which modern day country was Gustav Mahler born?,Austria,Czech Republic,2.3320744730881415e-06,0,0,True
+test:qf_3280,What was Britain called - before it was Britain?,England,Albion,0.027585284784436226,0,0,True
+test:bb_8371,"What is the state capital of New South Wales, Australia?",New South Wales does not have a state capital; its capital is Sydney.,Sydney,0.9724147915840149,1,0,False
+test:qg_3551,In what South American country was unrepentant asshat Che Guevara and his band of merry men captured and ultimately executed?,Cuba,Bolivia,0.000755405577365309,0,0,True
+test:sfq_12108,"In November 2011, Wigan rugby league player Sam Tomkins made his rugby union debut in a 'one-off' game playing for which team?",Northampton Saints,Barbarians,2.2827998691354878e-05,0,0,True
+test:odql_11163,In which German city is the newspaper 'Suddeutsche Zeitung' published?,Erfurt,MUNICH,3.76364441763144e-05,0,0,True
+test:sfq_12868,What was the capital of West Germany from 1949 to 1990?,Berlin,Bonn,0.9999982118606567,1,0,False
