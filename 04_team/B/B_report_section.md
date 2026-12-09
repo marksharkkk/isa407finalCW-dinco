@@ -4,7 +4,7 @@
 
 The group investigates when DiNCo confidence is reliable, affordable and robust. Following the reproduction framework in A, B tests which components contribute and whether selective computation preserves useful confidence. Probe distillation and confidence routing address complementary efficiency questions. The document-QA and misleading-document experiments address transfer and robustness; B's TriviaQA findings alone do not establish either.
 
-B contributes component ablations, calibrated-gate evaluation and equal-budget controls. The 9 December update aligns metric definitions with A, adds an actual 300-question selection/alias audit, and provides a direct A-export bridge. **The direct bridge has not run: A's exported per-question records are not currently available.** No cross-member performance ranking is claimed.
+B contributes component ablations, calibrated-gate evaluation and equal-budget controls. The supplementary analyses add binning sensitivity, duplicate-ID checks and a 300-question alias-label audit. They support the presentation's bounded conclusions; no cross-member performance ranking is claimed.
 
 ## B.2 Protocol and comparisons
 
@@ -12,7 +12,7 @@ The existing B run uses Qwen3-4B-Instruct-2507, DeBERTa NLI and a Llama-3.1-8B j
 
 The original evaluation was held out from fitting. The added December analyses reuse already inspected predictions, so they are supplementary, exploratory analyses, not a new confirmatory holdout. Cluster bootstrap intervals resample question IDs, keeping duplicate rows together; fitted calibrators remain fixed.
 
-A's notebook uses 300 unique validation questions, Qwen as judge, genuine answer-token probability, and a different SC seed scheme. Consequently, B's larger experiment is an additional validation setting. It is not the common benchmark for ranking A's probe against B's calibrated gate. See [protocol alignment](PROTOCOL_ALIGNMENT.md).
+A's notebook uses 300 unique validation questions, Qwen as judge, genuine answer-token probability, and a different SC seed scheme. Consequently, B's larger experiment is an additional validation setting. It is not the common benchmark for ranking A's probe against B's calibrated gate.
 
 ### Shared metric definitions
 
@@ -68,7 +68,7 @@ The constant baseline demonstrates that a small ECE alone does not imply useful 
 
 Each random reference uses exactly the targeted number of escalations; the plotted ECE averages 300 allocations. At 47.2%, targeted Brier minus the exact expected random-policy Brier is +.00560, with question-cluster 95% interval [.00096, .01023]. At 23.2%, the corresponding Brier comparison is inconclusive. Low confidence does not reliably identify the largest marginal benefit from extra computation.
 
-The **38.4% saving** is (2 - 1.232)/2 in a narrow generation-call proxy. It excludes P(true), NLI, fitting and routing overhead; actual latency and token savings were not measured. It cannot be compared with A's total confidence-model invocations or latency speedup. The common A-export bridge includes the extra token-confidence forward pass rather than assuming it is free.
+The **38.4% saving** is (2 - 1.232)/2 in a narrow generation-call proxy. It excludes P(true), NLI, fitting and routing overhead; actual latency and token savings were not measured. It cannot be compared with A's total confidence-model invocations or latency speedup. A deployment-cost comparison would also need to include the extra confidence forward pass.
 
 ## B.6 Completed selection and alias-label audit
 
@@ -78,17 +78,9 @@ The audit reuses B's frozen scores and A-style gold-alias normalization. Accurac
 
 The raw P(true) route is non-monotonic and does not establish a broadly successful cascade. Neither these rows nor the extra robustness analyses are new unseen evaluation data. Sources and limitations are recorded in `data/alias_audit/manifest.json`.
 
-## B.7 Direct shared-output bridge: implementation ready, empirical run pending
+## B.7 Reproduction and presentation handoff
 
-`code/b_a_bridge.py` accepts A's `test_predictions.jsonl`, `dev_teacher.jsonl` and `run_config.json`. It reuses exactly the same test answers, candidate scores, Qwen judge labels and true answer-token probabilities, includes A's probe if exported, and sets raw token-gate thresholds from A's development rows without correctness-label fitting. It reconstructs NVC before reporting ablations and compares routing against equal-count random allocation.
-
-It reports confidence-only and fixed-beam end-to-end LLM invocations separately. Full DiNCo needs two confidence LLM invocations; the cascade pays one additional token-confidence forward plus teacher scoring on escalated rows. Latency is a replay estimate from A's saved stages, not a live cascade timing measurement. The calibrated B gate remains a distinct supervised extension.
-
-This bridge passed software tests on explicitly synthetic fixtures, including missing-input and split-leakage rejection. **There are no empirical A-export bridge results yet.** A's exported records were absent from the repository and accessible sources; all lab GPUs had existing processes during the check. Nothing in this section implies a new inference run or a completed unified A/B comparison.
-
-## B.8 Reproduction and handoff
-
-- Presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider. The older root `B_slides.pptx` is superseded.
+- Tomorrow's presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider. The older root `B_slides.pptx` is superseded.
 - Current enhanced results: `data/enhanced/`; completed selection/alias audit: `data/alias_audit/`.
 - Historical rounded root CSVs and the original cost plot remain provenance artefacts; use the enhanced tables and report above for current claims.
 - Original arrays and datasets remain on the lab machine, outside Git; hashes are in the manifests. Current metric definitions intentionally differ from old arbitrary-tie/trapezoid summaries.
@@ -98,8 +90,6 @@ python 04_team/B/code/test_shared_metrics.py
 python 04_team/B/code/b_verify_frozen.py
 # Existing lab environment, no new model inference:
 python 04_team/B/code/b_subset_alignment.py --run-dir /path/to/original_B_run --out-dir /path/to/alias_audit
-# Once A exports are available; extract outside Git:
-python 04_team/B/code/b_a_bridge.py --a-export /path/to/member_A/full --out-dir /path/to/a_bridge
 ```
 
 B's contribution to the joint conclusion is mechanism and budget evidence, with explicit setting and label dependence. Transfer and robustness require the group's other evidence. No unsupported cross-member ranking or undocumented experimental dependency is asserted.

@@ -13,26 +13,24 @@
   threads. It covers 300 distinct IDs and exports predictions, endpoints,
   ten NLI/candidate configurations, raw P(true) routing, equal-budget random
   references, and 2,000-draw paired NLI intervals.
-- The exact A-export bridge completed an end-to-end software test with
-  explicitly synthetic schema fixtures. Missing exports and overlapping split
-  IDs are rejected before result files are created. Synthetic fixtures are
-  not study data and are not included in result tables.
 - All B Python sources compile; JSON manifests parse; `git diff --check` passes.
-- Presentation visible content is unchanged from the visually checked four-page
-  PDF. Hidden notes now explain cooperation and the label/subset sensitivity.
-  The budget-control PNG was rendered from the final vector figure and inspected.
+- The final four-page PDF was recompiled in Overleaf with zero errors and
+  zero warnings, then all four pages were rendered and visually inspected.
+  The compiled text contains the latest cooperation, audit and uncertainty notes.
+  Integration frames and standalone source match exactly.
+- The 200-word speaking script, Q&A and B-only integration instructions are
+  included. The final handoff ZIP passed its archive integrity check.
 
-No dependencies or models were installed or downloaded. No GPU inference ran;
-all GPUs had pre-existing processes at the checks. Data/model caches and raw
+No dependencies or models were installed or downloaded. The cancelled CPU timing probe produced no new experimental results used in
+the slides. No full model reproduction is included. Data/model caches and raw
 tensors remain on the lab machine. Only small final tables, predictions, plots,
 source and presentation files are included in Git.
 
-## Outstanding empirical work
+## Presentation scope
 
-The exact shared-output experiment still requires A's exported records. The
-300-row selection/alias audit is complete but is not a substitute for that run.
-Its NLI-on/off intervals at three and four distractors both include zero, so
-the larger Llama-labelled development finding must remain setting-specific.
+The user cancelled the full reproduction on 9 December. It is excluded from
+this presentation release; only completed analyses support the slides.
+The real 300-row alias audit remains supplementary evidence; its NLI intervals
+include zero, so the original finding is explicitly setting-specific.
 
-The Git update is restricted to `04_team/B/`. The user explicitly authorized
-updating `main`; no other member files or official source files are modified.
+The update is restricted to `04_team/B/` on the user-authorized `main` branch.

@@ -1,21 +1,24 @@
-Slide 1
-Our group asks when DiNCo confidence is reliable, affordable, and robust. Building on the reproduction framework, we now examine components and computation budgets. This complements the probe's efficiency question. We vary distractors and NLI, then test a confidence cascade against random escalation. B uses a separate evaluation protocol, so we do not rank its scores directly against A's.
+B presentation — 10 December 2026
+Target: about two minutes; 200 English words.
 
-Slide 2
-NLI reduces ECE from 0.2295 to 0.1281 with a three-distractor limit. The clustered interval is clearly below zero. Three distractors give the lowest point ECE, but the difference from four remains unresolved. The evidence supports the role of NLI more strongly than a precise optimum in candidate count. This is specific to the original Llama-labelled development setting; the additional 300-question alias audit does not reproduce the NLI pattern uniformly.
+Slide 1 (0:00–0:25)
+Following our group's reproduction of DiNCo, we ask which components matter and where extra computation helps. We study distractors and NLI, then test a confidence cascade. This complements the probe's efficiency question. Within each comparison, generated answers and labels stay fixed. Fitting and thresholds use development data.
 
-Slide 3
-The gate combines cheap features and uses a development-derived threshold. Low-confidence questions receive full calibrated DiNCo. Both endpoints use development labels for calibration. DiNCo has lower point ECE. Brier and AUROC comparisons are inconclusive, and ECE uncertainty is sensitive to binning and clustering. Our cost unit counts generation calls.
+Slide 2 (0:25–0:55)
+In our development setting, NLI reduces ECE from 0.2295 to 0.1281 with three distractors. The paired interval supports this reduction. Three gives the lowest point ECE, but its difference from four is unresolved. The alias-label audit is also inconclusive, so we keep this conclusion specific to the original setting.
 
-Slide 4
-At twenty-three percent escalation, generation calls fall by thirty-eight percent, with ECE 0.0418. At forty-seven percent, low-confidence routing has worse Brier than budget-matched random allocation. For our joint conclusion, saving computation depends on routing quality. This benchmark analysis leaves transfer and robustness open; the following document-QA and stress-test sections examine those questions.
+Slide 3 (0:55–1:25)
+The gate uses inexpensive features and sends low-confidence questions to full calibrated DiNCo. Both endpoints are fitted on development labels. DiNCo has lower point ECE on evaluation data, but all three paired intervals include zero. Our cost axis counts generation calls; it excludes P(true), NLI and fitting overhead.
 
-Joint-work framing / Q&A
-共同问题：DiNCo 的置信度何时可靠、计算上是否可承受、换场景后有何边界？
-B 的职责：在整组复现框架的基础上，验证组件作用和预算分配，为共同结论提供机制与成本证据。
-与 probe 的关系：两者研究不同的效率策略；实验设置不同，不作跨表性能排名。
-交接：B 的结果限定在 TriviaQA；文档迁移和误导文本需要后续章节的证据，不能从 B 推导出来。
-共同结论中 B 支持的内容：NLI 在本消融设置下改善 ECE；级联可减少生成调用，但低置信度路由并非稳定优于等预算随机分配。
-真实合作证据：只陈述可核查的共同研究问题、方法基础及互补证据，不声称已共享同一题集、同一 judge、统一运行，或把 B 的输出描述成其他部分实际采用的配置。
+Slide 4 (1:25–2:00)
+At 23.2 percent escalation, we save 38.4 percent of generation calls, with ECE 0.0418. More escalation does not consistently help. At 47.2 percent, targeted routing has worse Brier than random routing at the same budget. Our contribution to the group conclusion is that efficiency depends on allocation quality. Next, we examine confidence in document question answering.
 
-本次统一设置更新：选择性指标、AP 和 AURC 已与 A 的定义对齐；300 题 alias 审计已完成，但不是 A 的 Qwen judge 结果。直接复用 A 输出的实验仍待原始导出。原始 NLI 结论仅适用于本设置，alias 审计未一致重现；不要在口播中省略这一限制。38.4% 仍仅为生成调用代理，不与 A 的真实延迟比值比较。
+中文提示
+1. 接住整组复现主线：B 为同一个 DiNCo 研究提供组件与预算证据。
+2. NLI 的明显改善限定于原始 Llama 标签的开发集；3 与 4 的差异没有定论。
+3. DiNCo 的 ECE 点值更低，但三项成对区间都跨 0，不能说普遍显著更好。
+4. 38.4% 只指生成调用；随机对照说明低置信度不一定等于高追加收益。最后交接到文档问答场景。
+
+上台前只记住四组数字
+0.2295 → 0.1281；0.0473 vs 0.0275；23.2% / 38.4%；47.2% 时 .1709 vs 随机期望 .1653。
+不要在两分钟口播里展开训练细节、临时复现计划或跨成员数值比较；这些放到问答。

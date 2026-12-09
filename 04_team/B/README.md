@@ -1,46 +1,44 @@
-# B: components and computation budgets in the group DiNCo study
+# B — presentation for 10 December
 
-Start with [the current report section](B_report_section.md) and
-[the A/B protocol alignment record](PROTOCOL_ALIGNMENT.md).
+B provides the component and computation-budget evidence within the group's
+DiNCo study. The four content slides follow the group Madrid/Beamer template.
 
-## Current deliverables
+## Present and rehearse
 
-- `slides/B_polished.pdf`: four presentation content slides.
-- `slides/B_frames.tex`: editable LaTeX frames for the group template.
-- `slides/main.tex`: standalone Madrid preview wrapper.
-- `slides/speaker_notes.txt`: B's connection to the joint research question.
-- `data/enhanced/`: completed ablations, held-out prediction reanalysis,
-  budget-matched controls, binning and question-cluster sensitivity.
-- `data/alias_audit/`: actual 300-row selection and gold-alias audit on the lab CPU.
-- `code/b_shared_metrics.py`: A-compatible AP/selective/AURC definitions.
-- `code/b_verify_frozen.py`: verifies seven metrics for seven frozen methods.
-- `code/b_a_bridge.py`: exact A-export bridge, software-tested but **not yet run
-  on A's real data**; see protocol record for missing inputs.
+1. `slides/B_polished.pdf` — current four-slide presentation.
+2. `slides/speaker_notes.txt` — 200-word English script, about two minutes.
+3. `slides/QA.md` — concise answers to likely questions.
+4. `slides/OVERLEAF_HANDOFF.md` — precise instructions for merging B only.
 
-The older root `B_slides.pptx`, rounded root CSVs and original cost plot are
-historical. The enhanced data and report supersede their statistical claims.
-The current four-slide PDF presents B's larger Llama-judge setting; it must not
-be described as the completed unified A/Qwen-judge comparison. The alias audit
-also limits how broadly its NLI conclusion can be generalized.
+Editable source: `slides/B_frames.tex`. `slides/main.tex` is a standalone preview,
+not a replacement for the group's main file. The older root `B_slides.pptx` is
+superseded by the current Beamer PDF and must not be used for this presentation.
 
-## Quick verification
+## Evidence behind the slides
+
+- `B_report_section.md`: current group-report section and methods details.
+- `data/enhanced/`: completed 0–4 distractor ablations, frozen evaluation
+  predictions, equal-budget random controls and statistical sensitivity checks.
+- `data/alias_audit/`: completed supplementary 300-row selection/alias audit;
+  it is background evidence for the setting-specific NLI conclusion.
+- `code/`: analysis and verification scripts.
+- `figures/`: vector figures and the budget-control PNG.
+
+Historical rounded root CSVs and the original cost plot are retained as
+provenance. Current slides and the enhanced tables supersede their older claims.
+
+## Verify
 
 ```bash
 python 04_team/B/code/test_shared_metrics.py
 python 04_team/B/code/b_verify_frozen.py
 ```
 
-These use the standard library. Model tensors, model weights and full datasets
-remain outside Git. The lab scripts require the existing numpy/torch/sklearn/
-pyarrow environment; they do not install or download dependencies.
+Both checks use the standard library. The raw-array analysis scripts require the
+existing lab environment. Model weights, raw tensors and full datasets remain
+outside Git. No new full model reproduction is part of this presentation release.
 
-`b_supplementary.py` and `b_cluster_audit.py` reproduce the enhanced analyses
-from the original B run directory, with its `code/`, `data/` and `results/`
-layout. They intentionally reuse inspected predictions. The scripts retain
-their dated output paths so the corresponding manifests remain traceable.
-
-## Merge scope
-
-The user authorized this update directly on `main`, restricted to `04_team/B/`.
-Other members' source files and the shared Overleaf project are unchanged by
-this Git update. No new language-model inference has run in this step.
+The main comparisons hold answers and labels fixed within B. A/B settings differ,
+so the presentation connects their research questions without ranking their scores
+across tables. The 38.4% saving is a generation-call proxy; actual latency/token
+savings are not claimed.
