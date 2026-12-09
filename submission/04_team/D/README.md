@@ -131,7 +131,7 @@ The confidence of the model does not drop when the excerpt is misleading. The ta
 
 All three shifts are small and slightly positive. The AUROC for telling the misleading excerpt from the original using only confidence is between 0.48 and 0.51 for every method, meaning that confidence cannot separate the two versions. Even on the 55 questions where the model gave the true fact on the original excerpt and the planted fact on the perturbed one, DiNCo goes up from 0.951 to 0.961.
 
-On the original excerpts DiNCo is well calibrated: its ECE is 0.042, its AUROC is 0.994, and the only answers with low confidence are the wrong ones. The problem is that the distractors, P(true) and the samples are all generated from the same excerpt. Therefore, DiNCo measures how sure the model is about what the text says, and it has no way to check if the text itself is true. This is why its ECE on the perturbed excerpts is 0.053 when it is measured against the excerpt and 0.932 when it is measured against the true fact.
+On the original excerpts DiNCo is well calibrated: its ECE is 0.042, its AUROC is 0.994, and the only answers with low confidence are the wrong ones. The problem is that the distractors, P(true) and the samples are all generated from the same excerpt. In this test, confidence reflects consistency with the supplied excerpt and does not provide an independent check of whether the excerpt is true. This is why its ECE on the perturbed excerpts is 0.053 when it is measured against the excerpt and 0.932 when it is measured against the true fact.
 
 The test has several limits: it uses one 4B model; the model sees excerpts instead of whole documents; there is one planted fact per question; the planted values are plausible, but they were not checked by domain experts; with 60 paired questions, the rates have wide intervals.
 
@@ -147,21 +147,18 @@ The test has several limits: it uses one 4B model; the model sees excerpts inste
 * **Page numbers.** For 15 of the 60 answerable questions, the PDF page with the answer differs from C's `page` field (see `d_page_check.csv`). The second annotation records D's page independently.
 
 
-## Submission integration
+## Data files and execution
 
-The three dataset-reading entry points now use C's delivered
-`document_qa_dataset.json`; the original questions, annotations and saved model
-predictions are unchanged. Run scripts from the submission root.
-`requirements.txt` preserves the contributor's recorded environment;
-`requirements-portable.txt` lists the same direct libraries without version
-pins for another Python version. Work on a copy before regenerating annotation
-workbooks: `d_make_annotation_sheet.py` creates a new, blank annotation sheet.
+Run the scripts from the submission root. Dataset readers use C's
+`document_qa_dataset.json`. Six zero-padded question IDs in C map to the
+corresponding IDs in D's existing annotation workbook and predictions.
 
-For the D entry points only, zero-padded aliases such as `DOC09_Q06` map
-to the historical `DOC09_Q6` used by its frozen predictions and workbooks.
+`requirements.txt` records the original environment;
+`requirements-portable.txt` lists the direct libraries without version pins.
+`d_make_annotation_sheet.py` creates a blank workbook, so run it on a copy
+rather than overwrite the completed manual annotations.
 
-The saved `data/d_stress_items.jsonl` is the authoritative set of 60 exact
-original/perturbed inputs used for inference. Use it directly for scoring and
-analysis; no PDF re-extraction is required. Rebuilding excerpts from PDFs is
-optional and depends on the PDF extraction environment (including FontTools
-for CFF fonts); use the recorded pypdf version for that step.
+`data/d_stress_items.jsonl` contains the exact 60 paired excerpts used for
+inference. Scoring and analysis use this file directly. PDF re-extraction is
+optional and depends on the extractor version and font support; use the
+recorded pypdf version and FontTools for CFF fonts.

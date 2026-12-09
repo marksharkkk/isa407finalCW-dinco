@@ -66,9 +66,8 @@ Current results: `data/enhanced/` and `data/alias_audit/`. Successful frozen-out
 verification: `data/reproduction_check.json`. These are supplemental analyses
 of existing predictions, not new model inference or a new unseen holdout.
 
-`slides/B_frames.tex` and its preview wrapper retain editable chart source;
-the group separately supplies its final `group_name.pptx`. The B preview PDF,
-speaking script and Q&A are deliberately omitted from this minimal component.
+`slides/B_frames.tex` contains the editable B slides. The final group
+presentation is `../../DiNCo_in_Practice.pptx`.
 
 Interpretation: NLI helps in the original labelled development setting; the
 alias/subset audit is inconclusive. The 38.4% saving counts generation calls,

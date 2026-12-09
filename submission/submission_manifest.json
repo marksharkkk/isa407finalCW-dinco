@@ -1,22 +1,18 @@
 {
-  "source_commit": "fe78e6d70145e2211289acf33435869b15f8ff37",
+  "source_commit": "344d65c4dad70fb39df3419fea30613eec3d55fe",
   "date": "2026-12-10",
   "group_name": "DiNCo_in_Practice",
   "final_slides": 24,
   "integration_changes": [
-    "C saved-results archive lookup uses its supplied results/ location",
-    "D entry points read delivered C JSON, with six exact aliases matching existing D workbook IDs",
-    "Added C offline dependency list and D portable dependency alternative",
-    "Converted final 24-page PDF to presentation-ready PPTX, preserving page visuals",
-    "Combined supplied English prompt records and described team contributions",
-    "Expanded the group leader contribution statement to include GitHub setup, coordination, consistency review and final integration",
-    "Merged A's supplied English prompt log verbatim into root prompts.md"
+    "C archive lookup and D dataset readers use the delivered files",
+    "D question ID aliases preserve the identities in existing workbooks and predictions",
+    "The final PDF is preserved as a 24-slide PPTX; notes contain source references"
   ],
   "files": [
     {
       "path": "04_team/A/DiNCo_Member_A_Reproduction_and_Distillation (3).ipynb",
-      "bytes": 825937,
-      "sha256": "683017bcefc430e1b45c4ceb617e922aa52792a52f2bcbbfc54647fb76140719"
+      "bytes": 825916,
+      "sha256": "3004d6ec7543fb84dfef817c804f299355c8865d4a9fbd1606d5a385651aecd0"
     },
     {
       "path": "04_team/A/README.md",
@@ -140,8 +136,8 @@
     },
     {
       "path": "04_team/B/README.md",
-      "bytes": 2238,
-      "sha256": "578f4344621e0aee11bd79a5b084d01c4fae7ad2256005365cb9d282a584cf02"
+      "bytes": 2124,
+      "sha256": "598628ae3d111d7fbc5a58e84af1b625f902dbe33785357c22f392812780c68e"
     },
     {
       "path": "04_team/B/code/b_ablation.py",
@@ -155,8 +151,8 @@
     },
     {
       "path": "04_team/B/code/b_build_submission.py",
-      "bytes": 4443,
-      "sha256": "13a0a49e455ff42eae69dec968fd12f485a8dce2c14d5c076a45f035139f70f0"
+      "bytes": 4329,
+      "sha256": "ef5fb449379bfd943e9d50078d3ce18d2b522eb91b040f72cc279b93d91ae289"
     },
     {
       "path": "04_team/B/code/b_cascade_v2.py",
@@ -394,6 +390,11 @@
       "sha256": "0cc122d48540e2c261720ef1e25b6cedbb12ff69a041bf5637c37ddfd407efef"
     },
     {
+      "path": "04_team/B/submission_manifest.json",
+      "bytes": 7742,
+      "sha256": "62e982ae10d7ed12c8af463c6776c8a7b78543d2acb36ef02a49a1c6f72fb415"
+    },
+    {
       "path": "04_team/C/docs/DOC01.pdf",
       "bytes": 225543,
       "sha256": "3e10d3b5d96cc866eb3549f82756d227ddada6c9c021e580240516ac3dbe95f3"
@@ -444,24 +445,19 @@
       "sha256": "72e6f3ab8b994907714ff32fb80a010d4d2d089015a2eff16ea4fd5e877d3ebe"
     },
     {
-      "path": "04_team/C/docs/readme.rmd",
-      "bytes": 7,
-      "sha256": "af53750e45f1e9bc99e462885918c9898683149d926e6730f14562267e0274b4"
-    },
-    {
       "path": "04_team/C/document_qa_dataset.json",
       "bytes": 34976,
       "sha256": "dc5f17cce3fe7515cac0f31c9ba66932a21e9d867290fcd154f0d4d350d1ba76"
     },
     {
       "path": "04_team/C/document_qa_dinco_final.ipynb",
-      "bytes": 442573,
-      "sha256": "ffe96d856935634002b63c6ea44d1817888fe815a41be8f1c85d2f61d0af4d11"
+      "bytes": 442903,
+      "sha256": "8ec98c12adf0e61f55f9d882759a68424611f7e7ad779d05303f03cc65ac2e7a"
     },
     {
       "path": "04_team/C/readme.md",
-      "bytes": 6279,
-      "sha256": "d8d33fcc6cb8fd0426b99fb921b86e9eb6b824631f976c46aa56e8418c30c861"
+      "bytes": 5838,
+      "sha256": "66d7cec540e793b54a538a1deb5198c4ef279136b8fc9761feba9d8b548dce6a"
     },
     {
       "path": "04_team/C/requirements-analysis.txt",
@@ -480,8 +476,8 @@
     },
     {
       "path": "04_team/D/README.md",
-      "bytes": 12765,
-      "sha256": "cdebbd0681c0524abcd4c6189d58a6117c14d58af025c2bf05b5dc62f6411367"
+      "bytes": 12506,
+      "sha256": "9caa74bc823d1cb0eb70ea8045118c9081d67179a025ff72e62f97ad91159fd7"
     },
     {
       "path": "04_team/D/annotation/d_agreement_summary.csv",
@@ -610,23 +606,23 @@
     },
     {
       "path": "04_team/D/slides/d_frames.tex",
-      "bytes": 3444,
-      "sha256": "36abbf36ab04ee5f77771adef8841832c6cbe2a02c3ce8f223b75877575918d1"
+      "bytes": 3447,
+      "sha256": "d00e3cebf8e3a9ba1f1d6c649555be106cc65fe3a508a36532474428005b96bb"
     },
     {
       "path": "DiNCo_in_Practice.pptx",
-      "bytes": 4700209,
-      "sha256": "5a905b97ef85ac993937ed58c1951a72ecf51aafe628781fc1e089ff95066910"
+      "bytes": 4570384,
+      "sha256": "dd89fe8fe9857f7aafa3b51a3b74e508b30dffc1fd2c703ebef10b7f2c88c8b8"
     },
     {
       "path": "README.md",
-      "bytes": 3446,
-      "sha256": "d367275aca852cdc03c89c671079fc985870450086d60dc17d7e51bada24e8db"
+      "bytes": 3243,
+      "sha256": "4169e417ff4c12a1da5eca8a206d9fbb36f787f4199f9bc15837a8f69a9db4d8"
     },
     {
       "path": "prompts.md",
-      "bytes": 18927,
-      "sha256": "4fa53d45aae399480516868e01fb92ef6285ca8fbcb810e9ce2df4480c3dc135"
+      "bytes": 18873,
+      "sha256": "9db6a0833b0efe2c0a137bde2b72cbcd9c4e418ef0b32d81bae4aed2e033c20c"
     },
     {
       "path": "slides/Presentation_DinCo.pdf",

@@ -99,11 +99,8 @@ Adelia Iakupova
 
 ## Scope
 
-The prompts below are English translations of the relevant requests visible in
-this conversation and the existing B extension record. Access links and private
-network paths are omitted. No AI responses are included. This record does not
-invent prompts from unavailable earlier conversations: if the original B coding
-used another chat, its actual prompts must be merged into the group log.
+English translations of the available Part B project prompts. Access links
+and private network details are omitted. AI responses are not included.
 
 ## AI-assisted project work
 
@@ -184,6 +181,8 @@ used another chat, its actual prompts must be merged into the group log.
 38. Finish our own part first. Are the files large?
 
 ## Final contribution-description update (English translation)
+
+- Check the submission for AI-generation descriptions or labels, artificial-sounding language, unclear or repetitive writing, and traces of our interactions or text addressed to the user.
 
 - A's AI prompt record has also been updated.
 

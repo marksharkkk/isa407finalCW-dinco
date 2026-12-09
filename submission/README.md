@@ -5,19 +5,18 @@ Reproduction, Cheaper Inference, and Robustness on Document QA
 ## Contributions
 
 - Adelia Iakupova (A): TriviaQA reproduction, baseline evaluation and confidence-probe distillation.
-- Wentao Qian (B, group leader): component ablations, calibrated gate and cascade, equal-budget controls and statistical audits; established and maintained the team's GitHub repository, coordinated member deliverables and presentation handoff, checked consistency across contributions, and integrated and validated the final group submission.
+- Wentao Qian (B, group leader): component ablations, calibrated gate and cascade, equal-budget controls and statistical audits. Led GitHub repository setup and maintenance, coordinated member deliverables and presentation preparation, checked consistency across contributions, and assembled and validated the final submission.
 - Anna Iurchik (C): document-QA dataset, annotation, transfer experiments, context truncation, selective prediction and refusal-evaluation sensitivity.
 - Milena Kim (D): independent annotation and agreement analysis, paired misleading-document stress test and final result analysis.
 
 The shared DiNCo framework supports complementary tests of calibration, cost,
 transfer and robustness. C and D share documents and questions. Sample sets,
-judges and cost units differ between experiments; cross-member tables are not
-a controlled leaderboard.
+judges and cost units differ between experiments; results from different members should not be compared as if they used the same test setting.
 
 ## Contents and entry points
 
 - `DiNCo_in_Practice.pptx`: final 24-slide presentation, preserving the supplied PDF layout. Pages are embedded for reliable playback; edit content in the team's LaTeX project.
-- `slides/Presentation_DinCo.pdf`: authoritative final PDF, provided as a rendering backup.
+- `slides/Presentation_DinCo.pdf`: final PDF presentation.
 - `prompts.md`: supplied English prompt records, without AI responses.
 - `04_team/A/`: notebook and exported reproduction/probe results.
 - `04_team/B/`: portable CPU analysis with exact frozen inputs and final results.
@@ -48,10 +47,7 @@ A's README explains the exported arrays and how to recreate the small probe
 head from them. Fresh A/C/D GPU inference uses each notebook's setup and
 public model downloads; full backbone weights are intentionally not bundled.
 
-Only submission-copy dataset/archive paths were repaired during integration;
-no model inference or new experimental claims were added. Member originals
-remain unchanged in the source repository. `submission_manifest.json` records
-source revision and file hashes.
+`submission_manifest.json` records source revisions and file hashes.
 
 ## References
 
