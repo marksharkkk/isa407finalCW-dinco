@@ -17,7 +17,7 @@
 - The final four-page PDF was recompiled in Overleaf with zero errors and
   zero warnings, then all four pages were rendered and visually inspected.
   The compiled text contains the latest cooperation, audit and uncertainty notes.
-  Integration frames and standalone source match exactly.
+  The standalone preview wrapper inputs the same integration frames.
 - The 200-word speaking script, Q&A and B-only integration instructions are
   included. The final handoff ZIP passed its archive integrity check.
 
@@ -34,3 +34,10 @@ The real 300-row alias audit remains supplementary evidence; its NLI intervals
 include zero, so the original finding is explicitly setting-specific.
 
 The update is restricted to `04_team/B/` on the user-authorized `main` branch.
+
+## Folder cleanup
+
+Removed the superseded root PPTX, eight rounded summary CSVs and two original
+cost plots. Previous copies are recoverable from commit `3908469`. Analysis
+sources, frozen predictions, manifests and current figures are retained. The
+preview wrapper uses `\input{B_frames.tex}` to avoid a second copy of the frames.

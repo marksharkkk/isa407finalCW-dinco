@@ -80,9 +80,9 @@ The raw P(true) route is non-monotonic and does not establish a broadly successf
 
 ## B.7 Reproduction and presentation handoff
 
-- Tomorrow's presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider. The older root `B_slides.pptx` is superseded.
+- Tomorrow's presentation: `slides/B_polished.pdf`; four editable content frames in `slides/B_frames.tex`; speaking notes in `slides/speaker_notes.txt`. Preserve the group template and B divider.
 - Current enhanced results: `data/enhanced/`; completed selection/alias audit: `data/alias_audit/`.
-- Historical rounded root CSVs and the original cost plot remain provenance artefacts; use the enhanced tables and report above for current claims.
+- Current tables are in the two result directories above. Superseded files have been removed from the working tree and remain recoverable from Git history (`3908469`).
 - Original arrays and datasets remain on the lab machine, outside Git; hashes are in the manifests. Current metric definitions intentionally differ from old arbitrary-tie/trapezoid summaries.
 
 ```bash

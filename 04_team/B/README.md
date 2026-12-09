@@ -10,9 +10,9 @@ DiNCo study. The four content slides follow the group Madrid/Beamer template.
 3. `slides/QA.md` — concise answers to likely questions.
 4. `slides/OVERLEAF_HANDOFF.md` — precise instructions for merging B only.
 
-Editable source: `slides/B_frames.tex`. `slides/main.tex` is a standalone preview,
-not a replacement for the group's main file. The older root `B_slides.pptx` is
-superseded by the current Beamer PDF and must not be used for this presentation.
+The single editable content source is `slides/B_frames.tex`. For standalone
+preview, compile `slides/main.tex` together with `B_frames.tex`. The wrapper
+inputs those same frames; do not replace the group's main file with it.
 
 ## Evidence behind the slides
 
@@ -24,8 +24,21 @@ superseded by the current Beamer PDF and must not be used for this presentation.
 - `code/`: analysis and verification scripts.
 - `figures/`: vector figures and the budget-control PNG.
 
-Historical rounded root CSVs and the original cost plot are retained as
-provenance. Current slides and the enhanced tables supersede their older claims.
+The folder contains only the current presentation, report, analysis sources and
+supporting results. Old PPTX/rounded summaries/cost plots are removed; their
+previous versions remain recoverable in Git history at commit `3908469`.
+
+```text
+B/
+  README.md             presentation entry point
+  B_report_section.md   current methods and results
+  VALIDATION.md         completed checks
+  slides/               PDF, shared frames, preview wrapper, script and Q&A
+  code/                 analysis and verification
+  data/enhanced/        main results and statistical checks
+  data/alias_audit/     supplementary label/subset audit
+  figures/              current figures (vector + report PNG)
+```
 
 ## Verify
 

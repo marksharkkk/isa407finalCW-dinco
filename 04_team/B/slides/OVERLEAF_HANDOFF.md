@@ -21,4 +21,5 @@ flowchart are embedded; no additional image uploads are needed.
 The original shared project was still view-only when checked on 9 December.
 This package is ready for an editor to merge; it does not claim the shared
 project has already been changed. The standalone PDF is the immediate rehearsal
-and backup copy.
+and backup copy. To compile the preview yourself, upload both `main.tex` and
+`B_frames.tex` together; the wrapper inputs the shared frames.
