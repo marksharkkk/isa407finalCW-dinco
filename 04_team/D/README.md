@@ -82,7 +82,7 @@ The outcome of each answer is one of:
   * what the given document says.
 * The share of confident errors (confidence ≥ 0.8 and the answer is not the true fact).
 
-**How to run.**
+**How to run.** Dependencies are pinned in `requirements.txt` (local scripts) and `requirements-colab.txt` (notebook). Use pypdf 6.19.0: pypdf 7.x extracts some PDF pages differently, so three answer sentences are no longer found. With these versions in a clean environment, all scripts reproduce the committed outputs exactly.
 1. `python 04_team/D/code/d_build_passages.py` (needs `pypdf`). It rebuilds `d_stress_items.jsonl`.
 2. Open `D_stress_test.ipynb` in Colab with a GPU.
 3. Run with `MODE="smoke"` (6 questions), then with `MODE="full"` (60 questions × 2 versions).
