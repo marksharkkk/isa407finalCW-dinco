@@ -217,6 +217,15 @@ Tool for prompts 70–89: OpenAI Codex.
 20. Review my notebook for redundant functions and diagnostic cells without changing the experimental methodology or saved results.
 21. Help me separate GPU inference from offline analysis so that the saved results and plots can be reproduced without running the models again.
 22. Help me to collect my prompts.
+23. Review the assignment requirements and suggest a structure for my individual report that follows the ACL template and assessment criteria.
+24. Analyze the model's responses to full and shortened documents, distinguishing refusals from incorrect factual answers.
+25. Identify the limitations of document truncation and suggest a more controlled experimental design for future work.
+26. Check whether calibration results from different parts of the project are directly comparable given differences in datasets, judges, and evaluation procedures.
+27. Find relevant academic references on confidence calibration, abstention, and question answering with incomplete context.
+28. Review the report for unsupported conclusions, methodological inconsistencies, undefined terminology, and unnecessary repetition.
+29. Translate my report from Russian into clear academic English without introducing new claims.
+30. Improve the LaTeX layout, table captions, cross-references, and overall readability while following the ACL template.
+Tool: ChatGPT. Prompts originally written in Russian have been translated into English. Repeated requests have been consolidated.
 
 ## D: Milena Kim
 
